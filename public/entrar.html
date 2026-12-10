@@ -16,25 +16,19 @@
           <span class="marca-badge" id="auth-logo"></span>
           <span>Sineta</span>
         </a>
-        <span class="selo-demo">DEMO</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:var(--sp-4);max-width:40ch;">
         <h1 style="font-size:clamp(1.85rem,3vw,2.6rem);line-height:1.08;">Suas respostas aprovadas, sua equipe no controle.</h1>
-        <p style="color:var(--ameixa-clara);">A <span data-assistente-nome>Bia</span> atende no WhatsApp com o que você escreveu e toca a sineta quando precisa de gente de verdade.</p>
-      </div>
-      <div style="font-size:var(--fs-xs);color:var(--ameixa-clara);">
-        Ambiente de demonstração — nenhuma credencial real é exigida ou enviada.
+        <p style="color:var(--ameixa-clara);">Sua assistente atende no WhatsApp com o que você escreveu e toca a sineta quando precisa de gente de verdade.</p>
       </div>
     </aside>
 
     <main class="auth-main">
       <div class="card auth-card">
-        <div class="auth-abas" role="tablist" aria-label="Tipo de acesso">
+        <div class="auth-abas" role="tablist" aria-label="Tipo de acesso" id="auth-abas">
           <button type="button" class="auth-aba ativo" role="tab" id="aba-login" aria-controls="form-login" aria-selected="true" data-aba="login">Entrar</button>
-          <button type="button" class="auth-aba" role="tab" id="aba-cadastro" aria-controls="form-cadastro" aria-selected="false" tabindex="-1" data-aba="cadastro">Criar conta</button>
-          <button type="button" class="auth-aba" role="tab" id="aba-recuperar" aria-controls="form-recuperar" aria-selected="false" tabindex="-1" data-aba="recuperar">Recuperar</button>
+          <button type="button" class="auth-aba" role="tab" id="aba-recuperar" aria-controls="form-recuperar" aria-selected="false" tabindex="-1" data-aba="recuperar">Recuperar senha</button>
         </div>
-
         <form id="form-login" class="auth-form" role="tabpanel" aria-labelledby="aba-login" novalidate>
           <div>
             <h2>Bem-vindo de volta</h2>
@@ -43,50 +37,39 @@
           <div class="campo">
             <label for="login-email">E-mail</label>
             <input id="login-email" type="email" class="input" placeholder="seu@negocio.com.br" autocomplete="email" required>
-            <span class="campo-erro" id="erro-login-email" hidden></span>
           </div>
           <div class="campo">
             <label for="login-senha">Senha</label>
-            <input id="login-senha" type="password" class="input" placeholder="Sua senha" autocomplete="current-password" required>
-            <span class="campo-erro" id="erro-login-senha" hidden></span>
+            <input id="login-senha" type="password" class="input" autocomplete="current-password" required>
+            <span class="campo-erro" id="erro-login" role="alert" hidden></span>
           </div>
           <button type="submit" class="btn btn-primario btn-bloco">Entrar no painel</button>
-          <a href="conversas.html" class="btn btn-secundario btn-bloco">Continuar direto na demonstração</a>
+          <p class="auth-rodape">Ainda não tem conta? <a href="comecar.html">Criar conta</a></p>
         </form>
-
-        <form id="form-cadastro" class="auth-form" role="tabpanel" aria-labelledby="aba-cadastro" hidden novalidate>
-          <div>
-            <h2>Crie sua conta</h2>
-            <p class="pagina-apoio" style="font-size:var(--fs-sm);margin-top:4px;">Em 4 passos você conecta o número e aprova suas respostas.</p>
-          </div>
-          <div class="campo">
-            <label for="cad-nome">Seu nome</label>
-            <input id="cad-nome" type="text" class="input" placeholder="Ex.: Carla Mendes" required>
-          </div>
-          <div class="campo">
-            <label for="cad-email">E-mail</label>
-            <input id="cad-email" type="email" class="input" placeholder="seu@negocio.com.br" required>
-          </div>
-          <div class="campo">
-            <label for="cad-senha">Crie uma senha</label>
-            <input id="cad-senha" type="password" class="input" placeholder="Mínimo de 8 caracteres" required>
-            <span class="campo-erro" id="erro-cad" hidden></span>
-          </div>
-          <button type="submit" class="btn btn-primario btn-bloco">Criar conta e configurar</button>
-        </form>
-
         <form id="form-recuperar" class="auth-form" role="tabpanel" aria-labelledby="aba-recuperar" hidden novalidate>
           <div>
             <h2>Recuperar acesso</h2>
-            <p class="pagina-apoio" style="font-size:var(--fs-sm);margin-top:4px;">Enviamos um link de uso único para redefinir sua senha.</p>
+            <p class="pagina-apoio" style="font-size:var(--fs-sm);margin-top:4px;">Enviamos um link de uso único, válido por 1 hora, para você escolher uma nova senha.</p>
           </div>
           <div class="campo">
             <label for="rec-email">E-mail da conta</label>
-            <input id="rec-email" type="email" class="input" placeholder="seu@negocio.com.br" required>
-            <span class="campo-erro" id="erro-rec" hidden></span>
+            <input id="rec-email" type="email" class="input" placeholder="seu@negocio.com.br" autocomplete="email" required>
+            <span class="campo-erro" id="erro-rec" role="alert" hidden></span>
           </div>
           <button type="submit" class="btn btn-primario btn-bloco">Enviar link de recuperação</button>
-          <div id="rec-ok" class="chip chip-sucesso" style="padding:12px 14px;border-radius:var(--radius-sm);" hidden>Link simulado enviado! No produto real, chega no seu e-mail em até 1 minuto.</div>
+          <p class="chip chip-sucesso auth-aviso" id="rec-ok" role="status" hidden>Se esse e-mail tem conta, o link já está a caminho. Confira também a caixa de spam.</p>
+        </form>
+        <form id="form-redefinir" class="auth-form" aria-labelledby="titulo-redefinir" hidden novalidate>
+          <div>
+            <h2 id="titulo-redefinir">Escolha uma nova senha</h2>
+            <p class="pagina-apoio" style="font-size:var(--fs-sm);margin-top:4px;">Use pelo menos 8 caracteres. O link só funciona uma vez.</p>
+          </div>
+          <div class="campo">
+            <label for="novasenha">Nova senha</label>
+            <input id="novasenha" type="password" class="input" autocomplete="new-password" minlength="8" required>
+            <span class="campo-erro" id="erro-red" role="alert" hidden></span>
+          </div>
+          <button type="submit" class="btn btn-primario btn-bloco">Salvar nova senha</button>
         </form>
       </div>
     </main>
