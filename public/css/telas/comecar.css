@@ -36,13 +36,6 @@
 .passo-pill.ativo .passo-num { background: var(--lavanda); color: var(--ameixa); }
 .passo-pill.feito .passo-num { background: var(--sucesso); color: var(--branco); }
 
-.status-wa {
-  padding: var(--sp-5);
-  border-radius: var(--radius-card);
-  background: var(--giz);
-  border: 1.5px solid var(--nevoa);
-  display: flex; flex-direction: column; gap: var(--sp-3);
-}
 .onb-rodape {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3);
   margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1.5px solid var(--nevoa);

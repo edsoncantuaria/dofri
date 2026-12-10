@@ -58,23 +58,7 @@
     }
   }
 
-  async function prepararPasso2() {
-    const sessao = await S.carregarSessao();
-    $('onb-webhook').value = sessao.webhook.url;
-    $('onb-negocio-id').value = sessao.webhook.negocio;
-    await verificarWhatsapp();
-  }
-
-  async function verificarWhatsapp() {
-    const r = await api.get('/whatsapp/status');
-    const ok = r.status === 'conectado';
-    $('wa-status-titulo').textContent = ok ? 'WhatsApp conectado' : 'Aguardando a primeira mensagem';
-    $('wa-status-chip').textContent = ok ? 'Conectado' : 'Aguardando';
-    $('wa-status-chip').className = `chip ${ok ? 'chip-sucesso' : ''}`;
-    $('wa-status-texto').textContent = ok
-      ? `O gateway já entregou ${r.mensagensRecebidas} ${r.mensagensRecebidas === 1 ? 'mensagem' : 'mensagens'} reais.`
-      : 'A conexão só conta como feita depois que o gateway entregar uma mensagem real. Você pode continuar e conectar depois.';
-  }
+  const prepararPasso2 = () => S.montarConexaoWhatsapp($('conexao-whatsapp'));
 
   async function importar(corpo) {
     const resumo = $('md-resumo');
@@ -154,7 +138,6 @@
     await carregarConta();
     document.querySelectorAll('[data-proximo]').forEach(b => b.addEventListener('click', () => ir(Number(b.dataset.proximo))));
     document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => ir(Number(b.dataset.step))));
-    $('btn-wa-verificar').addEventListener('click', verificarWhatsapp);
     $('btn-concluir-onb').addEventListener('click', concluir);
     ligarImportacao();
     mostrar(1);

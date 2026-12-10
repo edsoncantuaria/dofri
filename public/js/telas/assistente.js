@@ -87,6 +87,7 @@
     document.querySelectorAll('[data-tom]').forEach(b => b.addEventListener('click', () => definirTom(b.dataset.tom)));
     $('btn-salvar-assistente').addEventListener('click', () => salvar(cfg, sessao.negocio.cidade));
     $('form-assistente').addEventListener('submit', e => e.preventDefault());
+    await S.montarConexaoWhatsapp($('conexao-whatsapp'));
   }
 
   iniciar();

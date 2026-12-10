@@ -9,6 +9,7 @@
     nao_encontrada: 'Não encontrei esta conversa.',
     confirmacao_necessaria: 'Confirme a ação para continuar.',
     modelo_invalido: 'Esse modelo não está disponível.',
+    modelo_nao_aprovado: 'Esse modelo ainda não tem aprovação da Meta registrada. Informe o nome aprovado antes de usar fora das 24 horas.',
   };
 
   let dadosCompositor = null;

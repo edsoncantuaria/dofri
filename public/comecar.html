@@ -7,6 +7,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/sineta.css">
   <link rel="stylesheet" href="/css/telas/comecar.css">
+  <link rel="stylesheet" href="/css/telas/conexao.css">
 </head>
 <body>
   <header class="onb-topo tema-escuro">
@@ -71,28 +72,8 @@
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
         <h1>Conecte o número do WhatsApp</h1>
       </div>
-      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Um gateway de WhatsApp (Evolution API) e um fluxo n8n entregam as mensagens à Sineta. Aponte o fluxo para os dados abaixo.</p>
-      <div class="grid-2" style="margin-bottom:var(--sp-4);">
-        <div class="campo">
-          <label for="onb-webhook">URL de entrada (POST)</label>
-          <input id="onb-webhook" class="input num" type="text" readonly>
-        </div>
-        <div class="campo">
-          <label for="onb-negocio-id">Identificador do negócio</label>
-          <input id="onb-negocio-id" class="input num" type="text" readonly>
-          <span class="campo-ajuda">Vai no campo <code>negocio</code> do corpo. O segredo vai no header <code>x-sineta-secret</code>.</span>
-        </div>
-      </div>
-      <div class="status-wa" id="wa-status-box">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <strong id="wa-status-titulo">Aguardando a primeira mensagem</strong>
-          <span class="chip" id="wa-status-chip">Aguardando</span>
-        </div>
-        <p id="wa-status-texto" style="font-size:var(--fs-sm);color:var(--ameixa-media);">A conexão só conta como feita depois que o gateway entregar uma mensagem real. Você pode continuar e conectar depois.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn btn-secundario btn-sm" id="btn-wa-verificar">Verificar conexão</button>
-        </div>
-      </div>
+      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Escolha como a Sineta fala com o WhatsApp. Dá para trocar depois em “A assistente”.</p>
+      <div class="conexao" id="conexao-whatsapp" aria-live="polite"></div>
       <div class="onb-rodape">
         <button type="button" class="btn btn-secundario" data-proximo="1">Voltar</button>
         <button type="button" class="btn btn-primario" data-proximo="3">Continuar para respostas</button>
@@ -173,6 +154,8 @@
   <script src="/js/compositor.js"></script>
   <script src="/js/effects.js"></script>
   <script src="/js/shell.js"></script>
+  <script src="/js/whatsapp-modelos.js"></script>
+  <script src="/js/whatsapp-conexao.js"></script>
   <script src="/js/telas/comecar.js"></script>
 </body>
 </html>

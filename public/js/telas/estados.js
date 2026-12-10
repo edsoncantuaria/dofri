@@ -14,8 +14,8 @@
 
   function whatsapp(wa) {
     return wa.status === 'conectado'
-      ? carta({ titulo: 'WhatsApp conectado', chip: 'Funcionando', tom: 'chip-sucesso', borda: 'sucesso', texto: `O gateway já entregou ${wa.mensagensRecebidas} ${wa.mensagensRecebidas === 1 ? 'mensagem real' : 'mensagens reais'} a este negócio.` })
-      : carta({ titulo: 'WhatsApp aguardando a primeira mensagem', chip: 'Não conectado', tom: 'chip-atencao', borda: 'atencao', texto: 'Nenhuma mensagem real chegou do gateway ainda. A conexão só conta depois da primeira entrega.', acoes: link('comecar.html', 'Ver dados de conexão') });
+      ? carta({ titulo: 'WhatsApp conectado', chip: 'Funcionando', tom: 'chip-sucesso', borda: 'sucesso', texto: `O provedor já entregou ${wa.mensagensRecebidas} ${wa.mensagensRecebidas === 1 ? 'mensagem real' : 'mensagens reais'} a este negócio.` })
+      : carta({ titulo: 'WhatsApp aguardando a primeira mensagem', chip: 'Não conectado', tom: 'chip-atencao', borda: 'atencao', texto: 'Nenhuma mensagem real chegou do provedor ainda. A conexão só conta depois da primeira entrega.', acoes: link('comecar.html', 'Ver dados de conexão') });
   }
 
   function respostas(n) {
@@ -59,7 +59,9 @@
         fila(sessao.totais.filaSineta),
         respostas(st.respostasAtivas),
         ia(st.ia),
-        integracao(st.envioWhatsapp, 'Envio de respostas humanas', 'As respostas do painel saem pelo fluxo n8n do WhatsApp.', 'Respostas escritas no painel ficam salvas, mas não chegam ao cliente.', 'N8N_OUTBOUND_URL'),
+        st.provedorWhatsapp === 'meta'
+          ? integracao(st.envioWhatsapp, 'Envio de respostas pelo WhatsApp', 'As respostas saem direto pela Cloud API da Meta.', 'Respostas escritas no painel ficam salvas, mas não chegam ao cliente. Confira o número em “A assistente”.', 'META_ACCESS_TOKEN, META_APP_SECRET e META_VERIFY_TOKEN')
+          : integracao(st.envioWhatsapp, 'Envio de respostas pelo WhatsApp', 'As respostas do painel saem pelo fluxo n8n e pelo WAHA.', 'Respostas escritas no painel ficam salvas, mas não chegam ao cliente.', 'N8N_OUTBOUND_URL'),
         integracao(st.email, 'E-mail de redefinição de senha', 'Os links de redefinição saem pelo nó SMTP do n8n.', 'Ninguém consegue receber o link de redefinição de senha.', 'N8N_EMAIL_URL'),
         integracao(st.pagamento, 'Pagamento (Mercado Pago)', 'O Checkout Pro está ativo, com parcelamento em até 12×.', 'Pagamento não configurado neste ambiente.', 'MERCADOPAGO_ACCESS_TOKEN'),
         navegador(navigator.onLine),
