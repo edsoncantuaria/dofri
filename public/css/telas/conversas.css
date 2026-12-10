@@ -109,5 +109,9 @@
 }
 
 @media (max-width: 860px) {
-  .pagina-topo { flex-direction: row; flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; }
+  .pagina-topo { flex-direction: row; flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
+  .pagina-topo-esq { min-width: 0; flex: 1; }
+  .pagina-topo-esq > div:first-child { flex-wrap: nowrap; }
+  .periodo-seletor { flex: none; }
+  .periodo-seletor .select { width: 122px; }
 }

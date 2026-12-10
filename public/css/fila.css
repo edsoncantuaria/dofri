@@ -18,7 +18,7 @@
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
 }
 .btn-resolvidas[aria-pressed="true"] { border-style: solid; border-color: var(--ameixa); background: var(--lavanda); color: var(--ameixa); }
-.btn-resolvidas { margin-left: auto; }
+.btn-resolvidas { margin-left: auto; min-height: 44px; }
 .btn-resolvidas .num { padding: 1px 7px; border-radius: 999px; background: var(--nevoa); color: var(--ameixa); }
 
 /* Menu "…" */

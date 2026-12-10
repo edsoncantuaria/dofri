@@ -196,3 +196,4 @@
   .plano-card { padding: var(--sp-6); }
 }
 .hero-nota { font-size: var(--fs-sm); color: var(--ameixa-media); width: 0; min-width: 100%; }
+.l-header-acoes .btn, .l-footer-links a, .l-nav a { min-width: 44px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
