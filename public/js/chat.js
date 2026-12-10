@@ -27,6 +27,10 @@
     if (m.fonteTitulo) {
       return `<button type="button" class="chip-fonte${animar ? ' anim-fonte' : ''}" data-fonte-id="${esc(m.fonteId)}" aria-label="Certeza. Fonte: ${esc(m.fonteTitulo)}. Abrir resposta aprovada">${ico('check')}<span>Fonte: ${esc(m.fonteTitulo)}</span></button>`;
     }
+    if (m.tocouSineta) {
+      const motivo = m.motivo ? ` · ${esc(m.motivo)}` : '';
+      return `<span class="chip chip-alerta badge-sineta tocou">${ico('sinetaOndas')}<span>Sineta${motivo}</span></span><span class="linha-duvida">${ico('alert')}<span>Dúvida</span></span>`;
+    }
     if (m.confianca === 'duvida') return `<span class="linha-duvida">${ico('alert')}<span>Dúvida</span></span>`;
     return '';
   }

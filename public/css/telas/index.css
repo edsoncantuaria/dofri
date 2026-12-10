@@ -31,6 +31,7 @@
   margin-bottom: var(--sp-5);
 }
 .hero-apoio {
+  font-family: var(--font-ui);
   font-size: var(--fs-md);
   color: var(--ameixa-media);
   max-width: 48ch;
@@ -194,3 +195,4 @@
   .l-header-acoes .btn-fantasma { display: none; }
   .plano-card { padding: var(--sp-6); }
 }
+.hero-nota { font-size: var(--fs-sm); color: var(--ameixa-media); width: 0; min-width: 100%; }

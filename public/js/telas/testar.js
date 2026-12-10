@@ -10,20 +10,6 @@
   const esperar = ms => new Promise(r => setTimeout(r, S.reduzMovimento() ? 0 : ms));
   const ctx = () => ({ bot: estado.bot, cliente: 'Cliente (teste)', animar: true });
 
-  function msgBotSineta(m) {
-    return `
-      <div class="msg msg-bot anim-balao">
-        <div class="balao">${esc(m.texto)}</div>
-        <div class="msg-meta anim-fonte">
-          <span><span class="msg-autor">${esc(estado.bot)} (IA)</span> · ${esc(m.hora)}</span>
-          <span class="chip chip-alerta badge-sineta tocou" data-sineta-disparada="true">${S.ico('sinetaOndas')}<span>Sineta${m.motivo ? ` · ${esc(m.motivo)}` : ''}</span></span>
-          <span class="linha-duvida">${S.ico('alert')}<span>Dúvida</span></span>
-        </div>
-      </div>`;
-  }
-
-  const msgHtml = m => (m.autor === 'bot' && m.tocouSineta ? msgBotSineta(m) : S.msgHtml(m, ctx()));
-
   function saudacaoHtml() {
     return `<div class="msg msg-bot anim-balao"><div class="balao">${esc(estado.saudacao)}</div>
       <div class="msg-meta"><span><span class="msg-autor">${esc(estado.bot)} (IA)</span> · saudação configurada</span></div></div>`;
@@ -95,7 +81,7 @@
       if (pontos) pontos.remove();
       const el = document.createElement('div');
       if (res.sineta) {
-        el.innerHTML = msgBotSineta({ texto: res.resposta, hora: 'agora', motivo: res.motivo });
+        el.innerHTML = S.msgHtml({ autor: 'bot', texto: res.resposta, hora: 'agora', tocouSineta: true, motivo: res.motivo }, ctx());
         boxMsgs.appendChild(el.firstElementChild);
         S.tocarSinetaAnimacao($('sim-ico-sineta'));
         S.tocarSinetaAnimacao(boxMsgs.lastElementChild.querySelector('.sineta-ico'));
@@ -118,7 +104,7 @@
 
   async function carregarTranscricao() {
     const { mensagens } = await api.get('/testar');
-    boxMsgs.innerHTML = saudacaoHtml() + mensagens.map(m => msgHtml(m)).join('');
+    boxMsgs.innerHTML = saudacaoHtml() + mensagens.map(m => S.msgHtml(m, ctx())).join('');
     boxMsgs.querySelectorAll('.msg-bot').forEach(ligarFonte);
     boxMsgs.scrollTop = boxMsgs.scrollHeight;
   }

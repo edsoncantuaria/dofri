@@ -5,6 +5,7 @@ import { sessionUser } from './auth/service';
 import { getDb } from './db/client';
 import type { AppBindings } from './env';
 import { authRoutes } from './routes/auth';
+import { PLANS } from './billing/plans';
 import { contentRoutes } from './routes/content';
 import { conversationRoutes } from './routes/conversations';
 import { inboundRoutes } from './routes/inbound';
@@ -19,6 +20,7 @@ app.get('/api/saude', (c) => c.json({ ok: true }));
 // Autenticação, WhatsApp (segredo) e webhooks de pagamento: sem sessão de painel.
 app.use('/api/*', sameOriginOnly);
 app.route('/api/auth', authRoutes);
+app.get('/api/planos', (c) => c.json({ planos: PLANS }));
 app.route('/api', inboundRoutes);
 
 // Tudo abaixo exige sessão e opera só no negócio (tenant) do usuário logado.
