@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { criarConta, entrar, receber } from './helpers';
 
 const NOME_LONGO = 'Maria Eduarda Oliveira dos Santos';
 
@@ -73,8 +74,12 @@ test.describe('preview do split view em 1440px', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
 
   test('máscara de gradiente no topo da lista quando há histórico acima', async ({ page }) => {
-    await entrarDemo(page);
-    await page.goto('/conversas.html');
+    // Conta própria com histórico longo: independe do estado deixado por outros specs.
+    const conta = await criarConta(page.request);
+    for (let i = 1; i <= 25; i += 1) {
+      await receber(page.request, conta, `Mensagem de histórico número ${i}, com texto suficiente para ocupar espaço no painel.`, '5521988887777', NOME_LONGO);
+    }
+    await entrar(page, conta.email);
     await page.waitForLoadState('networkidle');
     await page.locator('.conv-item', { hasText: NOME_LONGO }).click();
     const corpo = page.locator('.painel-lateral .painel-corpo');
