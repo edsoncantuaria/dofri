@@ -70,7 +70,7 @@ export async function decide(input: DecideInput): Promise<Decision> {
   if (ai && answers.length) {
     const result = await ai(text, answers, assistant);
     if (result.kind === 'answer') {
-      return { kind: 'answer', answerId: result.answerId, via: 'ia', text: result.text };
+      return { kind: 'answer', answerId: result.answerId, via: 'ia', text: TONE_PREFIX[assistant.tone] + markdownToPlain(result.text) };
     }
     if (result.kind === 'error') {
       return {

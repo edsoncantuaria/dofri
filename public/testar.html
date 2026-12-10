@@ -46,17 +46,9 @@
         <aside class="card" style="display:flex;flex-direction:column;gap:var(--sp-4);">
           <div>
             <h3 style="margin-bottom:4px;">Perguntas prontas</h3>
-            <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Clique para testar respostas da base e uma pergunta sem resposta.</p>
+            <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Uma pergunta para cada resposta ativa e uma de fora da base. Clique para enviar.</p>
           </div>
-          <div class="prontas-lista" id="prontas-lista">
-            <button type="button" class="btn-pronta" data-pergunta="Quanto custa banho em cachorro grande?">Quanto custa banho em cachorro grande?</button>
-            <button type="button" class="btn-pronta" data-pergunta="Vocês buscam em casa?">Vocês buscam em casa?</button>
-            <button type="button" class="btn-pronta" data-pergunta="Aceitam cartão em 3x?">Aceitam cartão em 3x?</button>
-            <button type="button" class="btn-pronta" data-pergunta="Vocês fazem hospedagem de cachorro no fim de semana?" style="border-style:dashed;border-color:var(--ameixa-media);">
-              Vocês fazem hospedagem de cachorro no fim de semana?
-              <span class="chip chip-atencao" style="margin-top:6px;">Sem resposta na base</span>
-            </button>
-          </div>
+          <div class="prontas-lista" id="prontas-lista"></div>
           <div style="padding-top:var(--sp-3);border-top:1.5px solid var(--nevoa);display:flex;flex-direction:column;gap:var(--sp-2);">
             <h3 style="font-size:var(--fs-base);">Fila da sineta (simulação)</h3>
             <div id="sim-fila" style="display:flex;flex-direction:column;gap:var(--sp-2);" aria-live="polite"></div>

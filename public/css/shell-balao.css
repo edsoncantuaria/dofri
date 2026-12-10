@@ -169,6 +169,7 @@
   padding: 12px 16px;
   font-size: var(--fs-sm);
   line-height: 1.5;
+  white-space: pre-line;
 }
 .msg-cliente .balao {
   background: var(--branco);
