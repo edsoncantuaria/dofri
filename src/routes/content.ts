@@ -1,7 +1,5 @@
-import { and, eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { getDb } from '../db/client';
-import { templates } from '../db/schema';
 import type { AppBindings } from '../env';
 import { answerBody, createAnswer, listAnswers, updateAnswer } from '../services/answers';
 import { assistantInput, loadAssistant, saveAssistant } from '../services/assistant';
@@ -69,13 +67,3 @@ contentRoutes.get('/relatorios.csv', async (c) => {
     headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="sineta-${period}.csv"` },
   });
 });
-
-contentRoutes.get('/modelos', async (c) => {
-  const rows = await getDb(c.env.DB)
-    .select()
-    .from(templates)
-    .where(and(eq(templates.businessId, c.get('user').businessId)))
-    .all();
-  return c.json({ itens: rows.map((r) => ({ id: r.id, nome: r.name, corpo: r.body })) });
-});
-

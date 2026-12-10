@@ -3,11 +3,13 @@ import type { AppDb } from '../db/client';
 import { contacts, conversations, messages, templates } from '../db/schema';
 import type { Env, SessionUser } from '../env';
 import { newId } from '../lib/crypto';
+import type { TemplateSend } from '../providers/types';
 import { isWindowOpen } from '../lib/time';
 import { recordEvent } from './events';
-import { sendWhatsapp, type Delivery } from './outbound';
+import type { Delivery } from './outbound';
+import { loadWhatsapp } from './whatsapp';
 
-export type ActionError = 'nao_encontrada' | 'conversa_resolvida' | 'janela_fechada' | 'modelo_invalido' | 'confirmacao_necessaria';
+export type ActionError = 'nao_encontrada' | 'conversa_resolvida' | 'janela_fechada' | 'modelo_invalido' | 'modelo_nao_aprovado' | 'confirmacao_necessaria';
 
 type Result<T extends object = object> = ({ ok: true } & T) | { ok: false; error: ActionError };
 
@@ -60,7 +62,9 @@ export async function reply(ctx: Ctx, id: string, input: ReplyInput): Promise<Re
   const { conv, contact } = row;
   if (conv.status === 'resolvida') return { ok: false, error: 'conversa_resolvida' };
   const windowOpen = conv.isTest || isWindowOpen(conv.lastInboundAt, ctx.now);
+  const link = await loadWhatsapp(ctx.db, ctx.env, conv.businessId);
   let text = input.text?.trim() ?? '';
+  let approved: TemplateSend | null = null;
   if (input.templateId) {
     const tpl = await ctx.db
       .select()
@@ -68,13 +72,24 @@ export async function reply(ctx: Ctx, id: string, input: ReplyInput): Promise<Re
       .where(and(eq(templates.id, input.templateId), eq(templates.businessId, ctx.user.businessId)))
       .get();
     if (!tpl) return { ok: false, error: 'modelo_invalido' };
-    text = tpl.body.replaceAll('{{nome}}', contact.name.split(' ')[0] ?? contact.name);
+    const firstName = contact.name.split(' ')[0] ?? contact.name;
+    text = tpl.body.replaceAll('{{nome}}', firstName);
+    // Fora da janela, a Meta só aceita modelo aprovado (type template); o texto do modelo não vale.
+    if (!windowOpen && link.provider.capabilities.suportaTemplate) {
+      if (!tpl.metaName) return { ok: false, error: 'modelo_nao_aprovado' };
+      approved = { name: tpl.metaName, language: tpl.metaLanguage, params: tpl.body.includes('{{nome}}') ? [firstName] : [] };
+    }
   } else if (!windowOpen) {
     return { ok: false, error: 'janela_fechada' };
   }
   if (!text) return { ok: false, error: 'modelo_invalido' };
   await takeOver(ctx, conv);
-  const delivery: Delivery = conv.isTest ? 'enviada' : await sendWhatsapp(ctx.env, { conversationId: conv.id, to: contact.phone, text });
+  const to = { phone: contact.phone, waId: contact.waId };
+  const delivery: Delivery = conv.isTest
+    ? 'enviada'
+    : approved && link.provider.sendTemplate
+      ? await link.provider.sendTemplate(link.conn, to, approved)
+      : await link.provider.sendText(link.conn, to, text);
   await ctx.db.insert(messages).values({
     id: newId(),
     conversationId: conv.id,

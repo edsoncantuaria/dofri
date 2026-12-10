@@ -15,6 +15,7 @@ const STATUS: Record<ActionError, ContentfulStatusCode> = {
   conversa_resolvida: 409,
   janela_fechada: 409,
   modelo_invalido: 400,
+  modelo_nao_aprovado: 409,
   confirmacao_necessaria: 409,
 };
 

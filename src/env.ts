@@ -10,6 +10,14 @@ export interface Env {
   N8N_OUTBOUND_URL?: string;
   N8N_EMAIL_URL?: string;
   N8N_OUTBOUND_SECRET?: string;
+  /** Cloud API da Meta: secrets do Worker (nunca no D1). */
+  META_ACCESS_TOKEN?: string;
+  META_APP_SECRET?: string;
+  META_VERIFY_TOKEN?: string;
+  /** Versão fixada da Graph API (wrangler.toml [vars]). */
+  META_GRAPH_VERSION?: string;
+  /** Só para testes: aponta a Graph API para um servidor local. */
+  META_API_BASE?: string;
   MERCADOPAGO_ACCESS_TOKEN?: string;
   MERCADOPAGO_WEBHOOK_SECRET?: string;
   /** Só para testes: aponta o cliente do Mercado Pago para um servidor local. */

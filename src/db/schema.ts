@@ -1,17 +1,26 @@
+import { sql } from 'drizzle-orm';
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 
-export const businesses = sqliteTable('businesses', {
-  id: text('id').primaryKey(),
-  name: text('name').notNull(),
-  city: text('city').notNull().default(''),
-  phone: text('phone').notNull().default(''),
-  isDemo: integer('is_demo', { mode: 'boolean' }).notNull().default(false),
-  onboardingDone: integer('onboarding_done', { mode: 'boolean' }).notNull().default(false),
-  whatsappStatus: text('whatsapp_status').notNull().default('desconectado'),
-  planId: text('plan_id'),
-  planStatus: text('plan_status').notNull().default('sem_plano'),
-  createdAt: integer('created_at').notNull(),
-});
+export const businesses = sqliteTable(
+  'businesses',
+  {
+    id: text('id').primaryKey(),
+    name: text('name').notNull(),
+    city: text('city').notNull().default(''),
+    phone: text('phone').notNull().default(''),
+    isDemo: integer('is_demo', { mode: 'boolean' }).notNull().default(false),
+    onboardingDone: integer('onboarding_done', { mode: 'boolean' }).notNull().default(false),
+    whatsappStatus: text('whatsapp_status').notNull().default('desconectado'),
+    /** 'waha' (via n8n) ou 'meta' (Cloud API oficial, direto no Worker). */
+    whatsappProvider: text('whatsapp_provider').notNull().default('waha'),
+    /** Identificador (não secreto) do número na Cloud API; o token e o app secret ficam em secrets do Worker. */
+    metaPhoneNumberId: text('meta_phone_number_id').notNull().default(''),
+    planId: text('plan_id'),
+    planStatus: text('plan_status').notNull().default('sem_plano'),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [uniqueIndex('businesses_meta_phone_uq').on(t.metaPhoneNumberId).where(sql`${t.metaPhoneNumberId} <> ''`)],
+);
 
 export const users = sqliteTable(
   'users',
@@ -77,6 +86,8 @@ export const contacts = sqliteTable(
       .references(() => businesses.id),
     name: text('name').notNull(),
     phone: text('phone').notNull(),
+    /** Endereço de resposta no provedor: chatId do WAHA (`…@c.us`/`…@lid`) ou BSUID da Meta. Vazio = usar o telefone. */
+    waId: text('wa_id').notNull().default(''),
     pet: text('pet').notNull().default(''),
     /** Nome + pet sem acento e em minúsculas, para a busca da fila. */
     search: text('search').notNull().default(''),
@@ -202,6 +213,9 @@ export const templates = sqliteTable('templates', {
     .references(() => businesses.id),
   name: text('name').notNull(),
   body: text('body').notNull(),
+  /** Nome do modelo aprovado na Meta (vazio = sem aprovação, só vale como texto livre). */
+  metaName: text('meta_name').notNull().default(''),
+  metaLanguage: text('meta_language').notNull().default('pt_BR'),
 });
 
 export const charges = sqliteTable('charges', {

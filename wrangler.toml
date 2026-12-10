@@ -21,3 +21,5 @@ migrations_dir = "migrations"
 [vars]
 APP_URL = "http://127.0.0.1:8789"
 OPENROUTER_MODEL = "inclusionai/ling-3.0-flash"
+# Versão fixada da Graph API (Cloud API da Meta). Troque de propósito, não por "latest".
+META_GRAPH_VERSION = "v27.0"

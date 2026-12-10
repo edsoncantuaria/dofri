@@ -5,6 +5,11 @@ OPENROUTER_MODEL=inclusionai/ling-3.0-flash
 N8N_OUTBOUND_URL=http://localhost:5678/webhook/sineta-outbound
 N8N_EMAIL_URL=http://localhost:5678/webhook/sineta-email
 N8N_OUTBOUND_SECRET=
+# Provedor "Meta Cloud API": secrets do Worker (em produção: wrangler secret put). Nunca no D1.
+# O identificador do número (phone_number_id) é informado no painel, por negócio.
+META_ACCESS_TOKEN=
+META_APP_SECRET=
+META_VERIFY_TOKEN=
 MERCADOPAGO_ACCESS_TOKEN=
 MERCADOPAGO_WEBHOOK_SECRET=
 # Só para testes e demonstração local: troca a IA por um respondedor determinístico.

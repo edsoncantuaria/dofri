@@ -73,6 +73,11 @@ export function customerPreview(texts: string[]): string {
   return asked ?? texts[texts.length - 1] ?? '';
 }
 
+/** Quem chega por ID oculto (`@lid` do WAHA, BSUID da Meta) não tem telefone para mostrar. */
+function contactPhone({ phone, waId }: ContactRow): string {
+  return waId.endsWith('@lid') || !/^\d+$/.test(phone) ? 'Número oculto' : formatPhone(phone);
+}
+
 export function listItem(
   conv: ConversationRow,
   contact: ContactRow,
@@ -82,7 +87,7 @@ export function listItem(
   return {
     id: conv.id,
     cliente: contact.name,
-    telefone: formatPhone(contact.phone),
+    telefone: contactPhone(contact),
     pet: contact.pet,
     status: conv.status,
     atendente: conv.assignee,

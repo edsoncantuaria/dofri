@@ -1,4 +1,4 @@
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq, isNotNull, sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { PLANS } from '../billing/plans';
@@ -9,6 +9,7 @@ import type { AppBindings } from '../env';
 import { PET_SHOP_MODELS, parseMarkdownAnswers } from '../services/answer-models';
 import { createAnswer } from '../services/answers';
 import { loadAssistant } from '../services/assistant';
+import { loadWhatsapp } from '../services/whatsapp';
 import { readBody } from './http';
 
 export const sessionRoutes = new Hono<AppBindings>();
@@ -38,7 +39,6 @@ sessionRoutes.get('/sessao', async (c) => {
     },
     assistente: { nome: assistant.name },
     totais: { filaSineta: fila?.n ?? 0, lacunasAbertas: abertas?.n ?? 0 },
-    webhook: { url: `${c.env.APP_URL}/api/inbound`, negocio: business.id },
   });
 });
 
@@ -50,11 +50,13 @@ sessionRoutes.get('/status', async (c) => {
     .from(answers)
     .where(and(eq(answers.businessId, c.get('user').businessId), eq(answers.status, 'ativa')))
     .get();
+  const whatsapp = await loadWhatsapp(db, c.env, c.get('user').businessId);
   const ia = c.env.AI_STUB === '1' ? 'teste' : c.env.OPENROUTER_API_KEY ? 'openrouter' : 'nao_configurada';
   return c.json({
     respostasAtivas: active?.n ?? 0,
     ia,
-    envioWhatsapp: Boolean(c.env.N8N_OUTBOUND_URL),
+    envioWhatsapp: whatsapp.provider.isConfigured(whatsapp.conn),
+    provedorWhatsapp: whatsapp.provider.id,
     email: Boolean(c.env.N8N_EMAIL_URL),
     pagamento: isConfigured(c.env),
   });
@@ -77,7 +79,7 @@ sessionRoutes.put('/negocio', async (c) => {
   return c.json({ ok: true });
 });
 
-/** "Verificar conexão": só vale como conectado depois que o gateway entregou uma mensagem real. */
+/** "Verificar conexão": só contam mensagens entregues por um provedor (têm `externalId`); seed e chat de teste não. */
 sessionRoutes.get('/whatsapp/status', async (c) => {
   const { businessId } = c.get('user');
   const db = getDb(c.env.DB);
@@ -86,7 +88,7 @@ sessionRoutes.get('/whatsapp/status', async (c) => {
     .select({ n: sql<number>`count(*)` })
     .from(messages)
     .innerJoin(conversations, eq(conversations.id, messages.conversationId))
-    .where(and(eq(messages.businessId, businessId), eq(messages.author, 'cliente'), eq(conversations.isTest, false)))
+    .where(and(eq(messages.businessId, businessId), eq(messages.author, 'cliente'), eq(conversations.isTest, false), isNotNull(messages.externalId)))
     .get();
   return c.json({ status: business?.whatsappStatus ?? 'desconectado', mensagensRecebidas: received?.n ?? 0 });
 });

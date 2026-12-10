@@ -92,7 +92,7 @@ async function seedBase(ctx: Ctx, passwordHash: string): Promise<void> {
   const { db, businessId, now } = ctx;
   await db.insert(businesses).values({
     id: businessId, name: data.negocio.nome, city: data.negocio.cidade, phone: data.negocio.telefoneDemo, isDemo: true,
-    onboardingDone: true, whatsappStatus: 'conectado', planId: 'loja', planStatus: 'ativo', createdAt: now - 9 * DAY,
+    onboardingDone: true, planId: 'loja', planStatus: 'ativo', createdAt: now - 9 * DAY,
   });
   await db.insert(users).values({ id: newId(), businessId, email: DEMO_EMAIL, name: 'Carla', passwordHash, createdAt: now - 9 * DAY });
   const a = data.assistente;

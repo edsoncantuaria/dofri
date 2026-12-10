@@ -8,10 +8,13 @@ import { authRoutes } from './routes/auth';
 import { PLANS } from './billing/plans';
 import { contentRoutes } from './routes/content';
 import { conversationRoutes } from './routes/conversations';
-import { inboundRoutes } from './routes/inbound';
+import { paymentWebhookRoutes } from './routes/payment-webhook';
 import { planRoutes } from './routes/plan';
 import { sessionRoutes } from './routes/session';
+import { templateRoutes } from './routes/templates';
 import { testChatRoutes } from './routes/testchat';
+import { whatsappRoutes } from './routes/whatsapp';
+import { webhookRoutes } from './routes/webhooks';
 
 export const app = new Hono<AppBindings>();
 
@@ -21,12 +24,15 @@ app.get('/api/saude', (c) => c.json({ ok: true }));
 app.use('/api/*', sameOriginOnly);
 app.route('/api/auth', authRoutes);
 app.get('/api/planos', (c) => c.json({ planos: PLANS }));
-app.route('/api', inboundRoutes);
+app.route('/api', paymentWebhookRoutes);
+app.route('/api', webhookRoutes);
 
 // Tudo abaixo exige sessão e opera só no negócio (tenant) do usuário logado.
 app.use('/api/*', requireSession);
 app.route('/api', sessionRoutes);
 app.route('/api', contentRoutes);
+app.route('/api', whatsappRoutes);
+app.route('/api', templateRoutes);
 app.route('/api/conversas', conversationRoutes);
 app.route('/api/plano', planRoutes);
 app.route('/api/testar', testChatRoutes);
