@@ -108,7 +108,7 @@
       }
       boxMsgs.scrollTop = boxMsgs.scrollHeight;
       await atualizarContagens();
-    } catch (erro) {
+    } catch {
       if (pontos) pontos.remove();
       S.toast('Não consegui testar agora. Tente de novo em instantes.', 'erro');
     } finally {

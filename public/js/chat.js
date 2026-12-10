@@ -74,7 +74,7 @@
     try {
       const v = sessionStorage.getItem(linha ? CHAVE_RESUMO_LINHA : CHAVE_RESUMO);
       return v == null ? !linha : v === '1';
-    } catch (_) { return !linha; }
+    } catch { return !linha; }
   }
 
   /* opts.colapsavel → cabeçalho vira botão; opts.linha → colapsado numa linha ("motivo" + "Ver resumo");
@@ -132,7 +132,7 @@
         const rot = btn.querySelector('[data-resumo-rotulo]');
         if (rot) rot.textContent = abrir ? btn.dataset.rotuloAberto : btn.dataset.rotuloFechado;
         const linha = !!btn.closest('[data-resumo-linha]');
-        try { sessionStorage.setItem(linha ? CHAVE_RESUMO_LINHA : CHAVE_RESUMO, abrir ? '1' : '0'); } catch (_) { /* sessão privada */ }
+        try { sessionStorage.setItem(linha ? CHAVE_RESUMO_LINHA : CHAVE_RESUMO, abrir ? '1' : '0'); } catch { /* sessão privada */ }
       });
     });
   }

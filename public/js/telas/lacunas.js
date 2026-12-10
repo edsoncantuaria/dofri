@@ -173,7 +173,7 @@
       if (!titulo || !tema || !markdown) return;
       try {
         await api.post(`/lacunas/${l.id}/virar-resposta`, { titulo, tema, status: 'ativa', palavras: [], markdown });
-      } catch (erro) {
+      } catch {
         const alvo = document.getElementById('vr-erro');
         alvo.textContent = 'Não consegui salvar a resposta. Confira os campos e tente de novo.';
         alvo.hidden = false;

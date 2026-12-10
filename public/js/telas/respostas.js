@@ -103,7 +103,7 @@
         estado.editandoId = (await api.post('/respostas', dados)).id;
         S.toast('Nova resposta aprovada e salva!');
       }
-    } catch (erro) {
+    } catch {
       S.toast('Não consegui salvar. Confira título, tema e conteúdo.', 'erro');
       return;
     }

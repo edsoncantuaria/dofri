@@ -102,7 +102,7 @@
     estado.bot = sessao.assistente.nome;
     try {
       await render();
-    } catch (erro) {
+    } catch {
       document.querySelector('.conv-detalhe-grid').innerHTML = `<div class="card"><h2>Conversa não encontrada</h2><p style="color:var(--ameixa-media);margin:8px 0 14px;">Ela pode ter sido apagada ou pertencer a outro negócio.</p><a class="btn btn-secundario btn-sm" href="conversas.html">Voltar para conversas</a></div>`;
     }
   }
