@@ -42,14 +42,8 @@
             <div class="grid-2">
               <div class="campo">
                 <label for="edit-tema">Tema</label>
-                <select id="edit-tema" class="select">
-                  <option>Banho e tosa</option>
-                  <option>Preços</option>
-                  <option>Horários</option>
-                  <option>Entrega</option>
-                  <option>Vacinas</option>
-                  <option>Pagamento</option>
-                </select>
+                <input id="edit-tema" class="input" type="text" list="lista-temas" maxlength="60" required>
+                <datalist id="lista-temas"></datalist>
               </div>
               <div class="campo">
                 <label for="edit-status">Status</label>
@@ -63,12 +57,16 @@
               <label for="edit-md">Conteúdo em markdown</label>
               <textarea id="edit-md" class="textarea" rows="6" required></textarea>
             </div>
+            <div class="campo">
+              <label for="edit-palavras">Palavras-chave (separadas por vírgula)</label>
+              <input id="edit-palavras" class="input" type="text" maxlength="400" placeholder="Se ficar vazio, uso as palavras do título e do texto">
+            </div>
             <div class="previa-bot">
               <strong style="font-size:var(--fs-xs);color:var(--ameixa-media);">Prévia: como a <span data-assistente-nome>Bia</span> responde</strong>
               <div class="msg msg-bot" style="max-width:100%;">
                 <div class="balao" id="previa-balao"></div>
                 <div class="msg-meta">
-                  <span class="chip-fonte" id="previa-fonte">da resposta: ...</span>
+                  <span class="chip-fonte" id="previa-fonte"></span>
                   <span>certeza</span>
                 </div>
               </div>

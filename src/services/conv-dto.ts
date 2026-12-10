@@ -1,4 +1,5 @@
 import type { contacts, conversations, messages } from '../db/schema';
+import { formatPhone } from '../lib/text';
 import { MINUTE, formatClock, formatDay, isWindowOpen, localParts, windowLabel } from '../lib/time';
 
 type ConversationRow = typeof conversations.$inferSelect;
@@ -81,7 +82,7 @@ export function listItem(
   return {
     id: conv.id,
     cliente: contact.name,
-    telefone: contact.phone,
+    telefone: formatPhone(contact.phone),
     pet: contact.pet,
     status: conv.status,
     atendente: conv.assignee,

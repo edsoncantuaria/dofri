@@ -4,6 +4,7 @@ import type { AppDb } from '../db/client';
 import { answers, events } from '../db/schema';
 import type { AnswerLite } from '../engine/types';
 import { newId } from '../lib/crypto';
+import { significantWords } from '../lib/text';
 import { formatDay } from '../lib/time';
 
 export const answerInput = z.object({
@@ -15,6 +16,17 @@ export const answerInput = z.object({
 });
 
 export type AnswerInput = z.infer<typeof answerInput>;
+
+/** Corpo da API (chaves em pt-BR, como o painel as usa) → entrada interna. */
+export const answerBody = z
+  .object({
+    titulo: answerInput.shape.title,
+    tema: answerInput.shape.theme,
+    status: answerInput.shape.status,
+    palavras: answerInput.shape.keywords,
+    markdown: answerInput.shape.markdown,
+  })
+  .transform((v): AnswerInput => ({ title: v.titulo, theme: v.tema, status: v.status, keywords: v.palavras, markdown: v.markdown }));
 
 export interface AnswerView {
   id: string;
@@ -71,6 +83,16 @@ export async function activeAnswers(db: AppDb, businessId: string): Promise<Answ
   }));
 }
 
+/** Palavras-chave quando o dono não informa: as palavras com conteúdo do título e do texto. */
+export function deriveKeywords(text: string): string[] {
+  return [...new Set(significantWords(text))].slice(0, 14);
+}
+
+const withKeywords = (input: AnswerInput): AnswerInput => ({
+  ...input,
+  keywords: input.keywords.length ? input.keywords : deriveKeywords(`${input.title} ${input.markdown}`),
+});
+
 export async function createAnswer(db: AppDb, businessId: string, input: AnswerInput, now: number): Promise<string> {
   const id = newId();
   await db.insert(answers).values({
@@ -79,7 +101,7 @@ export async function createAnswer(db: AppDb, businessId: string, input: AnswerI
     title: input.title,
     theme: input.theme,
     status: input.status,
-    keywordsJson: JSON.stringify(input.keywords),
+    keywordsJson: JSON.stringify(withKeywords(input).keywords),
     markdown: input.markdown,
     updatedAt: now,
   });
@@ -99,7 +121,7 @@ export async function updateAnswer(
       title: input.title,
       theme: input.theme,
       status: input.status,
-      keywordsJson: JSON.stringify(input.keywords),
+      keywordsJson: JSON.stringify(withKeywords(input).keywords),
       markdown: input.markdown,
       updatedAt: now,
     })

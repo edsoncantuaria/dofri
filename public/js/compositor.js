@@ -29,7 +29,7 @@
     return `
       <div class="compositor-linha" data-linha-texto>
         <label for="${o.id}-texto" class="sr-only">Mensagem</label>
-        <input id="${o.id}-texto" class="input" type="text" placeholder="Escreva sua resposta como ${esc(o.atendente)}…" autocomplete="off" maxlength="4000">
+        <input id="${o.id}-texto" class="input" type="text" placeholder="Responder como ${esc(o.atendente)}…" autocomplete="off" maxlength="4000">
         <button type="submit" class="btn btn-escuro">Enviar</button>
       </div>
       <div class="compositor-janela" data-linha-modelo hidden>
@@ -92,7 +92,7 @@
       linhaModelo.hidden = !bloqueado;
       form.classList.toggle('compositor-nota', nota);
       form.querySelectorAll('.compositor-ferramentas .btn-ferr').forEach(b => { b.disabled = bloqueado; });
-      input.placeholder = nota ? 'Nota interna: só a equipe vê, nada vai ao WhatsApp…' : `Escreva sua resposta como ${o.atendente}…`;
+      input.placeholder = nota ? 'Nota interna: só a equipe vê, nada vai ao WhatsApp…' : `Responder como ${o.atendente}…`;
       const aviso = form.querySelector('.aviso-assumir');
       if (aviso) aviso.hidden = nota;
       fechar();
@@ -171,7 +171,13 @@
     });
 
     aplicarAba();
-    return { focar: () => input.focus() };
+    function inserirTexto(texto) {
+      aba = 'resposta';
+      aplicarAba();
+      input.value = texto;
+      input.focus();
+    }
+    return { focar: () => input.focus(), inserir: inserirTexto };
   }
 
   Object.assign(S, { montarCompositor });

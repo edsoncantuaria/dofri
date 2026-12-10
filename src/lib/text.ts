@@ -47,3 +47,9 @@ export function normalizePhone(raw: string): string {
   const digits = raw.replace(/\D/g, '');
   return digits.length >= 10 && !raw.trim().startsWith('+') && !digits.startsWith('55') ? `55${digits}` : digits;
 }
+
+/** 5521900000013 → +55 (21) 90000-0013 */
+export function formatPhone(digits: string): string {
+  const m = digits.match(/^(55)(\d{2})(\d{4,5})(\d{4})$/);
+  return m ? `+${m[1]} (${m[2]}) ${m[3]}-${m[4]}` : `+${digits}`;
+}

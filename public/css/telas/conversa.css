@@ -33,29 +33,6 @@
   gap: var(--sp-2);
   background: var(--branco);
 }
-.modo-envio {
-  display: inline-flex;
-  gap: 4px;
-  background: var(--nevoa);
-  padding: 3px;
-  border-radius: var(--radius-btn);
-  align-self: flex-start;
-}
-.modo-envio button {
-  border: 0;
-  min-height: 32px;
-  padding: 4px 14px;
-  border-radius: var(--radius-btn);
-  background: transparent;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-}
-.modo-envio button:hover:not(.ativo) { background: var(--branco); }
-.modo-envio button.ativo { background: var(--ameixa); color: var(--branco); }
-@media (max-width: 860px) { .modo-envio button { min-height: 44px; padding-inline: 14px; } }
-.compositor-linha { display: flex; gap: var(--sp-2); }
 .conv-lateral { display: flex; flex-direction: column; gap: var(--sp-4); }
 .lateral-bloco { padding-top: var(--sp-3); border-top: 1.5px solid var(--nevoa); display: flex; flex-direction: column; gap: var(--sp-2); }
 .lateral-bloco h3 { font-size: var(--fs-base); }
@@ -98,12 +75,6 @@
   .app-main.fixo .chat-box-corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   .app-main.fixo .chat-box-form { flex: 0 0 auto; }
   .app-main.fixo .card.conv-lateral { min-height: 0; overflow-y: auto; }
-}
-/* Abas e ferramentas na mesma linha: mais altura para o histórico em 1366×768 */
-@media (min-width: 861px) {
-  .chat-box-form { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-4); row-gap: var(--sp-2); align-items: center; }
-  .chat-box-form > #aviso-assumir-wrap, .chat-box-form > .compositor-linha { grid-column: 1 / -1; }
-  .chat-box-form > #aviso-assumir-wrap:empty { display: none; }
 }
 @media (min-width: 861px) and (max-width: 980px) {
   .app-main.fixo .conv-detalhe-grid { grid-template-rows: minmax(0, 1fr); }

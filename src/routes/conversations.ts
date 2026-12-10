@@ -3,7 +3,7 @@ import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import { z } from 'zod';
 import { getDb } from '../db/client';
 import type { AppBindings } from '../env';
-import { assume, addNote, reply, resolve, returnToBot, type ActionError } from '../services/conv-actions';
+import { assume, addNote, reopen, reply, resolve, returnToBot, type ActionError } from '../services/conv-actions';
 import { countByStatus, getConversation, listConversations, suggestionsFor, type ListParams } from '../services/conv-query';
 import { parsePeriod, periodSince } from '../services/period';
 import { readBody } from './http';
@@ -48,6 +48,8 @@ const send = (c: Ctx, r: { ok: true } | { ok: false; error: ActionError }, extra
   r.ok ? c.json({ ok: true, ...extra }) : c.json({ erro: r.error }, STATUS[r.error]);
 
 conversationRoutes.post('/:id/assumir', async (c) => send(c, await assume(actionCtx(c), c.req.param('id'))));
+
+conversationRoutes.post('/:id/reabrir', async (c) => send(c, await reopen(actionCtx(c), c.req.param('id'))));
 
 conversationRoutes.post('/:id/devolver', async (c) => send(c, await returnToBot(actionCtx(c), c.req.param('id'))));
 

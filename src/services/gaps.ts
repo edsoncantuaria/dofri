@@ -4,7 +4,7 @@ import { contacts, conversations, gapMentions, gaps, messages } from '../db/sche
 import { newId } from '../lib/crypto';
 import { groupKey, keySimilarity } from '../lib/text';
 import { formatClock, formatDay } from '../lib/time';
-import { createAnswer, type AnswerInput } from './answers';
+import { createAnswer, deriveKeywords, type AnswerInput } from './answers';
 import { recordEvent } from './events';
 
 const SAME_QUESTION = 0.6;
@@ -84,7 +84,7 @@ async function mentionsFor(db: AppDb, gapIds: string[]): Promise<Map<string, Gap
       pet: r.contact.pet,
       status: r.conv.status,
       trecho: r.msg.text,
-      quando: `${formatDay(r.m.createdAt)}, ${formatClock(r.m.createdAt)}`,
+      quando: `${formatDay(r.msg.createdAt)}, ${formatClock(r.msg.createdAt)}`,
       teste: r.conv.isTest,
     });
     map.set(r.m.gapId, list);
@@ -143,7 +143,8 @@ export async function gapToAnswer(
     .where(and(eq(gaps.id, gapId), eq(gaps.businessId, businessId), eq(gaps.status, 'aberta')))
     .get();
   if (!gap) return null;
-  const answerId = await createAnswer(db, businessId, input, now);
+  const keywords = input.keywords.length ? input.keywords : deriveKeywords(`${gap.question} ${input.title} ${input.markdown}`);
+  const answerId = await createAnswer(db, businessId, { ...input, keywords }, now);
   await db
     .update(gaps)
     .set({ status: 'resolvida', answerId, theme: input.theme, resolvedAt: now })

@@ -83,7 +83,6 @@
   flex-direction: column;
   gap: var(--sp-2);
 }
-.compositor-linha { display: flex; gap: var(--sp-2); }
 @media (max-width: 1080px) {
   .inbox-grid { grid-template-columns: 1fr; }
   .painel-lateral { position: static; height: auto; max-height: none; }

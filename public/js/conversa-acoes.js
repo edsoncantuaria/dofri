@@ -47,6 +47,7 @@
     assumir: c => executar(() => api.post(`/conversas/${c.id}/assumir`), `Você assumiu a conversa de ${c.cliente}. A ${S.nomeAssistente()} pausou aqui.`),
     devolver: c => executar(() => api.post(`/conversas/${c.id}/devolver`), `Conversa devolvida para ${S.nomeAssistente()}.`),
     resolver: resolverConfirmando,
+    reabrir: c => executar(() => api.post(`/conversas/${c.id}/reabrir`), 'Conversa reaberta.'),
   };
 
   /* Botões do topo. "Resolver" só aparece direto depois de assumir; antes fica no menu "…" com confirmação (requisito 2). */
@@ -62,6 +63,7 @@
     if (naFila) {
       partes.push(`<span class="acoes-menu"><button type="button" class="btn btn-fantasma btn-icone" data-acao-menu aria-label="Mais ações da conversa">${ico('more')}</button></span>`);
     }
+    if (c.status === 'resolvida') partes.push('<button type="button" class="btn btn-suave btn-sm" data-acao="reabrir">Reabrir conversa</button>');
     if (expandirHref) {
       partes.push(`<a class="btn btn-fantasma btn-icone" href="${expandirHref}" aria-label="Abrir conversa completa" data-dica="Abrir conversa completa">${ico('expand')}</a>`);
     }

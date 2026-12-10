@@ -22,18 +22,7 @@
         <div class="pagina-topo conv-topo" id="conv-header"></div>
         <section class="chat-box">
           <div class="chat-box-corpo" id="conv-mensagens"></div>
-          <form class="chat-box-form" id="form-conversa">
-            <div id="aviso-assumir-wrap"></div>
-            <div class="modo-envio" role="tablist" aria-label="Tipo de mensagem">
-              <button type="button" class="ativo" data-modo="cliente" role="tab" aria-selected="true">Responder cliente</button>
-              <button type="button" data-modo="nota" role="tab" aria-selected="false">Nota interna</button>
-            </div>
-            <div class="compositor-linha">
-              <label for="input-msg" class="sr-only">Mensagem</label>
-              <input id="input-msg" class="input" type="text" placeholder="Escreva sua resposta para o cliente..." autocomplete="off" required>
-              <button type="submit" class="btn btn-escuro" id="btn-enviar-msg">Enviar</button>
-            </div>
-          </form>
+          <div class="chat-box-form" id="compositor-host"></div>
         </section>
         </div>
 
@@ -50,6 +39,7 @@
   <script src="/js/compositor.js"></script>
   <script src="/js/effects.js"></script>
   <script src="/js/shell.js"></script>
+  <script src="/js/conversa-acoes.js"></script>
   <script src="/js/telas/conversa.js"></script>
 </body>
 </html>

@@ -56,3 +56,5 @@
 .busca-conversas .ico-wrap { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: inline-flex; pointer-events: none; color: var(--ameixa-media); }
 .busca-conversas .ico-wrap .ico { position: static; }
 button.nav-link { width: 100%; background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; color: inherit; }
+button.nav-link-discreto { font-size: var(--fs-xs); font-weight: 500; }
+.chat-box-corpo > .chat-lista { margin-top: 0; padding-top: 0; }

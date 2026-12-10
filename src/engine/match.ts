@@ -58,7 +58,7 @@ export function suggestAnswers(
       const others = otherTexts.reduce((t, text) => t + (bestAnswer(text, [answer])?.coverage ?? 0), 0);
       return { answer, score: focus * 3 + others };
     })
-    .filter((x) => x.score > 0)
+    .filter((x) => x.score >= 0.3)
     .sort((a, b) => b.score - a.score);
   return ranked.slice(0, limit).map((x) => x.answer);
 }

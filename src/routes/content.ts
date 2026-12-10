@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 import { getDb } from '../db/client';
 import { templates } from '../db/schema';
 import type { AppBindings } from '../env';
-import { answerInput, createAnswer, listAnswers, updateAnswer } from '../services/answers';
+import { answerBody, createAnswer, listAnswers, updateAnswer } from '../services/answers';
 import { assistantInput, loadAssistant, saveAssistant } from '../services/assistant';
 import { gapToAnswer, ignoreGap, listGaps } from '../services/gaps';
 import { parsePeriod, periodSince } from '../services/period';
@@ -18,14 +18,14 @@ contentRoutes.get('/respostas', async (c) => {
 });
 
 contentRoutes.post('/respostas', async (c) => {
-  const body = await readBody(c, answerInput);
+  const body = await readBody(c, answerBody);
   if ('response' in body) return body.response;
   const id = await createAnswer(getDb(c.env.DB), c.get('user').businessId, body.data, Date.now());
   return c.json({ id }, 201);
 });
 
 contentRoutes.put('/respostas/:id', async (c) => {
-  const body = await readBody(c, answerInput);
+  const body = await readBody(c, answerBody);
   if ('response' in body) return body.response;
   const done = await updateAnswer(getDb(c.env.DB), c.get('user').businessId, c.req.param('id'), body.data, Date.now());
   return done ? c.json({ ok: true }) : c.json({ erro: 'nao_encontrada' }, 404);
@@ -37,7 +37,7 @@ contentRoutes.get('/lacunas', async (c) => {
 });
 
 contentRoutes.post('/lacunas/:id/virar-resposta', async (c) => {
-  const body = await readBody(c, answerInput);
+  const body = await readBody(c, answerBody);
   if ('response' in body) return body.response;
   const id = await gapToAnswer(getDb(c.env.DB), c.get('user').businessId, c.req.param('id'), body.data, Date.now());
   return id ? c.json({ respostaId: id }, 201) : c.json({ erro: 'nao_encontrada' }, 404);

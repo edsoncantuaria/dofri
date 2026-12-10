@@ -135,3 +135,14 @@ export async function returnToBot(ctx: Ctx, id: string): Promise<Result> {
   }
   return { ok: true };
 }
+
+export async function reopen(ctx: Ctx, id: string): Promise<Result> {
+  const row = await load(ctx, id);
+  if (!row) return { ok: false, error: 'nao_encontrada' };
+  if (row.conv.status !== 'resolvida') return { ok: true };
+  await ctx.db
+    .update(conversations)
+    .set({ status: 'comigo', assignee: ctx.user.name, resolvedAt: null })
+    .where(eq(conversations.id, id));
+  return { ok: true };
+}

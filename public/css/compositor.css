@@ -1,4 +1,5 @@
 /* Compositor único (split view e conversa cheia) */
+.compositor-linha { display: flex; gap: var(--sp-2); }
 .compositor { display: flex; flex-direction: column; gap: var(--sp-2); position: relative; }
 .compositor-barra { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); }
 .compositor-abas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--nevoa); }
