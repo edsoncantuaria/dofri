@@ -41,9 +41,9 @@
           <div class="campo">
             <label>Tom de voz (prévia ao vivo abaixo)</label>
             <div class="tom-grupo" id="tom-grupo">
-              <button type="button" class="tom-btn" data-tom="direta"><strong>Direta</strong><span style="font-size:var(--fs-xs);color:var(--ameixa-media);">Curta e objetiva, sem rodeios.</span></button>
-              <button type="button" class="tom-btn" data-tom="calorosa"><strong>Calorosa</strong><span style="font-size:var(--fs-xs);color:var(--ameixa-media);">Acolhedora como balcão de bairro.</span></button>
-              <button type="button" class="tom-btn" data-tom="formal"><strong>Formal</strong><span style="font-size:var(--fs-xs);color:var(--ameixa-media);">Educada e mais cerimoniosa.</span></button>
+              <button type="button" class="tom-btn" data-tom="direta"><strong>Direta</strong><span class="tom-desc">Curta e objetiva, sem rodeios.</span></button>
+              <button type="button" class="tom-btn" data-tom="calorosa"><strong>Calorosa</strong><span class="tom-desc">Acolhedora como balcão de bairro.</span></button>
+              <button type="button" class="tom-btn" data-tom="formal"><strong>Formal</strong><span class="tom-desc">Educada e mais cerimoniosa.</span></button>
             </div>
           </div>
 
@@ -89,7 +89,7 @@
             <h2>Regras da sineta</h2>
             <button type="button" class="btn-info" aria-expanded="false" aria-label="Sobre as regras da sineta"
               data-info-titulo="Quando a sineta toca"
-              data-info="Sempre que uma dessas condições acontecer, a assistente pausa na conversa, envia um resumo para o painel e avisa a equipe no WhatsApp configurado.">i</button>
+              data-info="Sempre que uma dessas condições acontecer, a assistente pausa na conversa, envia um resumo para o painel e avisa a equipe no WhatsApp, se houver número configurado.">i</button>
           </div>
 
           <div class="grid-2">
@@ -105,15 +105,12 @@
                 <span>Reclamação ou problema em pedido/serviço</span>
               </label>
               <label class="switch">
-                <input type="checkbox" id="r-duvida">
-                <span class="switch-trilha"></span>
-                <span>Pergunta sem resposta aprovada na base</span>
-              </label>
-              <label class="switch">
                 <input type="checkbox" id="r-preco-limite">
                 <span class="switch-trilha"></span>
-                <span><strong>Limite:</strong> a <span data-assistente-nome>Bia</span> nunca promete preço que não está na base</span>
+                <span>Orçamento acima do valor ao lado</span>
               </label>
+              <p class="regra-fixa"><i class="regra-ponto" aria-hidden="true"></i><span>Sempre toca a sineta quando a pergunta não tem resposta aprovada. Não é opcional: é o que impede a <span data-assistente-nome>Bia</span> de inventar.</span></p>
+              <p class="regra-fixa"><i class="regra-ponto" aria-hidden="true"></i><span>A <span data-assistente-nome>Bia</span> só informa preço que está nas respostas aprovadas.</span></p>
             </div>
 
             <div style="display:flex;flex-direction:column;gap:var(--sp-4);">
@@ -131,28 +128,14 @@
           <div class="grid-2" style="padding-top:var(--sp-4);border-top:1.5px solid var(--nevoa);">
             <div class="campo">
               <label for="dest-resp">Quem recebe a sineta</label>
-              <select id="dest-resp" class="select">
-                <option value="Carla">Carla (Dona)</option>
-                <option value="Diego">Diego (Banho e tosa)</option>
-                <option value="Renata">Renata (Balcão)</option>
-              </select>
+              <input id="dest-resp" class="input" type="text" maxlength="60" autocomplete="off">
+              <span class="campo-ajuda">Aparece no aviso ao cliente: “já toquei a sineta para …”.</span>
             </div>
             <div class="campo">
-              <label for="dest-wa">WhatsApp da equipe (exemplo)</label>
-              <input id="dest-wa" class="input num" type="text">
+              <label for="dest-wa">WhatsApp da equipe</label>
+              <input id="dest-wa" class="input num" type="text" inputmode="tel" placeholder="+55 21 90000-0000">
+              <span class="campo-ajuda">Receba um resumo a cada sineta. Vazio = só no painel.</span>
             </div>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:var(--sp-6);">
-            <label class="switch">
-              <input type="checkbox" id="dest-painel">
-              <span class="switch-trilha"></span>
-              <span>Avisar no painel da Sineta</span>
-            </label>
-            <label class="switch">
-              <input type="checkbox" id="dest-whatsapp">
-              <span class="switch-trilha"></span>
-              <span>Mandar resumo no WhatsApp da equipe</span>
-            </label>
           </div>
         </section>
       </form>

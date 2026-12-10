@@ -42,3 +42,14 @@ export async function sendEmailViaN8n(
     return false;
   }
 }
+
+/** Resumo da sineta para o WhatsApp da equipe (só quando o número foi configurado). */
+export async function notifyTeam(
+  env: Env,
+  assistant: { name: string; notifyNumber: string },
+  info: { conversationId: string; reason: string; question: string },
+): Promise<Delivery> {
+  if (!assistant.notifyNumber) return 'nao_configurado';
+  const text = `${assistant.name} tocou a sineta: ${info.reason}.\nCliente: “${info.question}”\nAbra o painel da Sineta para assumir a conversa.`;
+  return sendWhatsapp(env, { conversationId: info.conversationId, to: assistant.notifyNumber, text });
+}

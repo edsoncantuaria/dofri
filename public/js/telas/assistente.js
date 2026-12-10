@@ -1,0 +1,93 @@
+/* Sineta — A assistente: identidade, tom, horário e regras da sineta, salvos no D1 */
+(function () {
+  const S = window.SINETA;
+  const { api } = S;
+  const $ = id => document.getElementById(id);
+  const PREVIA = {
+    direta: 'Banho completo: R$ 55 (pequeno), R$ 75 (médio), R$ 95 (grande). Quer agendar?',
+    calorosa: 'Claro! O banho completo sai R$ 55 no porte pequeno, R$ 75 no médio e R$ 95 no grande. Posso ver um horário para o seu pet?',
+    formal: 'Prezado(a), o banho completo custa R$ 55 (pequeno), R$ 75 (médio) e R$ 95 (grande). Deseja agendar um horário?',
+  };
+  let tom = 'calorosa';
+
+  function definirTom(valor) {
+    tom = valor;
+    document.querySelectorAll('[data-tom]').forEach(b => {
+      const ativo = b.dataset.tom === valor;
+      b.classList.toggle('ativo', ativo);
+      b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+    $('previa-tom-texto').textContent = PREVIA[valor];
+  }
+
+  const listaPalavras = txt => txt.split(',').map(p => p.trim()).filter(Boolean);
+
+  function preencher(cfg, negocio) {
+    $('ass-nome').value = cfg.name;
+    $('ass-negocio').value = negocio.nome;
+    $('ass-saudacao').value = cfg.greeting;
+    $('ass-fora').value = cfg.afterHours;
+    $('hor-seg').value = cfg.hours.segSex;
+    $('hor-sab').value = cfg.hours.sabado;
+    $('hor-dom').value = cfg.hours.domingo;
+    $('r-humano').checked = cfg.rules.humanRequest;
+    $('r-reclamacao').checked = cfg.rules.complaint;
+    $('r-preco-limite').checked = cfg.rules.valueAbove;
+    $('r-valor').value = cfg.rules.valueAboveReais;
+    $('r-palavras').value = cfg.rules.keywords.join(', ');
+    $('dest-resp').value = cfg.responsible;
+    $('dest-wa').value = cfg.notifyNumber;
+    definirTom(cfg.tone);
+  }
+
+  function coletar(base) {
+    return {
+      name: $('ass-nome').value,
+      tone: tom,
+      greeting: $('ass-saudacao').value,
+      afterHours: $('ass-fora').value,
+      hours: { segSex: $('hor-seg').value, sabado: $('hor-sab').value, domingo: $('hor-dom').value },
+      rules: {
+        humanRequest: $('r-humano').checked,
+        complaint: $('r-reclamacao').checked,
+        noAnswer: true,
+        valueAbove: $('r-preco-limite').checked,
+        valueAboveReais: Number($('r-valor').value) || 0,
+        keywords: listaPalavras($('r-palavras').value),
+      },
+      responsible: $('dest-resp').value,
+      notifyPanel: true,
+      notifyNumber: $('dest-wa').value,
+      neverPromisePrice: base.neverPromisePrice,
+    };
+  }
+
+  async function salvar(base, cidade) {
+    const form = $('form-assistente');
+    if (!form.reportValidity()) return;
+    const botao = $('btn-salvar-assistente');
+    botao.disabled = true;
+    try {
+      await api.put('/assistente', coletar(base));
+      await api.put('/negocio', { nome: $('ass-negocio').value, cidade });
+      await S.carregarSessao(true);
+      S.aplicarNomeAssistente();
+      S.toast('Alterações salvas. A assistente já usa a nova configuração.');
+    } catch {
+      S.toast('Não consegui salvar. Confira os campos e tente de novo.', 'erro');
+    } finally {
+      botao.disabled = false;
+    }
+  }
+
+  async function iniciar() {
+    const sessao = await S.montarShell('assistente');
+    const cfg = await api.get('/assistente');
+    preencher(cfg, sessao.negocio);
+    document.querySelectorAll('[data-tom]').forEach(b => b.addEventListener('click', () => definirTom(b.dataset.tom)));
+    $('btn-salvar-assistente').addEventListener('click', () => salvar(cfg, sessao.negocio.cidade));
+    $('form-assistente').addEventListener('submit', e => e.preventDefault());
+  }
+
+  iniciar();
+})();

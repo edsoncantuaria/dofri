@@ -12,6 +12,7 @@ import { loadAssistant } from './assistant';
 import { answerTitleMap } from './conv-query';
 import { recordEvent } from './events';
 import { recordGap } from './gaps';
+import { notifyTeam } from './outbound';
 import { buildSummary } from './summary';
 
 export const inboundInput = z.object({
@@ -180,6 +181,7 @@ export async function ingest(ctx: Ctx, input: InboundInput): Promise<InboundResu
   await db.insert(messages).values({ ...botMessage, rangSineta: true });
   await db.update(conversations).set({ lastMessageAt: now + 1 }).where(eq(conversations.id, conv.id));
   await applySineta(ctx, conv, decision, assistant.name);
+  if (!ctx.isTest) await notifyTeam(ctx.env, assistant, { conversationId: conv.id, reason: decision.reason, question: input.text });
   if (decision.trigger === 'sem_resposta') {
     await recordGap(db, { businessId, conversationId: conv.id, messageId: inboundId, question: input.text }, now);
   }

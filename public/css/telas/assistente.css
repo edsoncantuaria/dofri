@@ -9,5 +9,8 @@
   display: flex; flex-direction: column; gap: 4px;
 }
 .tom-btn.ativo { border-color: var(--ameixa); background: var(--ameixa); color: var(--giz); }
-.tom-btn.ativo span { color: var(--ameixa-clara); }
 @media (max-width: 640px) { .tom-grupo { grid-template-columns: 1fr; } }
+.regra-fixa { display: flex; gap: 10px; font-size: var(--fs-sm); color: var(--ameixa-media); line-height: 1.5; }
+.regra-ponto { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--ameixa-media); }
+.tom-desc { font-size: var(--fs-xs); color: var(--ameixa-media); }
+.tom-btn.ativo .tom-desc { color: var(--giz); }
