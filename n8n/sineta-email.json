@@ -1,0 +1,169 @@
+{
+  "name": "Sineta · e-mail de redefinição de senha",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sineta-email",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "c0",
+      "name": "Sineta: pedido de e-mail",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "sineta-email"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "s1",
+              "leftValue": "={{ $json.headers['x-sineta-secret'] }}",
+              "rightValue": "={{ $env.N8N_OUTBOUND_SECRET }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "s2",
+              "leftValue": "={{ $env.N8N_OUTBOUND_SECRET }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c1",
+      "name": "Segredo confere?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.MAIL_FROM }}",
+        "toEmail": "={{ $('Sineta: pedido de e-mail').item.json.body.to }}",
+        "subject": "={{ $('Sineta: pedido de e-mail').item.json.body.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $('Sineta: pedido de e-mail').item.json.body.text }}",
+        "options": {}
+      },
+      "id": "c2",
+      "name": "Enviar e-mail (SMTP)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        -80
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "smtp-sineta",
+          "name": "SMTP Sineta"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "c3",
+      "name": "Responder 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { erro: \"nao_autorizado\" } }}",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "c4",
+      "name": "Responder 401",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        140
+      ]
+    }
+  ],
+  "connections": {
+    "Sineta: pedido de e-mail": {
+      "main": [
+        [
+          {
+            "node": "Segredo confere?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Segredo confere?": {
+      "main": [
+        [
+          {
+            "node": "Enviar e-mail (SMTP)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 401",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar e-mail (SMTP)": {
+      "main": [
+        [
+          {
+            "node": "Responder 200",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

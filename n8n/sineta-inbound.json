@@ -1,0 +1,178 @@
+{
+  "name": "Sineta · WhatsApp → Sineta → resposta",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sineta-whatsapp",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1",
+      "name": "Evolution: mensagem recebida",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "sineta-whatsapp-inbound"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body ?? $input.first().json;\nconst data = body.data ?? {};\nconst key = data.key ?? {};\nconst jid = String(key.remoteJid ?? '');\nconst text = data.message?.conversation ?? data.message?.extendedTextMessage?.text ?? '';\nconst isPrivateChat = jid.endsWith('@s.whatsapp.net');\nif (key.fromMe || !isPrivateChat || !String(text).trim()) return [];\nreturn [{ json: {\n  phone: jid.split('@')[0],\n  name: data.pushName ?? '',\n  text: String(text).trim(),\n  externalId: key.id ?? '',\n} }];"
+      },
+      "id": "a2",
+      "name": "Normalizar mensagem",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SINETA_URL }}/api/inbound",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-sineta-secret",
+              "value": "={{ $env.SINETA_INBOUND_SECRET }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { negocio: $env.SINETA_BUSINESS_ID, phone: $json.phone, name: $json.name, text: $json.text, externalId: $json.externalId } }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "a3",
+      "name": "Sineta decide",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.reply }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a4",
+      "name": "Tem resposta para o cliente?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EVOLUTION_URL }}/message/sendText/{{ $env.EVOLUTION_INSTANCE }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $env.EVOLUTION_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { number: $('Normalizar mensagem').item.json.phone, text: $json.reply } }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a5",
+      "name": "Enviar pelo WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        -60
+      ]
+    }
+  ],
+  "connections": {
+    "Evolution: mensagem recebida": {
+      "main": [
+        [
+          {
+            "node": "Normalizar mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar mensagem": {
+      "main": [
+        [
+          {
+            "node": "Sineta decide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sineta decide": {
+      "main": [
+        [
+          {
+            "node": "Tem resposta para o cliente?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem resposta para o cliente?": {
+      "main": [
+        [
+          {
+            "node": "Enviar pelo WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}
