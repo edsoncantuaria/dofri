@@ -2,8 +2,9 @@ import { and, eq, sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { PLANS } from '../billing/plans';
+import { isConfigured } from '../billing/mercadopago';
 import { getDb } from '../db/client';
-import { businesses, conversations, gaps, messages } from '../db/schema';
+import { answers, businesses, conversations, gaps, messages } from '../db/schema';
 import type { AppBindings } from '../env';
 import { PET_SHOP_MODELS, parseMarkdownAnswers } from '../services/answer-models';
 import { createAnswer } from '../services/answers';
@@ -38,6 +39,24 @@ sessionRoutes.get('/sessao', async (c) => {
     assistente: { nome: assistant.name },
     totais: { filaSineta: fila?.n ?? 0, lacunasAbertas: abertas?.n ?? 0 },
     webhook: { url: `${c.env.APP_URL}/api/inbound`, negocio: business.id },
+  });
+});
+
+/** Estado das integrações deste ambiente (só presença, nunca valores) para a tela de status. */
+sessionRoutes.get('/status', async (c) => {
+  const db = getDb(c.env.DB);
+  const active = await db
+    .select({ n: sql<number>`count(*)` })
+    .from(answers)
+    .where(and(eq(answers.businessId, c.get('user').businessId), eq(answers.status, 'ativa')))
+    .get();
+  const ia = c.env.AI_STUB === '1' ? 'teste' : c.env.OPENROUTER_API_KEY ? 'openrouter' : 'nao_configurada';
+  return c.json({
+    respostasAtivas: active?.n ?? 0,
+    ia,
+    envioWhatsapp: Boolean(c.env.N8N_OUTBOUND_URL),
+    email: Boolean(c.env.N8N_EMAIL_URL),
+    pagamento: isConfigured(c.env),
   });
 });
 
