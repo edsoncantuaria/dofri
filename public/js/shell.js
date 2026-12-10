@@ -103,6 +103,8 @@
         ${ico(i.icon)}<span>${esc(i.label)}</span>
         ${i.badge != null ? `<span class="m-badge" data-nav-badge="${i.id}" ${i.badge > 0 ? '' : 'hidden'}>${i.badge}</span>` : ''}
       </a>`).join('');
+    const antiga = document.getElementById('mobile-sheet');
+    if (antiga) antiga.remove();
     const sheet = document.createElement('div');
     sheet.id = 'mobile-sheet';
     sheet.className = 'mobile-sheet';

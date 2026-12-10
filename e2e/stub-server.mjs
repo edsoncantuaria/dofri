@@ -1,5 +1,6 @@
 // Dublê local do n8n e do Mercado Pago para os testes e2e. Não é usado fora deles.
 import { createServer } from 'node:http';
+import { URL } from 'node:url';
 
 const SECRET = 'e2e-n8n-secret';
 const state = { emails: [], outbound: [], payments: new Map() };

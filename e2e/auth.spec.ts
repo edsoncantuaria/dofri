@@ -89,6 +89,7 @@ test.describe('conta e acesso', () => {
     await expect(page.locator('#form-login')).toBeVisible();
     await entrar(page, email, 'nova-senha-e2e-99');
 
+    await page.goto('about:blank');
     await page.context().clearCookies();
     await page.goto(link ?? '');
     await page.fill('#novasenha', 'outra-senha-e2e-99');

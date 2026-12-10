@@ -71,7 +71,7 @@
       await api.put('/assistente', coletar(base));
       await api.put('/negocio', { nome: $('ass-negocio').value, cidade });
       await S.carregarSessao(true);
-      S.aplicarNomeAssistente();
+      await S.montarShell('assistente');
       S.toast('Alterações salvas. A assistente já usa a nova configuração.');
     } catch {
       S.toast('Não consegui salvar. Confira os campos e tente de novo.', 'erro');
