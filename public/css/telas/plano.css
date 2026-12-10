@@ -47,3 +47,10 @@
 @media (max-width: 960px) {
   .checkout-grid, .planos-seletor, .mod-grupo { grid-template-columns: 1fr; }
 }
+.aviso-config {
+  display: flex; gap: 10px; padding: var(--sp-4);
+  border: 1.5px solid var(--alerta-borda); background: var(--alerta-fundo);
+  border-radius: var(--radius-card); font-size: var(--fs-sm);
+}
+.cobranca { display: flex; flex-direction: column; gap: 6px; padding-bottom: var(--sp-3); border-bottom: 1.5px solid var(--nevoa); }
+.cobranca:last-child { border-bottom: 0; }

@@ -17,17 +17,11 @@
         <div class="pagina-topo-esq">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <h1>Plano e pagamento</h1>
-            <span class="chip chip-sucesso" id="chip-plano-atual">Plano Loja · R$ 149/mês</span>
-            <button type="button" class="btn-info" aria-expanded="false" aria-label="Sobre os planos desta demonstração"
-              data-info-titulo="Sobre esta demonstração"
-              data-info="O Pet Shop Rabo Abanando e os valores desta tela são fictícios nesta demonstração. O checkout simula à vista, parcelamento de 2 a 12x com centavos certos, metade agora + resto depois e pagamento parcial com saldo restante, sem cobrar nada de verdade.">i</button>
+            <span class="chip chip-sucesso" id="chip-plano-atual" hidden></span>
           </div>
-          <p class="pagina-apoio">Simule o pagamento em modo teste. Produção fica bloqueada até configurar as chaves reais.</p>
+          <p class="pagina-apoio">Escolha o plano e como pagar. O pagamento é feito no Checkout Pro do Mercado Pago; a Sineta só registra a cobrança e o saldo.</p>
         </div>
-        <div class="pagina-acoes">
-          <button type="button" class="btn btn-secundario btn-sm" id="btn-guard-prod">Modo teste · Alternar para produção</button>
-        </div>
-      </div>
+</div>
 
       <section class="planos-seletor" id="planos-seletor" aria-label="Escolher plano"></section>
 
@@ -45,23 +39,14 @@
           <!-- Detalhe dinâmico por modalidade -->
           <div id="detalhe-modalidade" style="padding:var(--sp-4);background:var(--giz);border-radius:var(--radius-card);"></div>
 
-          <div class="campo">
-            <label for="sel-metodo">Meio de pagamento</label>
-            <select id="sel-metodo" class="select">
-              <option value="Pix">Pix (aprovação na hora)</option>
-              <option value="Cartão de crédito">Cartão de crédito</option>
-              <option value="Boleto">Boleto bancário</option>
-            </select>
-          </div>
-
-          <button type="button" class="btn btn-primario btn-lg btn-bloco" id="btn-pagar-teste">Confirmar pagamento (modo teste)</button>
-
-          <div id="comprovante-wrap" hidden></div>
+          <div id="aviso-config" class="aviso-config" hidden></div>
+          <button type="button" class="btn btn-primario btn-lg btn-bloco" id="btn-pagar">Ir para o pagamento</button>
+          <p class="campo-ajuda" id="retorno-pagamento" role="status" hidden></p>
         </section>
 
         <aside class="card" style="display:flex;flex-direction:column;gap:var(--sp-4);">
           <h2>Histórico de pagamentos</h2>
-          <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Mostra pagamentos feitos e eventual saldo pendente.</p>
+          <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Cobranças geradas, valores pagos e saldo pendente.</p>
           <div id="historico-lista" style="display:flex;flex-direction:column;gap:var(--sp-3);"></div>
         </aside>
       </div>

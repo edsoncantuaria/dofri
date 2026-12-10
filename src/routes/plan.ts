@@ -1,16 +1,26 @@
+import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { PLANS } from '../billing/plans';
 import { chargeInput, createCharge, listCharges, payBalance } from '../billing/service';
 import { isConfigured } from '../billing/mercadopago';
 import { getDb } from '../db/client';
+import { businesses } from '../db/schema';
 import type { AppBindings } from '../env';
 import { readBody } from './http';
 
 export const planRoutes = new Hono<AppBindings>();
 
 planRoutes.get('/', async (c) => {
-  const cobrancas = await listCharges(getDb(c.env.DB), c.get('user').businessId);
-  return c.json({ planos: PLANS, cobrancas, pagamentoConfigurado: isConfigured(c.env) });
+  const db = getDb(c.env.DB);
+  const { businessId } = c.get('user');
+  const business = await db.select().from(businesses).where(eq(businesses.id, businessId)).get();
+  const cobrancas = await listCharges(db, businessId);
+  return c.json({
+    planos: PLANS,
+    cobrancas,
+    pagamentoConfigurado: isConfigured(c.env),
+    atual: business?.planId ? { planId: business.planId, status: business.planStatus } : null,
+  });
 });
 
 planRoutes.post('/cobrancas', async (c) => {
