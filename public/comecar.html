@@ -16,8 +16,7 @@
         <span>Sineta</span>
       </a>
       <div style="display:flex;align-items:center;gap:10px;">
-        <span class="selo-demo">DEMO</span>
-        <a class="btn btn-secundario btn-sm" href="conversas.html" style="background:transparent;color:var(--giz);border-color:rgba(255,255,255,0.35);">Ir para o painel</a>
+        <a class="btn btn-secundario btn-sm" id="link-painel" href="conversas.html" hidden style="background:transparent;color:var(--giz);border-color:rgba(255,255,255,0.35);">Ir para o painel</a>
       </div>
     </div>
   </header>
@@ -31,50 +30,69 @@
     </div>
 
     <section class="card" id="step-1">
-      <h1 style="margin-bottom:6px;">Como é o seu negócio e como a assistente se chama?</h1>
-      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Trocar o nome da assistente atualiza todas as telas da Sineta.</p>
+      <h1 style="margin-bottom:6px;">Crie sua conta e conte sobre o negócio</h1>
+      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Em 4 passos a assistente está pronta para testar. Trocar o nome dela atualiza todas as telas da Sineta.</p>
+      <div id="bloco-conta">
+        <div class="grid-2" style="margin-bottom:var(--sp-4);">
+          <div class="campo">
+            <label for="onb-nome">Seu nome</label>
+            <input id="onb-nome" class="input" type="text" autocomplete="name" placeholder="Ex.: Carla Mendes" required>
+          </div>
+          <div class="campo">
+            <label for="onb-email">E-mail</label>
+            <input id="onb-email" class="input" type="email" autocomplete="email" placeholder="seu@negocio.com.br" required>
+          </div>
+        </div>
+        <div class="campo" style="margin-bottom:var(--sp-4);">
+          <label for="onb-senha">Crie uma senha</label>
+          <input id="onb-senha" class="input" type="password" autocomplete="new-password" minlength="8" required>
+          <span class="campo-ajuda">Mínimo de 8 caracteres.</span>
+        </div>
+      </div>
       <div class="grid-2">
         <div class="campo">
           <label for="onb-negocio">Nome do negócio</label>
-          <input id="onb-negocio" class="input" type="text">
+          <input id="onb-negocio" class="input" type="text" maxlength="80" required>
         </div>
         <div class="campo">
           <label for="onb-bot">Nome da assistente</label>
-          <input id="onb-bot" class="input" type="text">
+          <input id="onb-bot" class="input" type="text" maxlength="40" value="Bia" required>
           <span class="campo-ajuda">Ex.: Bia, Lu, Sofia ou o nome que seus clientes já conhecem.</span>
         </div>
       </div>
+      <p class="campo-erro" id="erro-onb" role="alert" hidden></p>
       <div class="onb-rodape">
         <a class="btn btn-fantasma" href="index.html">Voltar à página inicial</a>
-        <button type="button" class="btn btn-primario" data-proximo="2">Continuar para WhatsApp</button>
+        <button type="button" class="btn btn-primario" data-proximo="2" id="btn-passo-1">Criar conta e continuar</button>
       </div>
     </section>
 
     <section class="card" id="step-2" hidden>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
         <h1>Conecte o número do WhatsApp</h1>
-        <span class="chip chip-atencao">TESTE · número simulado</span>
       </div>
-      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Usamos a WhatsApp Cloud API oficial. Experimente alternar os estados abaixo para ver o fluxo real.</p>
-
-      <div class="campo" style="margin-bottom:var(--sp-4);">
-        <label for="onb-numero">Número comercial (exemplo)</label>
-        <input id="onb-numero" class="input num" type="text" value="+55 (21) 90000-0001">
+      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Um gateway de WhatsApp (Evolution API) e um fluxo n8n entregam as mensagens à Sineta. Aponte o fluxo para os dados abaixo.</p>
+      <div class="grid-2" style="margin-bottom:var(--sp-4);">
+        <div class="campo">
+          <label for="onb-webhook">URL de entrada (POST)</label>
+          <input id="onb-webhook" class="input num" type="text" readonly>
+        </div>
+        <div class="campo">
+          <label for="onb-negocio-id">Identificador do negócio</label>
+          <input id="onb-negocio-id" class="input num" type="text" readonly>
+          <span class="campo-ajuda">Vai no campo <code>negocio</code> do corpo. O segredo vai no header <code>x-sineta-secret</code>.</span>
+        </div>
       </div>
-
       <div class="status-wa" id="wa-status-box">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <strong id="wa-status-titulo">Aguardando verificação</strong>
+          <strong id="wa-status-titulo">Aguardando a primeira mensagem</strong>
           <span class="chip" id="wa-status-chip">Aguardando</span>
         </div>
-        <p id="wa-status-texto" style="font-size:var(--fs-sm);color:var(--ameixa-media);">Clique em “Verificar conexão” para testar o webhook e a janela de 24h no número simulado.</p>
+        <p id="wa-status-texto" style="font-size:var(--fs-sm);color:var(--ameixa-media);">A conexão só conta como feita depois que o gateway entregar uma mensagem real. Você pode continuar e conectar depois.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button type="button" class="btn btn-secundario btn-sm" id="btn-wa-verificar">Verificar conexão</button>
-          <button type="button" class="btn btn-secundario btn-sm" id="btn-wa-erro">Simular erro de token</button>
-          <button type="button" class="btn btn-fantasma btn-sm" id="btn-wa-aguardar">Resetar</button>
         </div>
       </div>
-
       <div class="onb-rodape">
         <button type="button" class="btn btn-secundario" data-proximo="1">Voltar</button>
         <button type="button" class="btn btn-primario" data-proximo="3">Continuar para respostas</button>
@@ -83,13 +101,13 @@
 
     <section class="card" id="step-3" hidden>
       <h1 style="margin-bottom:6px;">Importe suas primeiras respostas</h1>
-      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">A <span data-assistente-nome>Bia</span> só responde com o que estiver aqui. Escolha como começar.</p>
+      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">A assistente só responde com o que você aprovar. Dá para pular e escrever depois em “Minhas respostas”.</p>
 
       <div class="grid-3" style="margin-bottom:var(--sp-5);">
         <button type="button" class="card" id="opt-modelos" style="text-align:left;cursor:pointer;border-color:var(--ameixa);">
           <span class="chip chip-suave" style="margin-bottom:8px;">Mais rápido</span>
           <h3 style="margin-bottom:6px;">8 modelos de pet shop</h3>
-          <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Banho, preços, táxi-dog, vacinas e pagamento prontos para revisar.</p>
+          <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Banho, preços, táxi-dog, vacinas e pagamento entram como rascunho para você revisar.</p>
         </button>
         <button type="button" class="card" id="opt-colar" style="text-align:left;cursor:pointer;">
           <span class="chip" style="margin-bottom:8px;">Markdown</span>
@@ -106,9 +124,10 @@
 
       <div class="campo" id="box-colar-md" hidden>
         <label for="onb-md">Cole suas respostas em markdown</label>
-        <textarea id="onb-md" class="textarea" placeholder="### Horário de atendimento&#10;Segunda a sexta das 8h30 às 19h."></textarea>
+        <textarea id="onb-md" class="textarea" rows="6" placeholder="### Horário de atendimento&#10;Segunda a sexta das 8h30 às 19h."></textarea>
+        <button type="button" class="btn btn-secundario btn-sm" id="btn-importar-md" style="align-self:flex-start;margin-top:8px;">Importar este texto</button>
       </div>
-      <div class="chip chip-sucesso" id="md-resumo" style="padding:10px 14px;border-radius:var(--radius-sm);">8 respostas modelo do Pet Shop Rabo Abanando carregadas para revisão.</div>
+      <p class="chip chip-sucesso" id="md-resumo" role="status" style="padding:10px 14px;border-radius:var(--radius-sm);white-space:normal;" hidden></p>
 
       <div class="onb-rodape">
         <button type="button" class="btn btn-secundario" data-proximo="2">Voltar</button>
@@ -118,7 +137,7 @@
 
     <section class="card" id="step-4" hidden>
       <h1 style="margin-bottom:6px;">Horário e regra da sineta</h1>
-      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Defina quando a <span data-assistente-nome>Bia</span> chama alguém da equipe.</p>
+      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Defina o horário e quem a assistente chama quando precisar de uma pessoa.</p>
 
       <div class="grid-2" style="margin-bottom:var(--sp-5);">
         <div class="campo">
@@ -127,30 +146,17 @@
         </div>
         <div class="campo">
           <label for="onb-resp">Quem recebe a sineta primeiro</label>
-          <select id="onb-resp" class="select">
-            <option value="Carla">Carla (Dona)</option>
-            <option value="Diego">Diego (Banho e tosa)</option>
-            <option value="Renata">Renata (Balcão)</option>
-          </select>
+          <input id="onb-resp" class="input" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: Carla">
         </div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:12px;padding:var(--sp-4);background:var(--giz);border-radius:var(--radius-card);">
         <label class="switch">
-          <input type="checkbox" id="regra-duvida" checked>
-          <span class="switch-trilha"></span>
-          <span>Tocar a sineta quando a pergunta não estiver nas minhas respostas</span>
-        </label>
-        <label class="switch">
           <input type="checkbox" id="regra-reclamacao" checked>
           <span class="switch-trilha"></span>
-          <span>Tocar a sineta em qualquer reclamação ou pedido de humano</span>
+          <span>Tocar a sineta em reclamação ou quando o cliente pedir uma pessoa</span>
         </label>
-        <label class="switch">
-          <input type="checkbox" id="regra-preco" checked>
-          <span class="switch-trilha"></span>
-          <span>Nunca prometer preço ou desconto fora da base aprovada</span>
-        </label>
+        <p class="campo-ajuda">Pergunta sem resposta aprovada sempre toca a sineta. As demais regras ficam em “A assistente”.</p>
       </div>
 
       <div class="onb-rodape">

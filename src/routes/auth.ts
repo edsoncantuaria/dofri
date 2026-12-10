@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
-import { requireSession, SESSION_COOKIE } from '../auth/middleware';
+import { SESSION_COOKIE } from '../auth/middleware';
 import {
   SESSION_TTL,
   forgotInput,
@@ -12,6 +12,7 @@ import {
   requestReset,
   resetInput,
   resetPassword,
+  sessionUser,
 } from '../auth/service';
 import { getDb } from '../db/client';
 import type { AppBindings } from '../env';
@@ -68,4 +69,9 @@ authRoutes.post('/redefinir', async (c) => {
   return result === 'ok' ? c.json({ ok: true }) : c.json({ erro: result }, 400);
 });
 
-authRoutes.get('/sessao', requireSession, (c) => c.json({ ok: true }));
+/** Estado da sessão sem exigir login: a tela de cadastro usa para saber se já há conta aberta. */
+authRoutes.get('/sessao', async (c) => {
+  const token = getCookie(c, SESSION_COOKIE);
+  const user = token ? await sessionUser(getDb(c.env.DB), token, Date.now()) : null;
+  return c.json({ logado: user !== null });
+});
