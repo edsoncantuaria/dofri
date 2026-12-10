@@ -1,0 +1,8 @@
+# Copie para .dev.vars (ignorado pelo git). Em produção use `wrangler secret put <NOME>`.
+INBOUND_SECRET=troque-por-um-segredo-longo
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=inclusionai/ling-3.0-flash
+N8N_OUTBOUND_URL=http://localhost:5678/webhook/sineta-saida
+N8N_OUTBOUND_SECRET=troque-por-outro-segredo
+MERCADOPAGO_ACCESS_TOKEN=
+MERCADOPAGO_WEBHOOK_SECRET=

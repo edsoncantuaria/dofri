@@ -1,0 +1,26 @@
+export interface Env {
+  DB: D1Database;
+  ASSETS: Fetcher;
+  APP_URL: string;
+  INBOUND_SECRET?: string;
+  OPENROUTER_API_KEY?: string;
+  OPENROUTER_MODEL?: string;
+  /** Só para testes: troca a chamada ao OpenRouter por um stub determinístico. */
+  AI_STUB?: string;
+  N8N_OUTBOUND_URL?: string;
+  N8N_EMAIL_URL?: string;
+  N8N_OUTBOUND_SECRET?: string;
+  MERCADOPAGO_ACCESS_TOKEN?: string;
+  MERCADOPAGO_WEBHOOK_SECRET?: string;
+  /** Só para testes: aponta o cliente do Mercado Pago para um servidor local. */
+  MERCADOPAGO_API_BASE?: string;
+}
+
+export interface SessionUser {
+  userId: string;
+  businessId: string;
+  name: string;
+  email: string;
+}
+
+export type AppBindings = { Bindings: Env; Variables: { user: SessionUser } };

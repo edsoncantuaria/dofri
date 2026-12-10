@@ -1,0 +1,89 @@
+import { and, eq, sql } from 'drizzle-orm';
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { PLANS } from '../billing/plans';
+import { getDb } from '../db/client';
+import { businesses, conversations, gaps, messages } from '../db/schema';
+import type { AppBindings } from '../env';
+import { PET_SHOP_MODELS, parseMarkdownAnswers } from '../services/answer-models';
+import { createAnswer } from '../services/answers';
+import { loadAssistant } from '../services/assistant';
+import { readBody } from './http';
+
+export const sessionRoutes = new Hono<AppBindings>();
+
+/** Dados que o shell de todas as telas precisa: negócio, assistente e contadores da navegação. */
+sessionRoutes.get('/sessao', async (c) => {
+  const user = c.get('user');
+  const db = getDb(c.env.DB);
+  const business = await db.select().from(businesses).where(eq(businesses.id, user.businessId)).get();
+  if (!business) return c.json({ erro: 'nao_encontrada' }, 404);
+  const assistant = await loadAssistant(db, business.id);
+  const [fila, abertas] = await Promise.all([
+    db.select({ n: sql<number>`count(*)` }).from(conversations).where(and(eq(conversations.businessId, business.id), eq(conversations.status, 'sineta'), eq(conversations.isTest, false))).get(),
+    db.select({ n: sql<number>`count(*)` }).from(gaps).where(and(eq(gaps.businessId, business.id), eq(gaps.status, 'aberta'))).get(),
+  ]);
+  return c.json({
+    usuario: { nome: user.name, email: user.email },
+    negocio: {
+      id: business.id,
+      nome: business.name,
+      cidade: business.city,
+      demo: business.isDemo,
+      whatsapp: business.whatsappStatus,
+      onboardingConcluido: business.onboardingDone,
+      plano: PLANS.find((p) => p.id === business.planId)?.nome ?? null,
+      planoStatus: business.planStatus,
+    },
+    assistente: { nome: assistant.name },
+    totais: { filaSineta: fila?.n ?? 0, lacunasAbertas: abertas?.n ?? 0 },
+    webhook: { url: `${c.env.APP_URL}/api/inbound`, negocio: business.id },
+  });
+});
+
+const businessInput = z.object({
+  nome: z.string().trim().min(2).max(80),
+  cidade: z.string().trim().max(60).default(''),
+  concluirOnboarding: z.boolean().optional(),
+});
+
+sessionRoutes.put('/negocio', async (c) => {
+  const body = await readBody(c, businessInput);
+  if ('response' in body) return body.response;
+  const { data } = body;
+  await getDb(c.env.DB)
+    .update(businesses)
+    .set({ name: data.nome, city: data.cidade, ...(data.concluirOnboarding ? { onboardingDone: true } : {}) })
+    .where(eq(businesses.id, c.get('user').businessId));
+  return c.json({ ok: true });
+});
+
+/** "Verificar conexão": só vale como conectado depois que o gateway entregou uma mensagem real. */
+sessionRoutes.get('/whatsapp/status', async (c) => {
+  const { businessId } = c.get('user');
+  const db = getDb(c.env.DB);
+  const business = await db.select().from(businesses).where(eq(businesses.id, businessId)).get();
+  const received = await db
+    .select({ n: sql<number>`count(*)` })
+    .from(messages)
+    .innerJoin(conversations, eq(conversations.id, messages.conversationId))
+    .where(and(eq(messages.businessId, businessId), eq(messages.author, 'cliente'), eq(conversations.isTest, false)))
+    .get();
+  return c.json({ status: business?.whatsappStatus ?? 'desconectado', mensagensRecebidas: received?.n ?? 0 });
+});
+
+const importInput = z.object({
+  modelos: z.boolean().optional(),
+  markdown: z.string().max(60_000).optional(),
+});
+
+sessionRoutes.post('/respostas/importar', async (c) => {
+  const body = await readBody(c, importInput);
+  if ('response' in body) return body.response;
+  const { businessId } = c.get('user');
+  const db = getDb(c.env.DB);
+  const incoming = [...(body.data.modelos ? PET_SHOP_MODELS : []), ...parseMarkdownAnswers(body.data.markdown ?? '')];
+  if (!incoming.length) return c.json({ erro: 'nada_para_importar' }, 400);
+  for (const answer of incoming) await createAnswer(db, businessId, answer, Date.now());
+  return c.json({ importadas: incoming.length }, 201);
+});
