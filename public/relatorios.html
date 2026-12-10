@@ -16,14 +16,14 @@
       <div class="pagina-topo">
         <div class="pagina-topo-esq">
           <h1>Relatórios</h1>
-          <p class="pagina-apoio">Números conferidos direto de uma única fonte — conversas resolvidas pela <span data-assistente-nome>Bia</span>, sinetas e lacunas.</p>
+          <p class="pagina-apoio">Números calculados dos eventos reais do período: conversas resolvidas pela <span data-assistente-nome>Bia</span>, sinetas e lacunas.</p>
         </div>
         <div class="pagina-acoes">
           <label for="sel-periodo" class="sr-only">Selecionar período</label>
           <select id="sel-periodo" class="select" style="width:auto;">
-            <option value="9">01/12 a 09/12/2026 (9 dias)</option>
-            <option value="7">Últimos 7 dias (03–09/12)</option>
-            <option value="1">Hoje (09/12/2026)</option>
+            <option value="hoje">Hoje</option>
+            <option value="7d">Últimos 7 dias</option>
+            <option value="30d">Últimos 30 dias</option>
           </select>
           <button type="button" class="btn btn-primario btn-sm" id="btn-exportar-csv">Exportar CSV</button>
         </div>
@@ -32,29 +32,29 @@
       <section class="grid-4 kpi-grid-mobile" style="margin-bottom:var(--sp-6);" aria-label="Indicadores do período">
         <div class="kpi-card">
           <span class="kpi-rotulo">Total de conversas</span>
-          <span class="kpi-valor num" id="rel-total">144</span>
-          <span class="kpi-detalhe" id="rel-sub">108 pela Bia + 36 sinetas</span>
+          <span class="kpi-valor num" id="rel-total">—</span>
+          <span class="kpi-detalhe" id="rel-sub">&nbsp;</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-rotulo">Resolvidas pela <span data-assistente-nome>Bia</span></span>
-          <span class="kpi-valor num" id="rel-bot">108</span>
-          <span class="kpi-detalhe num" id="rel-taxa">75% do total</span>
+          <span class="kpi-valor num" id="rel-bot">—</span>
+          <span class="kpi-detalhe num" id="rel-taxa">&nbsp;</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-rotulo">Tempo médio até assumir</span>
-          <span class="kpi-valor num">3<span class="un">min</span>40<span class="un">s</span></span>
+          <span class="kpi-valor num" id="rel-espera">—</span>
           <span class="kpi-detalhe">Da sineta ao 1º humano</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-rotulo">Lacunas (abertas / fechadas)</span>
-          <span class="kpi-valor num" id="rel-lacunas">5 / 7</span>
+          <span class="kpi-valor num" id="rel-lacunas">—</span>
           <span class="kpi-detalhe">Fechadas viraram resposta</span>
         </div>
       </section>
 
       <section class="card" style="margin-bottom:var(--sp-6);">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <h2>Sinetas e atendimentos por dia</h2>
+          <h2>Conversas por dia</h2>
           <div style="display:flex;gap:12px;font-size:var(--fs-xs);">
             <span class="chip chip-ameixa"><span>Resolvidas pela <span data-assistente-nome>Bia</span></span></span>
             <span class="chip chip-alerta">Sinetas tocadas</span>
@@ -65,22 +65,20 @@
 
       <div class="grid-2">
         <section class="card">
-          <h2 style="margin-bottom:var(--sp-4);">Top 5 perguntas respondidas</h2>
+          <h2 style="margin-bottom:var(--sp-4);">Respostas mais usadas</h2>
           <table class="tabela">
-            <thead><tr><th>Resposta aprovada</th><th>Tema</th><th class="num">Usos</th></tr></thead>
+            <thead><tr><th>Resposta aprovada</th><th class="num">Usos</th></tr></thead>
             <tbody id="tabela-top5"></tbody>
           </table>
         </section>
 
         <section class="card">
-          <h2 style="margin-bottom:var(--sp-4);">Atendimento humano (período)</h2>
+          <h2 style="margin-bottom:var(--sp-4);">Atendimento humano</h2>
           <table class="tabela">
-            <thead><tr><th>Pessoa</th><th>Função</th><th class="num">Resolvidas</th></tr></thead>
+            <thead><tr><th>Pessoa</th><th class="num">Resolvidas</th></tr></thead>
             <tbody id="tabela-equipe"></tbody>
           </table>
-          <p style="font-size:var(--fs-xs);color:var(--ameixa-media);margin-top:var(--sp-3);">
-            Soma da equipe: <strong class="num" id="soma-equipe">32</strong> resolvidas + <strong class="num" id="em-aberto-equipe">4</strong> em atendimento/aguardando hoje = <strong class="num">36</strong> sinetas.
-          </p>
+          <p class="kpi-detalhe" id="nota-equipe" style="margin-top:var(--sp-3);"></p>
         </section>
       </div>
     </main>
