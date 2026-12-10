@@ -1,51 +1,28 @@
-# Stack local do WhatsApp: Evolution API (gateway) + n8n (fluxos) + Postgres/Redis do gateway.
+# Stack local do WhatsApp (provedor WAHA): WAHA (gateway) + n8n (fluxos).
 # A Sineta em si roda com `npm run dev` (Workers + D1). Variáveis: veja .env.example.
+# A Cloud API da Meta não usa esta stack: o webhook dela chega direto no Worker.
 name: sineta
 
 services:
-  postgres:
-    image: postgres:16-alpine
+  # Engine NOWEB (sem navegador): menos RAM/CPU que WEBJS e mantém o mesmo /api/sendText e o evento `message`.
+  # Tag fixada; atualize de propósito (veja README, "Atualizar o WAHA").
+  waha:
+    image: devlikeapro/waha:noweb-2026.11.1
     restart: unless-stopped
-    environment:
-      POSTGRES_USER: evolution
-      POSTGRES_PASSWORD: ${EVOLUTION_DB_PASSWORD}
-      POSTGRES_DB: evolution
-    volumes:
-      - postgres-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U evolution"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  redis:
-    image: redis:7-alpine
-    restart: unless-stopped
-    volumes:
-      - redis-data:/data
-
-  evolution:
-    image: atendai/evolution-api:v2.1.1
-    restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_started
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:3000:3000"
     environment:
-      SERVER_URL: http://localhost:8080
-      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY}
-      DATABASE_PROVIDER: postgresql
-      DATABASE_CONNECTION_URI: postgresql://evolution:${EVOLUTION_DB_PASSWORD}@postgres:5432/evolution
-      CACHE_REDIS_ENABLED: "true"
-      CACHE_REDIS_URI: redis://redis:6379/6
-      WEBHOOK_GLOBAL_ENABLED: "true"
-      WEBHOOK_GLOBAL_URL: http://n8n:5678/webhook/sineta-whatsapp
-      WEBHOOK_EVENTS_MESSAGES_UPSERT: "true"
+      WHATSAPP_DEFAULT_ENGINE: NOWEB
+      WAHA_API_KEY: ${WAHA_API_KEY}
+      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME}
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
+      WHATSAPP_SWAGGER_USERNAME: ${WAHA_DASHBOARD_USERNAME}
+      WHATSAPP_SWAGGER_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
+      # Webhook global: só o evento `message`, entregue ao fluxo do n8n.
+      WHATSAPP_HOOK_URL: http://n8n:5678/webhook/sineta-whatsapp
+      WHATSAPP_HOOK_EVENTS: message
     volumes:
-      - evolution-instances:/evolution/instances
+      - waha-sessions:/app/.sessions
 
   n8n:
     image: docker.n8n.io/n8nio/n8n:latest
@@ -63,9 +40,9 @@ services:
       SINETA_BUSINESS_ID: ${SINETA_BUSINESS_ID}
       SINETA_INBOUND_SECRET: ${INBOUND_SECRET}
       N8N_OUTBOUND_SECRET: ${N8N_OUTBOUND_SECRET}
-      EVOLUTION_URL: http://evolution:8080
-      EVOLUTION_API_KEY: ${EVOLUTION_API_KEY}
-      EVOLUTION_INSTANCE: ${EVOLUTION_INSTANCE}
+      WAHA_URL: http://waha:3000
+      WAHA_API_KEY: ${WAHA_API_KEY}
+      WAHA_SESSION: default
       MAIL_FROM: ${MAIL_FROM}
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -73,7 +50,5 @@ services:
       - n8n-data:/home/node/.n8n
 
 volumes:
-  postgres-data:
-  redis-data:
-  evolution-instances:
+  waha-sessions:
   n8n-data:

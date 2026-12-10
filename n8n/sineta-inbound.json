@@ -1,5 +1,5 @@
 {
-  "name": "Sineta · WhatsApp → Sineta → resposta",
+  "name": "Sineta · WAHA → Sineta → resposta",
   "nodes": [
     {
       "parameters": {
@@ -9,7 +9,7 @@
         "options": {}
       },
       "id": "a1",
-      "name": "Evolution: mensagem recebida",
+      "name": "WAHA: mensagem recebida",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -20,21 +20,8 @@
     },
     {
       "parameters": {
-        "jsCode": "const body = $input.first().json.body ?? $input.first().json;\nconst data = body.data ?? {};\nconst key = data.key ?? {};\nconst jid = String(key.remoteJid ?? '');\nconst text = data.message?.conversation ?? data.message?.extendedTextMessage?.text ?? '';\nconst isPrivateChat = jid.endsWith('@s.whatsapp.net');\nif (key.fromMe || !isPrivateChat || !String(text).trim()) return [];\nreturn [{ json: {\n  phone: jid.split('@')[0],\n  name: data.pushName ?? '',\n  text: String(text).trim(),\n  externalId: key.id ?? '',\n} }];"
-      },
-      "id": "a2",
-      "name": "Normalizar mensagem",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        240,
-        0
-      ]
-    },
-    {
-      "parameters": {
         "method": "POST",
-        "url": "={{ $env.SINETA_URL }}/api/inbound",
+        "url": "={{ $env.SINETA_URL }}/api/webhooks/waha?negocio={{ $env.SINETA_BUSINESS_ID }}",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -46,7 +33,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { negocio: $env.SINETA_BUSINESS_ID, phone: $json.phone, name: $json.name, text: $json.text, externalId: $json.externalId } }}",
+        "jsonBody": "={{ $json.body }}",
         "options": {
           "timeout": 30000
         }
@@ -56,7 +43,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
+        240,
         0
       ]
     },
@@ -89,26 +76,26 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        720,
+        480,
         0
       ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.EVOLUTION_URL }}/message/sendText/{{ $env.EVOLUTION_INSTANCE }}",
+        "url": "={{ $env.WAHA_URL }}/api/sendText",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
-              "name": "apikey",
-              "value": "={{ $env.EVOLUTION_API_KEY }}"
+              "name": "X-Api-Key",
+              "value": "={{ $env.WAHA_API_KEY }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { number: $('Normalizar mensagem').item.json.phone, text: $json.reply } }}",
+        "jsonBody": "={{ { session: $env.WAHA_SESSION, chatId: $json.chatId, text: $json.reply } }}",
         "options": {
           "timeout": 15000
         }
@@ -118,24 +105,13 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        960,
+        720,
         -60
       ]
     }
   ],
   "connections": {
-    "Evolution: mensagem recebida": {
-      "main": [
-        [
-          {
-            "node": "Normalizar mensagem",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Normalizar mensagem": {
+    "WAHA: mensagem recebida": {
       "main": [
         [
           {
