@@ -10,6 +10,7 @@
 @media (max-width: 860px) {
   .app-shell {
     grid-template-columns: 1fr;
+    background: none;
   }
   .sidebar { display: none; }
 
@@ -193,8 +194,8 @@
 
 /* Fade de rolagem: máscara estática (opacidade em gradiente) nas bordas com conteúdo escondido; sem animar altura */
 [data-fade-rolagem] { --fade-topo: 0px; --fade-base: 0px; }
-[data-fade-rolagem].fade-topo { --fade-topo: 28px; }
-[data-fade-rolagem].fade-base { --fade-base: 28px; }
+[data-fade-rolagem].fade-topo { --fade-topo: 40px; }
+[data-fade-rolagem].fade-base { --fade-base: 40px; }
 [data-fade-rolagem].fade-topo, [data-fade-rolagem].fade-base {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-topo), #000 calc(100% - var(--fade-base)), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-topo), #000 calc(100% - var(--fade-base)), transparent 100%);

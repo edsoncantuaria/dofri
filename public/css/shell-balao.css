@@ -5,6 +5,8 @@
   min-height: 100vh;
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  /* A sidebar é sticky (100vh): o fundo da coluna inteira vem do shell, para páginas longas e capturas full-page */
+  background: linear-gradient(to right, var(--ameixa) var(--sidebar-w), transparent var(--sidebar-w));
 }
 
 .sidebar {

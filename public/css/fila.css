@@ -40,7 +40,9 @@
 .chat-dia { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-xs); font-weight: 600; color: var(--ameixa-media); }
 .chat-dia::before, .chat-dia::after { content: ''; flex: 1; height: 1px; background: var(--nevoa); }
 .painel-corpo > .chat-lista { margin-top: 0; }
-.painel-corpo { scroll-snap-type: y proximity; scroll-padding-top: var(--sp-5); }
+.painel-corpo { scroll-snap-type: y proximity; scroll-padding-top: 40px; }
+/* Respiro no topo ≥ faixa do fade, para o primeiro balão nunca nascer dentro do gradiente */
+.painel-lateral .painel-corpo { padding-top: var(--sp-6); }
 .painel-corpo .msg { scroll-snap-align: start; }
 
 @media (max-width: 860px) {

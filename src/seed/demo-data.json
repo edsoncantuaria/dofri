@@ -929,6 +929,76 @@
      "texto": "Oi, André! Deixei reservado quinta às 14h para a tosa na tesoura da Nina."
     }
    ]
+  },
+  {
+   "id": "conv-9",
+   "cliente": "Maria Eduarda Oliveira dos Santos",
+   "telefone": "+55 (21) 90000-0019",
+   "pet": "Sebastião Bartolomeu de Alcântara Neto (Labrador)",
+   "status": "sineta",
+   "atendente": "Aguardando equipe",
+   "esperaMin": 2,
+   "janela24h": "23h 50min restantes",
+   "ultimaMsgHora": "10:18",
+   "motivoSineta": "Pergunta sem resposta aprovada na base",
+   "resumoEquipe": {
+    "oQueQuer": "Quer saber se o Sebastião, que tem displasia, pode fazer tosa com mesa elevada.",
+    "jaRespondido": "Bia informou o horário da tosa e, sem resposta sobre cães com displasia, tocou a sineta.",
+    "sugestao": "Confirmar com o Diego se a mesa elevada atende cães com problema de quadril."
+   },
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "10:17",
+     "texto": "Bom dia! Qual o horário da tosa hoje?"
+    },
+    {
+     "autor": "bot",
+     "hora": "10:17",
+     "texto": "Oi, Maria Eduarda! Atendemos banho e tosa de segunda a sexta das 8h30 às 18h (último encaixe às 16h30).",
+     "fonteId": "resp-2",
+     "fonteTitulo": "Horário de banho e tosa",
+     "confianca": "certeza"
+    },
+    {
+     "autor": "cliente",
+     "hora": "10:18",
+     "texto": "O Sebastião tem displasia no quadril. Dá para fazer a tosa sem deixar ele muito tempo em pé?"
+    },
+    {
+     "autor": "bot",
+     "hora": "10:18",
+     "texto": "Essa eu não sei te confirmar com segurança. Já toquei a sineta para a Carla falar com você aqui rapidinho.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    }
+   ]
+  },
+  {
+   "id": "conv-10",
+   "cliente": "João Pedro Albuquerque de Vasconcelos Filho",
+   "telefone": "+55 (21) 90000-0020",
+   "pet": "Princesa Isabel Cristina de Bragança (Shih-tzu)",
+   "status": "bot",
+   "atendente": "Bia",
+   "esperaMin": 0,
+   "janela24h": "23h 45min restantes",
+   "ultimaMsgHora": "10:19",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "10:18",
+     "texto": "Quanto custa o banho para cachorro pequeno?"
+    },
+    {
+     "autor": "bot",
+     "hora": "10:19",
+     "texto": "O banho completo para porte pequeno (até 10 kg) é R$ 55, com corte de unhas, limpeza de ouvido e tosa higiênica inclusos.",
+     "fonteId": "resp-1",
+     "fonteTitulo": "Preços de banho por porte",
+     "confianca": "certeza"
+    }
+   ]
   }
  ]
 }
