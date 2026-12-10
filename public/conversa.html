@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversa detalhada — Sineta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/telas/conversa.css">
+</head>
+<body>
+  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <main class="app-main fixo">
+      <div class="conv-topo" style="margin-bottom:var(--sp-2);">
+        <a class="btn btn-fantasma btn-sm" href="conversas.html">← Voltar para conversas</a>
+      </div>
+
+      <div class="conv-detalhe-grid">
+        <div class="conv-col-central">
+        <div class="pagina-topo conv-topo" id="conv-header"></div>
+        <section class="chat-box">
+          <div class="chat-box-corpo" id="conv-mensagens"></div>
+          <form class="chat-box-form" id="form-conversa">
+            <div id="aviso-assumir-wrap"></div>
+            <div class="modo-envio" role="tablist" aria-label="Tipo de mensagem">
+              <button type="button" class="ativo" data-modo="cliente" role="tab" aria-selected="true">Responder cliente</button>
+              <button type="button" data-modo="nota" role="tab" aria-selected="false">Nota interna</button>
+            </div>
+            <div class="compositor-linha">
+              <label for="input-msg" class="sr-only">Mensagem</label>
+              <input id="input-msg" class="input" type="text" placeholder="Escreva sua resposta para o cliente..." autocomplete="off" required>
+              <button type="submit" class="btn btn-escuro" id="btn-enviar-msg">Enviar</button>
+            </div>
+          </form>
+        </section>
+        </div>
+
+        <aside class="card conv-lateral" id="conv-lateral" aria-label="Detalhes da conversa"></aside>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/telas/conversa.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plano e pagamento — Sineta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/telas/plano.css">
+</head>
+<body>
+  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="pagina-topo">
+        <div class="pagina-topo-esq">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1>Plano e pagamento</h1>
+            <span class="chip chip-sucesso" id="chip-plano-atual">Plano Loja · R$ 149/mês</span>
+            <button type="button" class="btn-info" aria-expanded="false" aria-label="Sobre os planos desta demonstração"
+              data-info-titulo="Sobre esta demonstração"
+              data-info="O Pet Shop Rabo Abanando e os valores desta tela são fictícios nesta demonstração. O checkout simula à vista, parcelamento de 2 a 12x com centavos certos, metade agora + resto depois e pagamento parcial com saldo restante, sem cobrar nada de verdade.">i</button>
+          </div>
+          <p class="pagina-apoio">Simule o pagamento em modo teste. Produção fica bloqueada até configurar as chaves reais.</p>
+        </div>
+        <div class="pagina-acoes">
+          <button type="button" class="btn btn-secundario btn-sm" id="btn-guard-prod">Modo teste · Alternar para produção</button>
+        </div>
+      </div>
+
+      <section class="planos-seletor" id="planos-seletor" aria-label="Escolher plano"></section>
+
+      <div class="checkout-grid">
+        <section class="card" style="display:flex;flex-direction:column;gap:var(--sp-5);">
+          <h2>Como você prefere pagar?</h2>
+
+          <div class="mod-grupo" id="mod-grupo" role="radiogroup" aria-label="Modalidade de pagamento">
+            <button type="button" class="mod-btn ativo" data-mod="avista">À vista</button>
+            <button type="button" class="mod-btn" data-mod="parcelado">Parcelado (2 a 12×)</button>
+            <button type="button" class="mod-btn" data-mod="metade">Metade agora + resto depois</button>
+            <button type="button" class="mod-btn" data-mod="parcial">Pagamento parcial (valor livre)</button>
+          </div>
+
+          <!-- Detalhe dinâmico por modalidade -->
+          <div id="detalhe-modalidade" style="padding:var(--sp-4);background:var(--giz);border-radius:var(--radius-card);"></div>
+
+          <div class="campo">
+            <label for="sel-metodo">Meio de pagamento</label>
+            <select id="sel-metodo" class="select">
+              <option value="Pix">Pix (aprovação na hora)</option>
+              <option value="Cartão de crédito">Cartão de crédito</option>
+              <option value="Boleto">Boleto bancário</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-primario btn-lg btn-bloco" id="btn-pagar-teste">Confirmar pagamento (modo teste)</button>
+
+          <div id="comprovante-wrap" hidden></div>
+        </section>
+
+        <aside class="card" style="display:flex;flex-direction:column;gap:var(--sp-4);">
+          <h2>Histórico de pagamentos</h2>
+          <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Mostra pagamentos feitos e eventual saldo pendente.</p>
+          <div id="historico-lista" style="display:flex;flex-direction:column;gap:var(--sp-3);"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/telas/plano.js"></script>
+</body>
+</html>

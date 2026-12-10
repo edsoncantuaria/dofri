@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Popover ⓘ acessível (desktop + mobile 390 seguro)
+   ========================================================================== */
+.info-wrap { position: relative; display: inline-flex; align-items: center; }
+.btn-info {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin: -10px;               /* alvo de toque 44px sem aumentar a linha */
+  border: 0;
+  background: transparent;
+  color: var(--ameixa-media);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  isolation: isolate;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.btn-info::before {
+  z-index: -1;
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.btn-info:hover, .btn-info[aria-expanded="true"] { color: var(--branco); }
+.btn-info:hover::before, .btn-info[aria-expanded="true"]::before { background: var(--ameixa); border-color: var(--ameixa); }
+
+
+.popover-caixa {
+  position: fixed;
+  z-index: 900;
+  width: min(320px, calc(100vw - 32px));
+  background: var(--ameixa);
+  color: var(--giz);
+  border-radius: var(--radius-card);
+  padding: var(--sp-4);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  box-shadow: 0 12px 32px rgba(42, 21, 48, 0.22);
+  animation: balao-entrar var(--dur-fast) var(--ease-out);
+}
+.popover-caixa[hidden] { display: none; }
+.popover-fechar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--giz);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.popover-titulo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--branco);
+  margin-bottom: 4px;
+  padding-right: 28px;
+}
+
+/* ==========================================================================
+   Modal próprio (role="dialog" / role="alertdialog") & Toast
+   ========================================================================== */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(42, 21, 48, 0.56);
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+}
+.modal-fundo[hidden] { display: none; }
+.modal-caixa {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--branco);
+  color: var(--ameixa);
+  border-radius: var(--radius-card);
+  padding: var(--sp-6);
+  border: 1.5px solid var(--ameixa);
+  animation: slide-up var(--dur-base) var(--ease-out) both;
+}
+.modal-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+.modal-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+}
+
+.toast-pilha {
+  position: fixed;
+  right: var(--sp-6);
+  bottom: var(--sp-6);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  max-width: min(380px, calc(100vw - 32px));
+}
+.toast {
+  background: var(--ameixa);
+  color: var(--giz);
+  border-radius: var(--radius-card);
+  padding: 12px 16px;
+  font-size: var(--fs-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 4px solid var(--ameixa-clara);
+  box-shadow: 0 10px 24px rgba(42, 21, 48, 0.2);
+  animation: balao-entrar var(--dur-fast) var(--ease-out);
+}
+.toast-erro { border-left-color: var(--erro); }
+

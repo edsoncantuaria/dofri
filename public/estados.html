@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estados do sistema — Sineta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/telas/estados.css">
+</head>
+<body>
+  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="pagina-topo">
+        <div class="pagina-topo-esq">
+          <h1>Estados do sistema</h1>
+          <p class="pagina-apoio">Cada estado responde três perguntas: o que aconteceu, por quê e o que eu posso fazer agora.</p>
+        </div>
+        <div class="pagina-acoes">
+          <button type="button" class="btn btn-secundario btn-sm" id="btn-testar-toast">Disparar notificação</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 1. Vazio -->
+        <article class="estado-card">
+          <div class="estado-head">
+            <h3>Nenhuma sineta tocando agora</h3>
+            <span class="chip chip-sucesso">Vazio · tudo em dia</span>
+          </div>
+          <p class="estado-meta"><strong>O quê:</strong> a fila “Sineta” está zerada. <strong>Por quê:</strong> a <span data-assistente-nome>Bia</span> resolveu as últimas conversas usando suas respostas aprovadas.</p>
+          <div class="estado-acoes">
+            <a class="btn btn-secundario btn-sm" href="conversas.html"><span>Ver conversas com a <span data-assistente-nome>Bia</span></span></a>
+          </div>
+        </article>
+
+        <!-- 2. Carregando (skeleton) -->
+        <article class="estado-card" aria-label="Estado carregando">
+          <div class="estado-head">
+            <h3>Carregando conversas</h3>
+            <span class="chip">Skeleton</span>
+          </div>
+          <p class="estado-meta">Mantém o formato real dos cartões para a tela não pular quando os dados chegam.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;padding-top:4px;">
+            <div class="skeleton" style="height:18px;width:55%;"></div>
+            <div class="skeleton" style="height:14px;width:90%;"></div>
+            <div class="skeleton" style="height:14px;width:72%;"></div>
+          </div>
+        </article>
+
+        <!-- 3. Erro com código próprio + retry em 1 clique -->
+        <article class="estado-card" style="border-color:var(--erro);">
+          <div class="estado-head">
+            <h3>Não conseguimos carregar a fila</h3>
+            <span class="chip chip-erro num">SINETA-NET-503</span>
+          </div>
+          <p class="estado-meta" id="erro-503-msg"><strong>Por quê:</strong> o servidor demorou para responder nos últimos 10 segundos. Suas conversas no WhatsApp continuam salvas.</p>
+          <div class="estado-acoes">
+            <button type="button" class="btn btn-escuro btn-sm" id="btn-retry-503">Tentar de novo</button>
+            <button type="button" class="btn btn-fantasma btn-sm" id="btn-copiar-cod">Copiar código</button>
+          </div>
+        </article>
+
+        <!-- 4. Offline -->
+        <article class="estado-card">
+          <div class="estado-head">
+            <h3>Você está sem conexão</h3>
+            <span class="chip chip-atencao">Offline</span>
+          </div>
+          <p class="estado-meta"><strong>Por quê:</strong> o navegador perdeu acesso à internet. A <span data-assistente-nome>Bia</span> continua respondendo no servidor, mas novas mensagens só aparecem quando você reconectar.</p>
+          <div class="estado-acoes">
+            <button type="button" class="btn btn-secundario btn-sm" id="btn-check-net">Verificar conexão</button>
+          </div>
+        </article>
+
+        <!-- 5. Sucesso -->
+        <article class="estado-card" style="border-color:var(--sucesso);">
+          <div class="estado-head">
+            <h3>Lacuna virou resposta aprovada</h3>
+            <span class="chip chip-sucesso">Sucesso</span>
+          </div>
+          <p class="estado-meta"><strong>O quê:</strong> “Atendimento de gatos agitados” foi ativada agora. A partir da próxima mensagem, a <span data-assistente-nome>Bia</span> responde citando essa fonte.</p>
+          <div class="estado-acoes">
+            <a class="btn btn-escuro btn-sm" href="testar.html"><span>Testar a <span data-assistente-nome>Bia</span> agora</span></a>
+          </div>
+        </article>
+
+        <!-- 6. WhatsApp desconectado -->
+        <article class="estado-card" style="border-color:var(--erro);">
+          <div class="estado-head">
+            <h3>WhatsApp desconectado</h3>
+            <span class="chip chip-erro num">SINETA-WA-401</span>
+          </div>
+          <p class="estado-meta"><strong>Por quê:</strong> o token do número +55 (21) 90000-0001 expirou. Enquanto isso, a <span data-assistente-nome>Bia</span> não recebe nem envia mensagens.</p>
+          <div class="estado-acoes">
+            <a class="btn btn-perigo btn-sm" href="comecar.html">Reconectar número</a>
+          </div>
+        </article>
+
+        <!-- 7. Sem respostas cadastradas -->
+        <article class="estado-card">
+          <div class="estado-head">
+            <h3>Nenhuma resposta aprovada ainda</h3>
+            <span class="chip chip-atencao">Primeiro uso</span>
+          </div>
+          <p class="estado-meta"><strong>Por quê:</strong> sem respostas ativas, a <span data-assistente-nome>Bia</span> toca a sineta para toda pergunta. Importe os 8 modelos ou escreva a primeira resposta.</p>
+          <div class="estado-acoes">
+            <a class="btn btn-escuro btn-sm" href="respostas.html">Criar primeira resposta</a>
+            <a class="btn btn-secundario btn-sm" href="comecar.html">Importar modelos</a>
+          </div>
+        </article>
+
+        <!-- 8. Cota de IA esgotada -->
+        <article class="estado-card" style="border-color:var(--atencao);">
+          <div class="estado-head">
+            <h3>Cota mensal de IA atingida</h3>
+            <span class="chip chip-atencao num">SINETA-AI-429</span>
+          </div>
+          <p class="estado-meta"><strong>Por quê:</strong> o limite diário/mensal de respostas automáticas foi atingido. As novas mensagens vão direto para a sineta da equipe até renovar ou ajustar o plano.</p>
+          <div class="estado-acoes">
+            <a class="btn btn-escuro btn-sm" href="plano.html">Ver planos e limites</a>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/telas/estados.js"></script>
+</body>
+</html>

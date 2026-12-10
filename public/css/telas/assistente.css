@@ -1,0 +1,13 @@
+.tom-grupo { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+.tom-btn {
+  padding: var(--sp-4);
+  border-radius: var(--radius-card);
+  border: 1.5px solid var(--nevoa);
+  background: var(--branco);
+  text-align: left;
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.tom-btn.ativo { border-color: var(--ameixa); background: var(--ameixa); color: var(--giz); }
+.tom-btn.ativo span { color: var(--ameixa-clara); }
+@media (max-width: 640px) { .tom-grupo { grid-template-columns: 1fr; } }

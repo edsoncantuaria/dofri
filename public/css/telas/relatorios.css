@@ -1,0 +1,34 @@
+.barras-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  min-height: 200px;
+  padding-top: var(--sp-6);
+}
+.barra-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.barra-stack {
+  width: 100%;
+  max-width: 44px;
+  height: 176px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+}
+.barra-total { text-align: center; font-size: var(--fs-xs); font-weight: 700; line-height: 1; margin-bottom: 3px; }
+.barra-seg-sineta { background: var(--alerta-borda); border-radius: 8px 8px 3px 3px; }
+.barra-seg-bot { background: var(--ameixa); border-radius: 3px 3px 8px 3px; }
+.tabela { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.tabela th, .tabela td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1.5px solid var(--nevoa);
+}
+.tabela th { color: var(--ameixa-media); font-size: var(--fs-xs); font-weight: 700; }
+.tabela td.num, .tabela th.num { text-align: right; }
+@media (max-width: 640px) {
+  .barras-grid { gap: 4px; }
+  .barra-col span { font-size: 0.7rem; }
+  .dia-mes { display: none; }
+}

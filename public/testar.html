@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testar a assistente — Sineta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/telas/testar.css">
+</head>
+<body>
+  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="pagina-topo">
+        <div class="pagina-topo-esq">
+          <h1>Testar a <span data-assistente-nome>Bia</span></h1>
+          <p class="pagina-apoio">Digite como se fosse um cliente no WhatsApp. Perguntas fora das minhas respostas tocam a sineta e entram no caderno de lacunas.</p>
+        </div>
+        <div class="pagina-acoes">
+          <button type="button" class="btn btn-secundario btn-sm" id="btn-limpar-sim">Reiniciar conversa</button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <section class="sim-box" aria-label="Simulador de conversa">
+          <div class="sim-topo">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span id="sim-ico-sineta" style="color:var(--alerta-sobre-escuro);"></span>
+              <div>
+                <strong>Simulador · <span data-assistente-nome>Bia</span></strong>
+                <div style="font-size:var(--fs-xs);color:var(--ameixa-clara);" id="sim-subtitulo">Lendo respostas aprovadas</div>
+              </div>
+            </div>
+            <span class="selo-demo">TESTE</span>
+          </div>
+          <div class="sim-mensagens chat-lista" id="sim-mensagens"></div>
+          <form class="sim-form" id="sim-form">
+            <label for="sim-input" class="sr-only">Pergunta do cliente</label>
+            <input id="sim-input" class="input" type="text" placeholder="Digite uma pergunta como cliente..." required>
+            <button type="submit" class="btn btn-primario" id="sim-enviar">Enviar</button>
+          </form>
+        </section>
+
+        <aside class="card" style="display:flex;flex-direction:column;gap:var(--sp-4);">
+          <div>
+            <h3 style="margin-bottom:4px;">Perguntas prontas</h3>
+            <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Clique para testar respostas da base e uma pergunta sem resposta.</p>
+          </div>
+          <div class="prontas-lista" id="prontas-lista">
+            <button type="button" class="btn-pronta" data-pergunta="Quanto custa banho em cachorro grande?">Quanto custa banho em cachorro grande?</button>
+            <button type="button" class="btn-pronta" data-pergunta="Vocês buscam em casa?">Vocês buscam em casa?</button>
+            <button type="button" class="btn-pronta" data-pergunta="Aceitam cartão em 3x?">Aceitam cartão em 3x?</button>
+            <button type="button" class="btn-pronta" data-pergunta="Vocês fazem hospedagem de cachorro no fim de semana?" style="border-style:dashed;border-color:var(--ameixa-media);">
+              Vocês fazem hospedagem de cachorro no fim de semana?
+              <span class="chip chip-atencao" style="margin-top:6px;">Sem resposta na base</span>
+            </button>
+          </div>
+          <div style="padding-top:var(--sp-3);border-top:1.5px solid var(--nevoa);display:flex;flex-direction:column;gap:var(--sp-2);">
+            <h3 style="font-size:var(--fs-base);">Fila da sineta (simulação)</h3>
+            <div id="sim-fila" style="display:flex;flex-direction:column;gap:var(--sp-2);" aria-live="polite"></div>
+          </div>
+          <div style="padding-top:var(--sp-3);border-top:1.5px solid var(--nevoa);font-size:var(--fs-xs);color:var(--ameixa-media);">
+            <span id="sim-contagens"></span>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/telas/testar.js"></script>
+</body>
+</html>

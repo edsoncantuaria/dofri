@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sineta — O atendente de WhatsApp com IA que não chuta</title>
+  <meta name="description" content="O bot do meu negócio responde o que eu aprovei no WhatsApp e toca a sineta para a equipe quando não sabe.">
+  <meta property="og:title" content="Sineta — Atendente de WhatsApp com IA para pequeno negócio">
+  <meta property="og:description" content="Responde com as respostas que eu aprovei, admite quando não sabe e toca a sineta com o resumo da conversa.">
+  <meta property="og:image" content="/assets/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/telas/index.css">
+</head>
+<body>
+  <header class="l-header">
+    <div class="l-container l-header-in">
+      <a class="marca" href="index.html">
+        <span class="marca-badge" id="logo-sineta"></span>
+        <span>Sineta</span>
+      </a>
+      <nav class="l-nav" aria-label="Navegação da página">
+        <a href="#sineta">A sineta</a>
+        <a href="#lacunas">Caderno de lacunas</a>
+        <a href="#aprovo">Eu aprovo</a>
+        <a href="#planos">Planos</a>
+      </nav>
+      <div class="l-header-acoes">
+        <a class="btn btn-fantasma" href="entrar.html">Entrar</a>
+        <a class="btn btn-secundario" href="conversas.html">Abrir painel demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="l-container hero">
+      <div>
+        <h1 class="hero-titulo">O bot do meu negócio responde o que eu aprovei e toca a sineta quando não sabe.</h1>
+        <p class="hero-apoio">Atendimento no WhatsApp para pequeno negócio: a IA cita a resposta que eu escrevi e chama minha equipe com o resumo na hora em que surge uma dúvida nova.</p>
+        <div class="hero-bloco">
+        <div class="hero-cta-wrap">
+          <a class="btn btn-primario btn-lg" href="conversas.html">Ver o painel funcionando</a>
+          <a class="btn btn-suave btn-lg" href="comecar.html">Configurar em 4 passos</a>
+        </div>
+        <div class="hero-numeros">
+          <p class="hero-prova">Simulação real · Pet Shop Rabo Abanando
+            <button type="button" class="btn-info" aria-expanded="false" aria-label="Sobre os dados desta simulação"
+              data-info-titulo="Sobre esta simulação"
+              data-info="O Pet Shop Rabo Abanando, os clientes e os números são fictícios. A simulação usa as mesmas conversas e respostas que o painel demo.">i</button>
+          </p>
+          <div>
+            <span class="hero-num-valor num" id="hero-taxa">75%</span>
+            <span class="hero-num-rotulo">resolvidas pela <span data-assistente-nome>Bia</span></span>
+          </div>
+          <div>
+            <span class="hero-num-valor num">3<span class="un">min</span>40<span class="un">s</span></span>
+            <span class="hero-num-rotulo">tempo médio até alguém assumir a sineta</span>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="palco-chat" aria-label="Demonstração de conversa">
+        <div class="palco-topo">
+          <div>
+            <strong>Fernanda Maia</strong>
+            <div style="font-size:var(--fs-xs);color:var(--ameixa-clara);" id="hero-sub"></div>
+            <span class="palco-status" id="hero-status"></span>
+          </div>
+          <span class="selo-demo">DEMO</span>
+        </div>
+        <div class="palco-corpo chat-lista" id="hero-chat" aria-live="polite"></div>
+        <div class="palco-rodape">
+          <span style="font-size:var(--fs-xs);color:var(--ameixa-media);" id="hero-rodape"></span>
+          <button type="button" class="btn btn-secundario btn-sm" id="btn-hero-tocar">Tocar a sineta de novo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa-sineta tema-escuro" id="sineta">
+      <div class="l-container faixa-sineta-grid revelar">
+        <div style="display:flex;flex-direction:column;gap:var(--sp-5);">
+          <button type="button" class="sineta-palco-btn" id="btn-palco-sineta" aria-label="Tocar a sineta de balcão">
+            <span id="palco-sineta-ico"></span>
+          </button>
+          <h2 style="font-size:clamp(2rem,3.6vw,3rem);line-height:1.06;letter-spacing:-0.025em;">A sineta é a honestidade do bot.</h2>
+          <p style="color:var(--ameixa-clara);font-size:var(--fs-md);max-width:48ch;">Quando o cliente pergunta algo que eu nunca aprovei, pede humano ou traz uma reclamação, a <span data-assistente-nome>Bia</span> para na hora e chama minha equipe com o resumo pronto.</p>
+          <div>
+            <a class="btn btn-claro" href="conversa.html?id=conv-1">Abrir uma sineta tocada</a>
+          </div>
+        </div>
+
+        <div id="landing-resumo"></div>
+      </div>
+    </section>
+
+    <section class="secao l-container revelar" id="lacunas">
+      <div class="secao-head">
+        <h2>Toda pergunta sem resposta entra no meu caderno de lacunas.</h2>
+        <p>Eu não fico relendo centenas de conversas: a Sineta agrupa o que a <span data-assistente-nome>Bia</span> não soube e transforma em resposta aprovada com um clique.</p>
+      </div>
+      <div class="lacuna-demo-grid">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <span class="chip freq freq-3 num">3 clientes perguntaram</span>
+            <span style="font-size:var(--fs-xs);color:var(--ameixa-media);">Banho e tosa</span>
+          </div>
+          <h3 style="margin-bottom:8px;">“Vocês aceitam gato bravo no banho e tosa?”</h3>
+          <p style="font-size:var(--fs-sm);color:var(--ameixa-media);margin-bottom:16px;">Origem: Fernanda Maia (+55 (21) 90000-0011) e mais 2 conversas.</p>
+          <a class="btn btn-escuro btn-sm" href="lacunas.html">Virar resposta</a>
+        </div>
+
+        <div class="seta-fluxo" aria-hidden="true" id="seta-lacuna"></div>
+
+        <div class="card card-destaque">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <span class="chip chip-sucesso">Aprovada por mim</span>
+            <span style="font-size:var(--fs-xs);color:var(--ameixa-media);">Ativa na hora</span>
+          </div>
+          <h3 style="margin-bottom:8px;">Atendimento de gatos agitados</h3>
+          <p style="font-size:var(--fs-sm);color:var(--ameixa-media);margin-bottom:16px;">“Atendemos felinos com horário exclusivo às quartas de manhã com o Diego, sem outros cães no espaço.”</p>
+          <a class="btn btn-secundario btn-sm" href="testar.html"><span>Testar a <span data-assistente-nome>Bia</span> com isso</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao l-container revelar" id="aprovo" style="padding-top:0;">
+      <div class="secao-head">
+        <h2>Eu aprovo, ela responde.</h2>
+        <p>Minhas respostas ficam em markdown simples, organizadas por tema. A <span data-assistente-nome>Bia</span> só usa o que está ativo e mostra a fonte em cada balão.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <strong>Preços de banho por porte</strong>
+            <span class="chip chip-sucesso">Ativa · usada 38×</span>
+          </div>
+          <pre style="margin:0;padding:14px;background:var(--giz);border-radius:var(--radius-sm);font-family:var(--font-ui);font-size:var(--fs-sm);white-space:pre-wrap;color:var(--ameixa);">### Banho completo
+- Porte pequeno (até 10 kg): R$ 55
+- Porte médio (10 a 22 kg): R$ 75
+- Porte grande (acima de 22 kg): R$ 95</pre>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-4);">
+          <div>
+            <h3 style="margin-bottom:8px;">Controle do dono em cada detalhe</h3>
+            <p style="color:var(--ameixa-media);font-size:var(--fs-sm);">Eu escolho o nome da assistente, o tom de voz (direta, calorosa ou formal), o horário de atendimento e as regras exatas para tocar a sineta.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--sp-3);">
+            <a class="btn btn-secundario btn-sm" href="respostas.html">Abrir minhas respostas</a>
+            <a class="btn btn-secundario btn-sm" href="assistente.html"><span>Configurar a <span data-assistente-nome>Bia</span></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao l-container revelar" id="planos" style="padding-top:0;">
+      <div class="secao-head">
+        <h2>Planos simples, com parcelamento claro. <button type="button" class="btn-info" style="vertical-align:middle;" aria-expanded="false" aria-label="Sobre os planos desta demonstração"
+            data-info-titulo="Sobre esta demonstração"
+            data-info="O Pet Shop Rabo Abanando e os valores desta página são fictícios nesta demonstração. Nenhuma cobrança real acontece.">i</button></h2>
+        <p>Pague à vista, em 2 a 12×, metade agora e o resto depois, ou com pagamento parcial. O Pet Shop Rabo Abanando usa o Plano Loja · R$ 149/mês.</p>
+      </div>
+      <div class="grid-3" id="landing-planos"></div>
+    </section>
+
+    <section class="secao l-container revelar" style="padding-top:0;">
+      <div class="secao-head">
+        <h2>Perguntas diretas</h2>
+        <p>Sem letras miúdas: o que a Sineta faz no dia a dia da loja.</p>
+      </div>
+      <div class="faq-lista">
+        <details class="faq-item" open>
+          <summary>A IA pode inventar preço ou desconto?</summary>
+          <p>Não. A regra de segurança impede promessas de preço fora das minhas respostas aprovadas. Se o cliente pede orçamento especial, a sineta toca.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Preciso trocar meu número de WhatsApp?</summary>
+          <p>Você conecta seu número comercial pela WhatsApp Cloud API oficial no passo 2 do onboarding, sem gambiarra de WhatsApp Web.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Posso assumir a conversa no meio?</summary>
+          <p>Sim. Com um clique em “Assumir”, a <span data-assistente-nome>Bia</span> pausa naquela conversa. Quando eu terminar, posso devolver para ela ou marcar como resolvida.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Posso rodar na minha própria infraestrutura?</summary>
+          <p>O projeto tem licença MIT e foi desenhado para rodar leve, com fluxo n8n + Docker Compose ou Workers, usando IA via OpenRouter.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="l-footer tema-escuro">
+    <div class="l-container">
+      <div class="l-footer-grid">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:46ch;">
+          <a class="marca" href="index.html">
+            <span class="marca-badge" id="footer-sineta"></span>
+            <span>Sineta</span>
+          </a>
+          <p style="font-size:var(--fs-sm);color:var(--ameixa-clara);">Projeto aberto feito por <a href="https://edsondev.com.br" target="_blank" rel="noopener noreferrer" style="color:var(--branco);text-decoration:underline;">Edson Cantuaria</a> · Licença MIT · Mockup de demonstração com dados fictícios (Pet Shop Rabo Abanando).</p>
+        </div>
+        <div class="l-footer-links">
+          <a href="conversas.html">Painel demo</a>
+          <a href="comecar.html">Onboarding</a>
+          <a href="testar.html">Testar assistente</a>
+          <a href="plano.html">Planos e checkout</a>
+          <a href="estados.html">Estados</a>
+          <a href="404.html">Página 404</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/telas/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversas — Sineta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/telas/conversas.css">
+</head>
+<body>
+  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="pagina-topo" style="margin-bottom:var(--sp-4);">
+        <div class="pagina-topo-esq">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1>Conversas</h1>
+            <button type="button" class="btn-info" aria-expanded="false" aria-label="Sobre a fila da sineta"
+              data-info-titulo="Como funciona a fila da sineta"
+              data-info="Quando a assistente não encontra resposta aprovada, identifica reclamação ou recebe um valor acima do limite que você definiu, ela toca a sineta. A conversa sobe para a fila em destaque com tempo de espera e resumo pronto.">i</button>
+          </div>
+          <p class="pagina-apoio so-desktop">Acompanhe o que a <span data-assistente-nome>Bia</span> está respondendo e assuma rápido quando a sineta tocar.</p>
+          <p class="pagina-apoio so-mobile" style="font-size:var(--fs-sm);" id="neg-linha"></p>
+        </div>
+        <div class="pagina-acoes periodo-seletor">
+          <label for="sel-periodo" class="sr-only">Período dos números e das resolvidas</label>
+          <select id="sel-periodo" class="select">
+            <option value="hoje">Hoje</option>
+            <option value="7d">Últimos 7 dias</option>
+            <option value="30d">Últimos 30 dias</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="resumo-dia" aria-label="Resumo do período">
+        <button type="button" class="resumo-dia-toggle" id="resumo-toggle" aria-expanded="false" aria-controls="resumo-corpo">
+          <span>Ver resumo do período</span><span id="resumo-chevron"></span>
+        </button>
+        <div class="resumo-dia-corpo" id="resumo-corpo"><div>
+          <div class="faixa-kpi">
+            <div class="faixa-kpi-item faixa-kpi-periodo" id="kpi-periodo">Período</div>
+            <div class="faixa-kpi-item"><strong class="num" id="kpi-total">0</strong><span id="kpi-bot-detalhe">conversas</span></div>
+            <div class="faixa-kpi-item"><strong class="num" id="kpi-taxa">0%</strong><span>resolvidas pela <span data-assistente-nome>Bia</span></span></div>
+            <div class="faixa-kpi-item"><strong class="num" id="kpi-lacunas">0</strong><span id="kpi-lacunas-rot">lacunas abertas</span></div>
+          </div>
+        </div></div>
+      </section>
+
+      <div class="fila-controles">
+        <div class="busca-conversas" id="busca-wrap">
+          <span class="ico-wrap" id="busca-ico"></span>
+          <label for="busca" class="sr-only">Buscar conversa por nome, telefone ou pet</label>
+          <input id="busca" class="input" type="search" placeholder="Buscar por nome, telefone ou pet" autocomplete="off" maxlength="80">
+        </div>
+        <button type="button" class="btn btn-secundario btn-icone btn-busca-icone" id="btn-busca" aria-expanded="false" aria-controls="busca-wrap" aria-label="Buscar conversa"></button>
+        <button type="button" class="btn-resolvidas" id="btn-resolvidas" aria-pressed="false">Resolvidas <span class="num" id="num-resolvidas">0</span></button>
+      </div>
+
+      <div class="filtros-rotulo">Fila ativa agora</div>
+      <div class="filtros-linha">
+        <div class="filtros-bar" id="filtros-bar" role="tablist" aria-label="Filtrar a fila ativa"></div>
+      </div>
+
+      <div class="inbox-grid">
+        <section class="conv-lista" id="conv-lista" aria-label="Lista de conversas"></section>
+        <section class="painel-lateral" id="painel-lateral" aria-label="Conversa selecionada"></section>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/conversa-acoes.js"></script>
+  <script src="/js/telas/conversas.js"></script>
+</body>
+</html>

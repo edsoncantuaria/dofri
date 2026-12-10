@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas respostas aprovadas — Sineta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/telas/respostas.css">
+</head>
+<body>
+  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="pagina-topo">
+        <div class="pagina-topo-esq">
+          <h1>Minhas respostas aprovadas</h1>
+          <p class="pagina-apoio">A <span data-assistente-nome>Bia</span> só responde usando o que está ativo aqui, sempre citando a fonte.</p>
+        </div>
+        <div class="pagina-acoes">
+          <button type="button" class="btn btn-primario" id="btn-nova-resp">Nova resposta</button>
+        </div>
+      </div>
+
+      <div class="filtros-bar" id="temas-bar"></div>
+
+      <div class="resp-layout">
+        <section class="resp-lista" id="resp-lista" aria-label="Lista de respostas"></section>
+
+        <section class="card editor-box" aria-label="Editor de resposta">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2 id="editor-titulo">Editar resposta</h2>
+            <span class="chip" id="editor-status-chip">Ativa</span>
+          </div>
+          <form id="form-resp" style="display:flex;flex-direction:column;gap:var(--sp-4);">
+            <input type="hidden" id="edit-id">
+            <div class="campo">
+              <label for="edit-titulo">Título da resposta</label>
+              <input id="edit-titulo" class="input" type="text" required>
+            </div>
+            <div class="grid-2">
+              <div class="campo">
+                <label for="edit-tema">Tema</label>
+                <select id="edit-tema" class="select">
+                  <option>Banho e tosa</option>
+                  <option>Preços</option>
+                  <option>Horários</option>
+                  <option>Entrega</option>
+                  <option>Vacinas</option>
+                  <option>Pagamento</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="edit-status">Status</label>
+                <select id="edit-status" class="select">
+                  <option value="ativa">Ativa</option>
+                  <option value="rascunho">Rascunho</option>
+                </select>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="edit-md">Conteúdo em markdown</label>
+              <textarea id="edit-md" class="textarea" rows="6" required></textarea>
+            </div>
+            <div class="previa-bot">
+              <strong style="font-size:var(--fs-xs);color:var(--ameixa-media);">Prévia: como a <span data-assistente-nome>Bia</span> responde</strong>
+              <div class="msg msg-bot" style="max-width:100%;">
+                <div class="balao" id="previa-balao"></div>
+                <div class="msg-meta">
+                  <span class="chip-fonte" id="previa-fonte">da resposta: ...</span>
+                  <span>certeza</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--sp-2);">
+              <button type="submit" class="btn btn-escuro">Salvar e aprovar</button>
+              <button type="button" class="btn btn-perigo-contorno" id="btn-desativar-resp">Desativar</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/telas/respostas.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurar assistente — Sineta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/telas/assistente.css">
+</head>
+<body>
+  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="pagina-topo">
+        <div class="pagina-topo-esq">
+          <h1>A <span data-assistente-nome>Bia</span></h1>
+          <p class="pagina-apoio">Escolha o nome, o tom de voz, o horário e as regras exatas para tocar a sineta.</p>
+        </div>
+        <div class="pagina-acoes">
+          <button type="button" class="btn btn-primario" id="btn-salvar-assistente">Salvar alterações</button>
+        </div>
+      </div>
+
+      <form id="form-assistente" style="display:flex;flex-direction:column;gap:var(--sp-6);">
+        <section class="card" style="display:flex;flex-direction:column;gap:var(--sp-5);">
+          <h2>Identidade e tom de voz</h2>
+          <div class="grid-2">
+            <div class="campo">
+              <label for="ass-nome">Nome da assistente</label>
+              <input id="ass-nome" class="input" type="text" required>
+              <span class="campo-ajuda">Ao salvar, o novo nome atualiza todas as telas da Sineta.</span>
+            </div>
+            <div class="campo">
+              <label for="ass-negocio">Nome do negócio</label>
+              <input id="ass-negocio" class="input" type="text" required>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label>Tom de voz (prévia ao vivo abaixo)</label>
+            <div class="tom-grupo" id="tom-grupo">
+              <button type="button" class="tom-btn" data-tom="direta"><strong>Direta</strong><span style="font-size:var(--fs-xs);color:var(--ameixa-media);">Curta e objetiva, sem rodeios.</span></button>
+              <button type="button" class="tom-btn" data-tom="calorosa"><strong>Calorosa</strong><span style="font-size:var(--fs-xs);color:var(--ameixa-media);">Acolhedora como balcão de bairro.</span></button>
+              <button type="button" class="tom-btn" data-tom="formal"><strong>Formal</strong><span style="font-size:var(--fs-xs);color:var(--ameixa-media);">Educada e mais cerimoniosa.</span></button>
+            </div>
+          </div>
+
+          <div style="padding:var(--sp-4);background:var(--giz);border-radius:var(--radius-card);">
+            <div style="font-size:var(--fs-xs);color:var(--ameixa-media);font-weight:600;margin-bottom:8px;">Prévia ao vivo</div>
+            <div class="msg msg-bot" style="max-width:100%;">
+              <div class="balao" id="previa-tom-texto"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="campo">
+              <label for="ass-saudacao">Saudação inicial</label>
+              <textarea id="ass-saudacao" class="textarea" rows="3"></textarea>
+            </div>
+            <div class="campo">
+              <label for="ass-fora">Mensagem fora do horário</label>
+              <textarea id="ass-fora" class="textarea" rows="3"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="display:flex;flex-direction:column;gap:var(--sp-5);">
+          <h2>Horário de atendimento</h2>
+          <div class="grid-3">
+            <div class="campo">
+              <label for="hor-seg">Segunda a sexta</label>
+              <input id="hor-seg" class="input" type="text">
+            </div>
+            <div class="campo">
+              <label for="hor-sab">Sábado</label>
+              <input id="hor-sab" class="input" type="text">
+            </div>
+            <div class="campo">
+              <label for="hor-dom">Domingo</label>
+              <input id="hor-dom" class="input" type="text">
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="display:flex;flex-direction:column;gap:var(--sp-5);">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2>Regras da sineta</h2>
+            <button type="button" class="btn-info" aria-expanded="false" aria-label="Sobre as regras da sineta"
+              data-info-titulo="Quando a sineta toca"
+              data-info="Sempre que uma dessas condições acontecer, a assistente pausa na conversa, envia um resumo para o painel e avisa a equipe no WhatsApp configurado.">i</button>
+          </div>
+
+          <div class="grid-2">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <label class="switch">
+                <input type="checkbox" id="r-humano">
+                <span class="switch-trilha"></span>
+                <span>Cliente pede para falar com uma pessoa</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" id="r-reclamacao">
+                <span class="switch-trilha"></span>
+                <span>Reclamação ou problema em pedido/serviço</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" id="r-duvida">
+                <span class="switch-trilha"></span>
+                <span>Pergunta sem resposta aprovada na base</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" id="r-preco-limite">
+                <span class="switch-trilha"></span>
+                <span><strong>Limite:</strong> a <span data-assistente-nome>Bia</span> nunca promete preço que não está na base</span>
+              </label>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:var(--sp-4);">
+              <div class="campo">
+                <label for="r-valor">Tocar sineta quando orçamento passar de (R$)</label>
+                <input id="r-valor" class="input num" type="number" min="50" step="10">
+              </div>
+              <div class="campo">
+                <label for="r-palavras">Palavras-chave que tocam a sineta</label>
+                <input id="r-palavras" class="input" type="text" placeholder="reclamação, errado, cancelar">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="padding-top:var(--sp-4);border-top:1.5px solid var(--nevoa);">
+            <div class="campo">
+              <label for="dest-resp">Quem recebe a sineta</label>
+              <select id="dest-resp" class="select">
+                <option value="Carla">Carla (Dona)</option>
+                <option value="Diego">Diego (Banho e tosa)</option>
+                <option value="Renata">Renata (Balcão)</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="dest-wa">WhatsApp da equipe (exemplo)</label>
+              <input id="dest-wa" class="input num" type="text">
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--sp-6);">
+            <label class="switch">
+              <input type="checkbox" id="dest-painel">
+              <span class="switch-trilha"></span>
+              <span>Avisar no painel da Sineta</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="dest-whatsapp">
+              <span class="switch-trilha"></span>
+              <span>Mandar resumo no WhatsApp da equipe</span>
+            </label>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/telas/assistente.js"></script>
+</body>
+</html>

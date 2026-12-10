@@ -1,0 +1,23 @@
+/* Compositor único (split view e conversa cheia) */
+.compositor { display: flex; flex-direction: column; gap: var(--sp-2); position: relative; }
+.compositor-barra { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); }
+.compositor-abas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--nevoa); }
+.compositor-aba {
+  min-height: 34px; padding: 4px 14px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: var(--fs-sm); font-weight: 600; color: var(--ameixa-media); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.compositor-aba.ativo { background: var(--branco); color: var(--ameixa); box-shadow: 0 1px 2px rgba(42, 21, 48, .14); }
+.compositor-nota .input { background: var(--alerta-1); border-color: var(--alerta-borda); }
+.compositor-janela { display: flex; flex-direction: column; gap: var(--sp-2); }
+.compositor-janela-aviso {
+  display: flex; align-items: center; gap: 6px; margin: 0;
+  font-size: var(--fs-xs); font-weight: 600; color: var(--alerta-texto);
+}
+.compositor .select { flex: 1 1 auto; min-width: 0; }
+.compositor .btn-ferr:disabled { opacity: .4; cursor: not-allowed; }
+@media (max-width: 860px) {
+  .compositor-aba { min-height: 44px; }
+  .compositor-barra { gap: var(--sp-2); }
+  .compositor-linha .btn { min-height: 48px; }
+}

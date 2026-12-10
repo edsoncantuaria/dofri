@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caderno de lacunas — Sineta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/telas/lacunas.css">
+</head>
+<body>
+  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="lac-coluna">
+      <div class="pagina-topo">
+        <div class="pagina-topo-esq">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1>Caderno de lacunas</h1>
+            <button type="button" class="btn-info" aria-expanded="false" aria-label="Sobre o caderno de lacunas"
+              data-info-titulo="Como a assistente aprende"
+              data-info="Toda vez que a assistente toca a sineta por falta de resposta aprovada, a pergunta entra aqui agrupada. Ao clicar em Virar resposta, você escreve a resposta certa e ela passa a responder sozinha na próxima vez.">i</button>
+          </div>
+          <p class="pagina-apoio">Perguntas que a <span data-assistente-nome>Bia</span> não soube responder — transforme em resposta aprovada com um clique.</p>
+        </div>
+      </div>
+
+        <div class="lac-barra">
+          <div class="filtros-bar" style="margin:0;" role="tablist" aria-label="Estado das lacunas">
+            <button type="button" class="filtro-pill ativo" role="tab" id="tab-abertas" aria-selected="true" data-aba="abertas"><span>Abertas</span><span class="num" id="tab-abertas-n">5</span></button>
+            <button type="button" class="filtro-pill" role="tab" id="tab-resolvidas" aria-selected="false" data-aba="resolvidas"><span>Resolvidas</span><span class="num" id="tab-resolvidas-n">7</span></button>
+          </div>
+          <div class="lac-filtros">
+            <div class="lac-busca">
+              <span id="ico-busca"></span>
+              <label class="sr-only" for="busca">Buscar nas lacunas</label>
+              <input id="busca" class="input" type="search" placeholder="Buscar pergunta, cliente ou tema" autocomplete="off">
+            </div>
+            <div>
+              <label class="sr-only" for="filtro-cat">Categoria</label>
+              <select id="filtro-cat" class="select"></select>
+            </div>
+            <div>
+              <label class="sr-only" for="ordem">Ordenar por</label>
+              <select id="ordem" class="select">
+                <option value="perguntadas">Mais perguntadas</option>
+                <option value="recentes">Mais recentes</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <section id="lista-lacunas" style="display:flex;flex-direction:column;gap:var(--sp-4);" aria-label="Lacunas" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/telas/lacunas.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+@import url('./fonts.css');
+
+/* ==========================================================================
+   Sineta — Design System & Tokens
+   Ponto de vista: "O bot do meu negócio responde o que eu aprovei e toca a sineta quando não sabe."
+   Escala tipográfica modular: base 1rem (16px), ratio 1.25
+   ========================================================================== */
+
+:root {
+  /* Paleta — campo de cor único, plano, sem gradiente */
+  --ameixa: #2A1530;
+  --ameixa-hover: #3B2042;
+  --ameixa-media: #5A3F5E;
+  --ameixa-clara: #D4C5D8;
+  --nevoa: #E9E3EA;
+  --nevoa-forte: #7A637E;
+  --giz: #F7F7F4;
+  --branco: #FFFFFF;
+  --lima: #D7F25C;
+  --lima-hover: #C8E642;
+  --lavanda: #F3EEF6;          /* superfície "interna" (resumo da equipe), tinta clara da seleção */
+  --lavanda-borda: #D9CCE0;
+  --fundo-chat: #F1EFE9;       /* fundo da conversa: um degrau abaixo do giz para os balões brancos se destacarem */
+  --borda-balao: #DDD8CE;
+
+  /* Cor semântica da Rodada 4
+     lima  = SÓ ação primária (uma por tela) e identidade (logo);
+     alerta = urgência da sineta (badge Sineta, espera, SLA, selo de frequência);
+     ameixa/lavanda = estado ativo e contadores neutros. */
+  --alerta-fundo: #FFEBD6;      /* fundo suave do badge/chip de alerta */
+  --alerta-texto: #7A3100;      /* texto escuro AA sobre o fundo suave */
+  --alerta-borda: #E8590C;      /* borda e ponto saturados (o "● 14 min" do SLA) */
+  --alerta-sobre-escuro: #FFA463; /* ícone/ponto de alerta sobre ameixa */
+  --alerta-1: #FFF3E6;          /* selo de frequência: 1 cliente */
+  --alerta-2: #FFE0BD;          /* 2 clientes */
+  --alerta-3: #FFC48F;          /* 3+ clientes */
+  --nav-ativo: #5A3F5E;         /* item ativo da sidebar e da barra inferior (sóbrio, nunca lima) */
+
+  /* Estados semânticos */
+  --sucesso: #1F7A4D;
+  --sucesso-fundo: #E7F4ED;
+  --atencao: #A35A00;
+  --atencao-forte: var(--alerta-texto);
+  --atencao-fundo: var(--alerta-fundo);
+  --erro: #B3261E;
+  --erro-fundo: #FCEBE9;
+
+  /* Tipografia — 2 famílias fixas, escala modular ratio 1.25 */
+  --font-display: 'Familjen Grotesk', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Figtree', system-ui, -apple-system, sans-serif;
+  --ratio: 1.25;
+  --fs-xs: 0.8125rem;   /* 13px */
+  --fs-sm: 0.875rem;    /* 14px */
+  --fs-base: 1rem;      /* 16px */
+  --fs-md: 1.25rem;     /* 20px */
+  --fs-lg: 1.5625rem;   /* 25px */
+  --fs-xl: 1.953rem;    /* 31px */
+  --fs-2xl: 2.441rem;   /* 39px */
+  --fs-3xl: 3.052rem;   /* 49px */
+  --fs-hero: clamp(2.5rem, 5.2vw, 4.25rem);
+
+  /* Espaçamento — grid 4/8pt */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-24: 96px;
+  --sp-32: 128px;
+
+  /* Forma — anatomia do balão (rabicho 6px) */
+  /* Canto reto (rabicho 6px) só nos balões de chat e no logo; botões, cartões e campos usam raio uniforme */
+  --radius-card: 18px;
+  --radius-card-dir: 18px;
+  --radius-btn: 999px;
+  --radius-balao: 20px 20px 20px 4px;      /* canto de origem do cliente: inferior-esquerdo */
+  --radius-balao-dir: 20px 20px 4px 20px;  /* canto de origem da Bia/equipe: inferior-direito */
+  --radius-chip: 999px;
+  --radius-input: 14px;
+  --radius-sm: 12px;      /* blocos internos (citações, prévias, código) */
+  --ameixa-suave: #9A869E; /* borda de botão secundário discreto (3,1:1 sobre giz) */
+
+  /* Movimento — só transform e opacity */
+  --dur-press: 80ms;     /* hover/press de botões e cartões (< 100 ms) */
+  --dur-fast: 160ms;     /* feedback */
+  --dur-base: 280ms;     /* transições, entradas, trocas de estado */
+  --dur-slow: 440ms;     /* reveals de seção, voo do chip */
+  --dur-sig: 620ms;      /* assinatura: a sineta balança */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --stagger: 40ms;       /* atraso por item nas listas (limitado a 8 itens) */
+
+  /* Layout */
+  --nav-h: 76px;        /* barra inferior mobile: 64px + 12px de respiro */
+  --sidebar-w: 264px;
+  --max-w: 1200px;
+}
+
+/* Reset acessível */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--giz);
+  color: var(--ameixa);
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--lima);
+  color: var(--ameixa);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--ameixa);
+  outline-offset: 2px;
+}
+
+.tema-escuro :focus-visible,
+.sidebar :focus-visible,
+.mobile-nav :focus-visible,
+.faixa-sineta :focus-visible {
+  outline-color: var(--lima);
+}
+
+h1, h2, h3, h4, .popover-titulo, .marca, .resumo-sineta-topo, .kpi-valor, .faixa-kpi-item strong {
+  /* O espaço da Familjen Grotesk é estreito (~0,18em); com tracking negativo as palavras coladas ("estecaso") */
+  word-spacing: 0.14em;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  color: inherit;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-xl); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
+h2 { font-size: var(--fs-lg); line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; }
+h3 { font-size: var(--fs-md); line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+/* Barras de rolagem no tom do produto (nada de cinza nativo) */
+* { scrollbar-width: thin; scrollbar-color: var(--ameixa-clara) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--ameixa-clara); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--nevoa-forte); background-clip: content-box; }
+.sidebar { scrollbar-color: rgba(255, 255, 255, .24) transparent; }
+[hidden] { display: none !important; }
+
+.num { font-variant-numeric: tabular-nums; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+

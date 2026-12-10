@@ -1,0 +1,17 @@
+{
+  "name": "Sineta — Atendente de WhatsApp com IA",
+  "short_name": "Sineta",
+  "description": "O bot do meu negócio responde o que eu aprovei e toca a sineta quando não sabe.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F7F4",
+  "theme_color": "#2A1530",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

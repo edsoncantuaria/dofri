@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Responsivo — Tablet (≤ 1024px) e Mobile desenhado (≤ 860px / 390px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-main { padding: var(--sp-6); }
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar { display: none; }
+
+  .mobile-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    background: var(--ameixa);
+    color: var(--giz);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 600;
+  }
+  .mobile-topo-dir { display: flex; align-items: center; gap: 8px; }
+  .btn-menu-mobile {
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: var(--radius-btn);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    background: transparent;
+    color: var(--giz);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Barra inferior própria da Sineta: cápsula ameixa flutuante com rabicho */
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 700;
+    background: var(--ameixa);
+    padding: 6px;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(42, 21, 48, 0.28);
+  }
+  .mobile-nav a {
+    min-height: 52px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--ameixa-clara);
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    position: relative;
+  }
+  /* Fade atrás da barra flutuante: fica abaixo da barra (z 699 < 700), nenhum cartão aparece "por baixo" dela */
+  body::after {
+    content: ''; position: fixed; left: 0; right: 0; bottom: 0; z-index: 699; pointer-events: none;
+    height: calc(var(--nav-h) + 36px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--giz) 58%, rgba(247, 247, 244, 0));
+  }
+  .mobile-nav a { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .mobile-nav a:active { transform: scale(.96); }
+  .mobile-nav a.ativo {
+    background: var(--nav-ativo);
+    color: var(--branco);
+  }
+  .mobile-nav .m-badge {
+    position: absolute;
+    top: 4px;
+    right: 12px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--lavanda);
+    color: var(--ameixa);
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .mobile-nav a.ativo .m-badge {
+    background: var(--branco);
+    color: var(--ameixa);
+  }
+
+  .mobile-sheet {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 850;
+    background: rgba(42, 21, 48, 0.5);
+  }
+  .mobile-sheet[hidden] { display: none; }
+  .mobile-sheet-painel {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    background: var(--ameixa);
+    color: var(--giz);
+    border-radius: var(--radius-card);
+    padding: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .app-main { padding: var(--sp-5) var(--sp-4) calc(var(--nav-h) + var(--sp-16) + env(safe-area-inset-bottom)); }
+  .resumo-dia-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; min-height: 48px; padding: 0 var(--sp-4);
+    background: var(--branco); border: 1.5px solid var(--nevoa); border-radius: var(--radius-card);
+    font-weight: 600; font-size: var(--fs-sm); cursor: pointer; text-align: left;
+  }
+  .resumo-dia-toggle .ico { transition: transform var(--dur-base) var(--ease-out); }
+  .resumo-dia-toggle[aria-expanded="true"] .ico { transform: rotate(180deg); }
+  .resumo-dia-corpo {
+    grid-template-rows: 0fr; opacity: 0; transform: translateY(-6px);
+    transition: grid-template-rows var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  }
+  .resumo-dia-corpo.aberto { grid-template-rows: 1fr; opacity: 1; transform: none; margin-top: var(--sp-2); }
+  .faixa-kpi { flex-direction: column; }
+  .faixa-kpi-item { min-height: 48px; padding: 6px var(--sp-4); }
+  .faixa-kpi-item + .faixa-kpi-item { border-left: 0; border-top: 1.5px solid var(--nevoa); }
+  .faixa-kpi-periodo { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  .modal-fundo { align-items: end; padding: 0; }
+  .modal-caixa { width: 100%; border-radius: 24px 24px 0 0; }
+  .filtros-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .filtros-bar::-webkit-scrollbar { display: none; }
+  .filtro-pill { flex-shrink: 0; scroll-snap-align: start; white-space: nowrap; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .kpi-grid-mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .kpi-grid-mobile .kpi-card { padding: var(--sp-4); }
+  .kpi-grid-mobile .kpi-valor { font-size: var(--fs-xl); }
+  .msg { max-width: 92%; }
+  .resumo-sineta-topo { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .toast-pilha { left: 16px; right: 16px; bottom: calc(var(--nav-h) + 12px + env(safe-area-inset-bottom)); }
+  .btn { min-height: 48px; }
+  .btn-sm { min-height: 44px; }
+  .btn-ferr { min-width: 44px; height: 44px; }
+  .resumo-toggle { min-height: 44px; }
+  .ferr-anexo-x { width: 32px; height: 32px; }
+  .menu-flutuante { left: var(--sp-3); right: var(--sp-3); }
+  .filtro-pill { min-height: 44px; padding: 7px 13px; }
+}
+
+/* Acessibilidade: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js .revelar:not(.visivel) { opacity: 1; transform: none; }
+  .digitando i, .digitando-linha i, .sineta-linhas path { animation: none !important; }
+  .resumo-dia-corpo { transition: none; }
+}
+
+/* Alvos de toque ≥ 44px em telas pequenas */
+.chip-fonte { min-height: 30px; }
+@media (max-width: 860px) {
+  .chip-fonte { min-height: 44px; padding-inline: 14px; }
+  .faq-item summary { min-height: 44px; }
+  .select, .input { min-height: 44px; }
+}
+
+/* Fade de rolagem: máscara estática (opacidade em gradiente) nas bordas com conteúdo escondido; sem animar altura */
+[data-fade-rolagem] { --fade-topo: 0px; --fade-base: 0px; }
+[data-fade-rolagem].fade-topo { --fade-topo: 28px; }
+[data-fade-rolagem].fade-base { --fade-base: 28px; }
+[data-fade-rolagem].fade-topo, [data-fade-rolagem].fade-base {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-topo), #000 calc(100% - var(--fade-base)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-topo), #000 calc(100% - var(--fade-base)), transparent 100%);
+}
+

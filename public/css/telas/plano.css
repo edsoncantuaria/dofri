@@ -1,0 +1,49 @@
+.checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+.planos-seletor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin-bottom: var(--sp-6); }
+.plano-opt {
+  text-align: left;
+  background: var(--branco);
+  border: 1.5px solid var(--nevoa);
+  border-radius: var(--radius-card);
+  padding: var(--sp-5);
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.plano-opt:hover { transform: translateY(-1px); }
+.plano-opt:active { transform: scale(.98); }
+.plano-opt.ativo { border-color: var(--ameixa); background: var(--ameixa); color: var(--giz); }
+.plano-opt.ativo .kpi-detalhe { color: var(--ameixa-clara); }
+.mod-grupo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.mod-btn {
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  border: 1.5px solid var(--nevoa);
+  background: var(--branco);
+  text-align: left;
+  cursor: pointer;
+  min-height: 48px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.mod-btn:active { transform: scale(.98); }
+.mod-btn.ativo { border-color: var(--ameixa); background: var(--lavanda); }
+.tabela-parcelas { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); margin-top: 10px; }
+.tabela-parcelas th, .tabela-parcelas td { padding: 8px; border-bottom: 1px solid var(--nevoa); text-align: left; }
+.tabela-parcelas td.num, .tabela-parcelas th.num { text-align: right; }
+.comprovante-box {
+  border: 1.5px solid var(--sucesso);
+  background: var(--sucesso-fundo);
+  border-radius: var(--radius-card);
+  padding: var(--sp-5);
+  display: flex; flex-direction: column; gap: 8px;
+}
+@media (max-width: 960px) {
+  .checkout-grid, .planos-seletor, .mod-grupo { grid-template-columns: 1fr; }
+}

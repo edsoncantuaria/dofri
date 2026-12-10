@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar — Sineta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/telas/entrar.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <aside class="auth-lado tema-escuro">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <a class="marca" href="index.html">
+          <span class="marca-badge" id="auth-logo"></span>
+          <span>Sineta</span>
+        </a>
+        <span class="selo-demo">DEMO</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--sp-4);max-width:40ch;">
+        <h1 style="font-size:clamp(1.85rem,3vw,2.6rem);line-height:1.08;">Suas respostas aprovadas, sua equipe no controle.</h1>
+        <p style="color:var(--ameixa-clara);">A <span data-assistente-nome>Bia</span> atende no WhatsApp com o que você escreveu e toca a sineta quando precisa de gente de verdade.</p>
+      </div>
+      <div style="font-size:var(--fs-xs);color:var(--ameixa-clara);">
+        Ambiente de demonstração — nenhuma credencial real é exigida ou enviada.
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="card auth-card">
+        <div class="auth-abas" role="tablist" aria-label="Tipo de acesso">
+          <button type="button" class="auth-aba ativo" role="tab" id="aba-login" aria-controls="form-login" aria-selected="true" data-aba="login">Entrar</button>
+          <button type="button" class="auth-aba" role="tab" id="aba-cadastro" aria-controls="form-cadastro" aria-selected="false" tabindex="-1" data-aba="cadastro">Criar conta</button>
+          <button type="button" class="auth-aba" role="tab" id="aba-recuperar" aria-controls="form-recuperar" aria-selected="false" tabindex="-1" data-aba="recuperar">Recuperar</button>
+        </div>
+
+        <form id="form-login" class="auth-form" role="tabpanel" aria-labelledby="aba-login" novalidate>
+          <div>
+            <h2>Bem-vindo de volta</h2>
+            <p class="pagina-apoio" style="font-size:var(--fs-sm);margin-top:4px;">Entre para acompanhar conversas e sinetas do dia.</p>
+          </div>
+          <div class="campo">
+            <label for="login-email">E-mail</label>
+            <input id="login-email" type="email" class="input" placeholder="seu@negocio.com.br" autocomplete="email" required>
+            <span class="campo-erro" id="erro-login-email" hidden></span>
+          </div>
+          <div class="campo">
+            <label for="login-senha">Senha</label>
+            <input id="login-senha" type="password" class="input" placeholder="Sua senha" autocomplete="current-password" required>
+            <span class="campo-erro" id="erro-login-senha" hidden></span>
+          </div>
+          <button type="submit" class="btn btn-primario btn-bloco">Entrar no painel</button>
+          <a href="conversas.html" class="btn btn-secundario btn-bloco">Continuar direto na demonstração</a>
+        </form>
+
+        <form id="form-cadastro" class="auth-form" role="tabpanel" aria-labelledby="aba-cadastro" hidden novalidate>
+          <div>
+            <h2>Crie sua conta</h2>
+            <p class="pagina-apoio" style="font-size:var(--fs-sm);margin-top:4px;">Em 4 passos você conecta o número e aprova suas respostas.</p>
+          </div>
+          <div class="campo">
+            <label for="cad-nome">Seu nome</label>
+            <input id="cad-nome" type="text" class="input" placeholder="Ex.: Carla Mendes" required>
+          </div>
+          <div class="campo">
+            <label for="cad-email">E-mail</label>
+            <input id="cad-email" type="email" class="input" placeholder="seu@negocio.com.br" required>
+          </div>
+          <div class="campo">
+            <label for="cad-senha">Crie uma senha</label>
+            <input id="cad-senha" type="password" class="input" placeholder="Mínimo de 8 caracteres" required>
+            <span class="campo-erro" id="erro-cad" hidden></span>
+          </div>
+          <button type="submit" class="btn btn-primario btn-bloco">Criar conta e configurar</button>
+        </form>
+
+        <form id="form-recuperar" class="auth-form" role="tabpanel" aria-labelledby="aba-recuperar" hidden novalidate>
+          <div>
+            <h2>Recuperar acesso</h2>
+            <p class="pagina-apoio" style="font-size:var(--fs-sm);margin-top:4px;">Enviamos um link de uso único para redefinir sua senha.</p>
+          </div>
+          <div class="campo">
+            <label for="rec-email">E-mail da conta</label>
+            <input id="rec-email" type="email" class="input" placeholder="seu@negocio.com.br" required>
+            <span class="campo-erro" id="erro-rec" hidden></span>
+          </div>
+          <button type="submit" class="btn btn-primario btn-bloco">Enviar link de recuperação</button>
+          <div id="rec-ok" class="chip chip-sucesso" style="padding:12px 14px;border-radius:var(--radius-sm);" hidden>Link simulado enviado! No produto real, chega no seu e-mail em até 1 minuto.</div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/telas/entrar.js"></script>
+</body>
+</html>

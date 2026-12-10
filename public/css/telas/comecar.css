@@ -1,0 +1,54 @@
+.onb-topo {
+  background: var(--ameixa);
+  color: var(--giz);
+  padding: var(--sp-5) var(--sp-6);
+}
+.onb-topo-in {
+  max-width: 860px; margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4);
+}
+.onb-wrap { max-width: 860px; margin: var(--sp-8) auto var(--sp-16); padding-inline: var(--sp-4); }
+.passos-barra {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-8);
+}
+.passo-pill {
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  border: 1.5px solid var(--nevoa);
+  background: var(--branco);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ameixa-media);
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+.passo-pill.ativo { border-color: var(--ameixa); background: var(--ameixa); color: var(--branco); }
+.passo-pill.feito { border-color: var(--sucesso); color: var(--sucesso); }
+.passo-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--nevoa); color: var(--ameixa);
+  display: grid; place-items: center; flex-shrink: 0; font-variant-numeric: tabular-nums;
+}
+.passo-pill.ativo .passo-num { background: var(--lavanda); color: var(--ameixa); }
+.passo-pill.feito .passo-num { background: var(--sucesso); color: var(--branco); }
+
+.status-wa {
+  padding: var(--sp-5);
+  border-radius: var(--radius-card);
+  background: var(--giz);
+  border: 1.5px solid var(--nevoa);
+  display: flex; flex-direction: column; gap: var(--sp-3);
+}
+.onb-rodape {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3);
+  margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1.5px solid var(--nevoa);
+}
+@media (max-width: 720px) {
+  .passos-barra { grid-template-columns: repeat(2, 1fr); }
+  .onb-rodape { flex-direction: column-reverse; align-items: stretch; }
+  .onb-rodape .btn { width: 100%; }
+}

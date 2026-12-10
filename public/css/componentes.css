@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Botões — gramática própria de balão
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+.btn:active:not(:disabled) { transform: scale(.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primario {
+  background: var(--lima);
+  color: var(--ameixa);
+  border-color: var(--lima);
+}
+.btn-primario:hover:not(:disabled) {
+  background: var(--lima-hover);
+  border-color: var(--lima-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secundario {
+  background: var(--branco);
+  color: var(--ameixa);
+  border-color: var(--ameixa);
+}
+.btn-secundario:hover:not(:disabled) {
+  background: var(--nevoa);
+  transform: translateY(-1px);
+}
+
+.btn-suave {
+  background: transparent;
+  color: var(--ameixa);
+  border-color: var(--ameixa-suave);
+}
+.btn-suave:hover:not(:disabled) { background: var(--branco); border-color: var(--ameixa-media); transform: translateY(-1px); }
+
+.btn-escuro {
+  background: var(--ameixa);
+  color: var(--branco);
+  border-color: var(--ameixa);
+}
+.btn-escuro:hover:not(:disabled) {
+  background: var(--ameixa-hover);
+  transform: translateY(-1px);
+}
+
+.btn-claro {
+  background: var(--giz);
+  color: var(--ameixa);
+  border-color: var(--giz);
+}
+.btn-claro:hover:not(:disabled) { background: var(--branco); transform: translateY(-1px); }
+.btn-contorno-claro {
+  background: transparent;
+  color: var(--giz);
+  border-color: rgba(247, 247, 244, 0.45);
+}
+.btn-contorno-claro:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
+
+/* Botão só de ícone (tooltip por CSS + aria-label) */
+.btn-icone { width: 44px; min-height: 44px; padding: 0; position: relative; }
+.btn-icone[data-dica]::after {
+  content: attr(data-dica);
+  position: absolute; top: calc(100% + 6px); right: 0;
+  background: var(--ameixa); color: var(--giz);
+  font-size: var(--fs-xs); font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: var(--radius-sm);
+  opacity: 0; transform: translateY(-3px); pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  z-index: 40;
+}
+.btn-icone[data-dica]:hover::after, .btn-icone[data-dica]:focus-visible::after { opacity: 1; transform: translateY(0); }
+
+/* Links de ação: um único estilo (seta + sublinhado no hover) */
+.link-acao {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; font-size: var(--fs-sm); font-weight: 600;
+  color: var(--ameixa); text-decoration: none;
+  border: 0; border-bottom: 1.5px solid transparent; align-self: flex-start;
+  background: none; padding: 0; cursor: pointer; font-family: inherit;
+}
+.link-acao:hover { border-bottom-color: currentColor; }
+
+.btn-fantasma {
+  background: transparent;
+  color: var(--ameixa);
+  border-color: transparent;
+  padding-inline: 12px;
+}
+.btn-fantasma:hover:not(:disabled) {
+  background: var(--nevoa);
+}
+
+.btn-perigo {
+  background: var(--erro);
+  color: var(--branco);
+  border-color: var(--erro);
+}
+.btn-perigo:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-perigo-contorno {
+  background: var(--branco);
+  color: var(--erro);
+  border-color: var(--erro);
+}
+.btn-perigo-contorno:hover:not(:disabled) {
+  background: var(--erro-fundo);
+}
+
+.btn-sm { min-height: 36px; padding: 6px 14px; font-size: var(--fs-xs); }
+.btn-lg { min-height: 52px; padding: 14px 28px; font-size: var(--fs-base); }
+.btn-bloco { width: 100%; }
+
+/* ==========================================================================
+   Cartões, Chips, Badges e Campos
+   ========================================================================== */
+.card {
+  background: var(--branco);
+  border: 1.5px solid var(--nevoa);
+  border-radius: var(--radius-card);
+  padding: var(--sp-6);
+}
+.card-escuro {
+  background: var(--ameixa);
+  color: var(--giz);
+  border-color: var(--ameixa);
+}
+.card-destaque {
+  border-color: var(--ameixa);
+  background: var(--branco);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-chip);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.3;
+  background: var(--nevoa);
+  color: var(--ameixa);
+}
+.chip-alerta {
+  background: var(--alerta-fundo); color: var(--alerta-texto);
+  border: 1px solid var(--alerta-borda); padding-block: 3px;
+}
+.chip-alerta .ico, .chip-alerta .sineta-ico { color: var(--alerta-borda); }
+.chip-suave { background: var(--lavanda); color: var(--ameixa); border: 1px solid var(--lavanda-borda); }
+.chip-ameixa { background: var(--ameixa); color: var(--branco); }
+.chip-sucesso { background: var(--sucesso-fundo); color: var(--sucesso); }
+.chip-atencao { background: var(--alerta-fundo); color: var(--alerta-texto); }
+.chip-erro { background: var(--erro-fundo); color: var(--erro); }
+
+.selo-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-chip);
+  border: 0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: rgba(90, 63, 94, .10);
+  color: var(--ameixa-media);
+}
+.sidebar .selo-demo, .mobile-topo .selo-demo, .sim-topo .selo-demo, .palco-topo .selo-demo { background: rgba(255, 255, 255, .12); color: var(--ameixa-clara); }
+
+/* Selo de frequência: o tom e o peso crescem com a contagem (1 < 2 < 3+) */
+.freq { font-weight: 600; color: var(--alerta-texto); border: 1px solid transparent; }
+.freq-1 { background: var(--alerta-1); border-color: #F5D9BC; }
+.freq-2 { background: var(--alerta-2); border-color: #F2B77E; font-weight: 700; }
+.freq-3 { background: var(--alerta-3); border-color: var(--alerta-borda); font-weight: 700; padding-inline: 14px; }
+
+/* Chip de confiança dentro da pílula (status + ícone, nunca rótulo solto) */
+.chip-conf { gap: 5px; padding: 2px 10px 2px 8px; }
+.chip-conf .ico { width: 14px; height: 14px; }
+.chip-interno { background: var(--branco); border: 1px solid var(--lavanda-borda); color: var(--ameixa-media); }
+
+/* Campos de formulário */
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ameixa);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.input, .select, .textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--branco);
+  border: 1.5px solid var(--nevoa-forte);
+  border-radius: var(--radius-input);
+  font-size: var(--fs-base);
+  color: var(--ameixa);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--ameixa);
+  outline: 2.5px solid var(--lima);
+  outline-offset: 0;
+}
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232A1530' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px 16px;
+}
+.select:hover { border-color: var(--ameixa-media); }
+.select:disabled { opacity: .5; cursor: not-allowed; }
+.input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.input[type=number]::-webkit-inner-spin-button, .input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.input::placeholder, .textarea::placeholder { color: var(--ameixa-media); opacity: .8; }
+.input:hover:not(:focus), .textarea:hover:not(:focus) { border-color: var(--ameixa-media); }
+.textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
+.campo-ajuda { font-size: var(--fs-xs); color: var(--ameixa-media); }
+.campo-erro { font-size: var(--fs-xs); color: var(--erro); font-weight: 600; }
+.input.invalido { border-color: var(--erro); background: var(--erro-fundo); }
+
+/* Switch acessível */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.switch input {
+  position: absolute; opacity: 0; width: 1px; height: 1px;
+}
+.switch-trilha {
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--nevoa);
+  border: 1.5px solid var(--nevoa-forte);
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.switch-trilha::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--ameixa);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.switch input:checked + .switch-trilha {
+  background: var(--ameixa-media);
+  border-color: var(--ameixa-media);
+}
+.switch input:checked + .switch-trilha::after {
+  background: var(--branco);
+  transform: translateX(20px);
+}
+.switch input:focus-visible + .switch-trilha {
+  outline: 2.5px solid var(--ameixa);
+  outline-offset: 2px;
+}
+

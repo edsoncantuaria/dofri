@@ -1,0 +1,934 @@
+{
+ "negocio": {
+  "nome": "Pet Shop Rabo Abanando",
+  "cidade": "Niterói/RJ",
+  "telefoneDemo": "+55 (21) 90000-0001",
+  "planoAtual": "Loja",
+  "modoProducao": false,
+  "periodoLabel": "01/12/2026 a 09/12/2026"
+ },
+ "assistente": {
+  "nome": "Bia",
+  "tom": "calorosa",
+  "saudacao": "Oi! Aqui é a Bia, do Pet Shop Rabo Abanando. Como posso ajudar você e seu pet hoje?",
+  "foraHorario": "Oi! Estamos fechados agora, mas já anotei sua mensagem. Voltamos amanhã às 8h30.",
+  "horario": {
+   "segSex": "08:30 às 19:00",
+   "sabado": "09:00 às 17:00",
+   "domingo": "Fechado"
+  },
+  "regrasSineta": {
+   "clientePedeHumano": true,
+   "reclamacao": true,
+   "duvidaSemResposta": true,
+   "valorAcimaAtivo": true,
+   "valorAcimaReais": 300,
+   "palavrasChave": [
+    "reclamação",
+    "errado",
+    "machucado",
+    "cancelar",
+    "gerente"
+   ]
+  },
+  "destinoSineta": {
+   "responsavelPadrao": "Carla",
+   "noPainel": true,
+   "noWhatsappEquipe": true,
+   "numeroEquipe": "+55 (21) 90000-0009"
+  },
+  "nuncaPrometePrecoForaDaBase": true
+ },
+ "equipe": [
+  {
+   "id": "carla",
+   "nome": "Carla",
+   "papel": "Dona",
+   "resolvidas": 14,
+   "ativas": 1
+  },
+  {
+   "id": "diego",
+   "nome": "Diego",
+   "papel": "Banho e tosa",
+   "resolvidas": 11,
+   "ativas": 0
+  },
+  {
+   "id": "renata",
+   "nome": "Renata",
+   "papel": "Balcão",
+   "resolvidas": 7,
+   "ativas": 0
+  }
+ ],
+ "diario": [
+  {
+   "dia": "01/12",
+   "semana": "Ter",
+   "bot": 10,
+   "sineta": 4,
+   "total": 14
+  },
+  {
+   "dia": "02/12",
+   "semana": "Qua",
+   "bot": 12,
+   "sineta": 4,
+   "total": 16
+  },
+  {
+   "dia": "03/12",
+   "semana": "Qui",
+   "bot": 12,
+   "sineta": 3,
+   "total": 15
+  },
+  {
+   "dia": "04/12",
+   "semana": "Sex",
+   "bot": 14,
+   "sineta": 5,
+   "total": 19
+  },
+  {
+   "dia": "05/12",
+   "semana": "Sáb",
+   "bot": 16,
+   "sineta": 6,
+   "total": 22
+  },
+  {
+   "dia": "06/12",
+   "semana": "Dom",
+   "bot": 7,
+   "sineta": 1,
+   "total": 8
+  },
+  {
+   "dia": "07/12",
+   "semana": "Seg",
+   "bot": 12,
+   "sineta": 4,
+   "total": 16
+  },
+  {
+   "dia": "08/12",
+   "semana": "Ter",
+   "bot": 13,
+   "sineta": 5,
+   "total": 18
+  },
+  {
+   "dia": "09/12",
+   "semana": "Qua",
+   "bot": 12,
+   "sineta": 4,
+   "total": 16
+  }
+ ],
+ "tempoMedioAssumirSeg": 220,
+ "temas": [
+  "Banho e tosa",
+  "Preços",
+  "Vacinas",
+  "Entrega",
+  "Pagamento",
+  "Horários"
+ ],
+ "respostas": [
+  {
+   "id": "resp-1",
+   "titulo": "Preços de banho por porte",
+   "tema": "Preços",
+   "status": "ativa",
+   "usos": 38,
+   "palavras": [
+    "preço",
+    "preco",
+    "quanto",
+    "custa",
+    "valor",
+    "grande",
+    "pequeno",
+    "médio",
+    "medio",
+    "banho"
+   ],
+   "markdown": "### Banho completo (com corte de unhas e limpeza de ouvido)\n- **Porte pequeno (até 10 kg):** R$ 55\n- **Porte médio (10 a 22 kg):** R$ 75\n- **Porte grande (acima de 22 kg):** R$ 95\n\nTosa higiênica inclusa no banho. Tosa geral na máquina ou tesoura é cobrada à parte.",
+   "atualizadoEm": "04/12/2026"
+  },
+  {
+   "id": "resp-2",
+   "titulo": "Horário de banho e tosa",
+   "tema": "Banho e tosa",
+   "status": "ativa",
+   "usos": 31,
+   "palavras": [
+    "horário",
+    "horario",
+    "hora",
+    "agenda",
+    "agendar",
+    "marcar",
+    "banho",
+    "tosa",
+    "sábado",
+    "sabado"
+   ],
+   "markdown": "Atendemos banho e tosa de **segunda a sexta das 8h30 às 18h** (último encaixe às 16h30) e **sábado das 9h às 16h** (último encaixe às 14h30). O banho leva em média 1h30.",
+   "atualizadoEm": "02/12/2026"
+  },
+  {
+   "id": "resp-3",
+   "titulo": "Táxi-dog e entrega em Niterói",
+   "tema": "Entrega",
+   "status": "ativa",
+   "usos": 24,
+   "palavras": [
+    "busca",
+    "buscam",
+    "casa",
+    "entrega",
+    "entregam",
+    "táxi",
+    "taxi",
+    "frete",
+    "icaraí",
+    "icarai",
+    "buscar"
+   ],
+   "markdown": "Temos **táxi-dog** para busca e devolução em **Icaraí, Santa Rosa, Ingá e Centro**: taxa de **R$ 15 (ida e volta)**.\n\nPara pedidos de ração acima de R$ 120, a entrega nesses bairros é gratuita no mesmo dia até 17h.",
+   "atualizadoEm": "06/12/2026"
+  },
+  {
+   "id": "resp-4",
+   "titulo": "Formas de pagamento e parcelamento",
+   "tema": "Pagamento",
+   "status": "ativa",
+   "usos": 19,
+   "palavras": [
+    "cartão",
+    "cartao",
+    "pix",
+    "parcela",
+    "3x",
+    "pagamento",
+    "pagar",
+    "débito",
+    "debito",
+    "crédito",
+    "credito"
+   ],
+   "markdown": "Aceitamos **Pix, dinheiro, débito e crédito**.\n\nParcelamos em **até 3x sem juros** no cartão para compras ou pacotes a partir de R$ 150.",
+   "atualizadoEm": "01/12/2026"
+  },
+  {
+   "id": "resp-5",
+   "titulo": "Vacinas obrigatórias para banho",
+   "tema": "Vacinas",
+   "status": "ativa",
+   "usos": 16,
+   "palavras": [
+    "vacina",
+    "vacinas",
+    "carteira",
+    "v10",
+    "v8",
+    "antirrábica",
+    "antirrabica",
+    "filhote"
+   ],
+   "markdown": "Para segurança de todos os pets, pedimos a **carteira de vacinação em dia** (V8/V10 e antirrábica) no primeiro banho. Pode mandar uma foto aqui mesmo no WhatsApp.",
+   "atualizadoEm": "03/12/2026"
+  },
+  {
+   "id": "resp-6",
+   "titulo": "Horário de funcionamento da loja",
+   "tema": "Horários",
+   "status": "ativa",
+   "usos": 15,
+   "palavras": [
+    "aberto",
+    "abre",
+    "fecha",
+    "funcionamento",
+    "endereço",
+    "endereco",
+    "onde",
+    "loja"
+   ],
+   "markdown": "Nossa loja em Icaraí (Niterói) funciona de **segunda a sexta das 8h30 às 19h** e **sábado das 9h às 17h**. Aos domingos ficamos fechados.",
+   "atualizadoEm": "01/12/2026"
+  },
+  {
+   "id": "resp-7",
+   "titulo": "Tosa na tesoura e hidratação",
+   "tema": "Banho e tosa",
+   "status": "ativa",
+   "usos": 11,
+   "palavras": [
+    "tesoura",
+    "hidratação",
+    "hidratacao",
+    "pelo",
+    "spitz",
+    "shih",
+    "poodle"
+   ],
+   "markdown": "A **tosa na tesoura** custa a partir de **R$ 85** (somada ao banho) e precisa de agendamento com o Diego. A **hidratação de pelagem longa** sai por **R$ 35**.",
+   "atualizadoEm": "05/12/2026"
+  },
+  {
+   "id": "resp-8",
+   "titulo": "Retirada de ração na loja",
+   "tema": "Entrega",
+   "status": "ativa",
+   "usos": 8,
+   "palavras": [
+    "retirar",
+    "retirada",
+    "ração",
+    "racao",
+    "balcão",
+    "balcao",
+    "separar"
+   ],
+   "markdown": "Você pode pedir a ração por aqui e **retirar no balcão em 20 minutos** sem fila. Basta informar a marca e o peso do pacote.",
+   "atualizadoEm": "07/12/2026"
+  },
+  {
+   "id": "resp-9",
+   "titulo": "Desconto para segunda visita",
+   "tema": "Preços",
+   "status": "rascunho",
+   "usos": 0,
+   "palavras": [
+    "desconto",
+    "fidelidade",
+    "cupom"
+   ],
+   "markdown": "Clientes com cartão fidelidade ganham 10% no quinto banho (rascunho — revisar regra com a Carla antes de ativar).",
+   "atualizadoEm": "08/12/2026"
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "lac-1",
+   "ts": "2026-12-09T10:14",
+   "outras": [
+    {
+     "conversaId": "ant-1",
+     "msg": 0
+    },
+    {
+     "conversaId": "ant-2",
+     "msg": 0
+    }
+   ],
+   "pergunta": "Vocês aceitam gato bravo no banho e tosa?",
+   "ocorrencias": 3,
+   "temaSugerido": "Banho e tosa",
+   "conversaOrigemId": "conv-1",
+   "msgOrigem": 2,
+   "clienteExemplo": "Fernanda Maia",
+   "ultimaVez": "Hoje, 10:14"
+  },
+  {
+   "id": "lac-2",
+   "ts": "2026-12-09T09:38",
+   "outras": [
+    {
+     "conversaId": "ant-3",
+     "msg": 0
+    }
+   ],
+   "pergunta": "Quanto tempo esperar depois de tirar os pontos para voltar ao banho?",
+   "ocorrencias": 2,
+   "temaSugerido": "Banho e tosa",
+   "conversaOrigemId": "conv-6",
+   "msgOrigem": 0,
+   "clienteExemplo": "Rodrigo Bastos",
+   "ultimaVez": "Hoje, 09:38"
+  },
+  {
+   "id": "lac-3",
+   "ts": "2026-12-09T08:41",
+   "outras": [
+    {
+     "conversaId": "ant-4",
+     "msg": 0
+    }
+   ],
+   "pergunta": "Como agendo a tosa na tesoura com o Diego?",
+   "ocorrencias": 2,
+   "temaSugerido": "Banho e tosa",
+   "conversaOrigemId": "conv-8",
+   "msgOrigem": 0,
+   "clienteExemplo": "André Vasconcelos",
+   "ultimaVez": "Hoje, 08:41"
+  },
+  {
+   "id": "lac-4",
+   "ts": "2026-12-09T10:04",
+   "outras": [
+    {
+     "conversaId": "ant-5",
+     "msg": 0
+    }
+   ],
+   "pergunta": "Vocês dão desconto em pacote mensal para vários cachorros?",
+   "ocorrencias": 2,
+   "temaSugerido": "Preços",
+   "conversaOrigemId": "conv-3",
+   "msgOrigem": 2,
+   "clienteExemplo": "Luciana Prado",
+   "ultimaVez": "Hoje, 10:04"
+  },
+  {
+   "id": "lac-5",
+   "ts": "2026-12-07T15:08",
+   "outras": [],
+   "pergunta": "Aceitam Pix parcelado ou vale-pet corporativo?",
+   "ocorrencias": 1,
+   "temaSugerido": "Pagamento",
+   "conversaOrigemId": "ant-6",
+   "clienteExemplo": "Beatriz Alencar",
+   "ultimaVez": "07/12, 15:08",
+   "msgOrigem": 0
+  }
+ ],
+ "lacunasResolvidas": [
+  {
+   "id": "lac-r1",
+   "pergunta": "Vocês fazem táxi-dog em Icaraí?",
+   "ocorrencias": 4,
+   "temaSugerido": "Entrega",
+   "quando": "06/12",
+   "ts": "2026-12-06T11:20",
+   "respostaId": "resp-3"
+  },
+  {
+   "id": "lac-r2",
+   "pergunta": "Quanto custa a tosa na tesoura e a hidratação?",
+   "ocorrencias": 2,
+   "temaSugerido": "Banho e tosa",
+   "quando": "05/12",
+   "ts": "2026-12-05T16:05",
+   "respostaId": "resp-7"
+  },
+  {
+   "id": "lac-r3",
+   "pergunta": "Quanto é o banho para cachorro de porte médio?",
+   "ocorrencias": 3,
+   "temaSugerido": "Preços",
+   "quando": "04/12",
+   "ts": "2026-12-04T09:40",
+   "respostaId": "resp-1"
+  },
+  {
+   "id": "lac-r4",
+   "pergunta": "Precisa levar a carteira de vacina no primeiro banho?",
+   "ocorrencias": 2,
+   "temaSugerido": "Vacinas",
+   "quando": "03/12",
+   "ts": "2026-12-03T14:12",
+   "respostaId": "resp-5"
+  },
+  {
+   "id": "lac-r5",
+   "pergunta": "Qual o último horário para banho no sábado?",
+   "ocorrencias": 3,
+   "temaSugerido": "Banho e tosa",
+   "quando": "02/12",
+   "ts": "2026-12-02T10:30",
+   "respostaId": "resp-2"
+  },
+  {
+   "id": "lac-r6",
+   "pergunta": "Dá para pedir a ração e retirar no balcão?",
+   "ocorrencias": 2,
+   "temaSugerido": "Entrega",
+   "quando": "07/12",
+   "ts": "2026-12-07T17:45",
+   "respostaId": "resp-8"
+  },
+  {
+   "id": "lac-r7",
+   "pergunta": "Vocês parcelam no cartão sem juros?",
+   "ocorrencias": 2,
+   "temaSugerido": "Pagamento",
+   "quando": "01/12",
+   "ts": "2026-12-01T13:00",
+   "respostaId": "resp-4"
+  }
+ ],
+ "anteriores": [
+  {
+   "id": "ant-1",
+   "dia": "08/12",
+   "cliente": "Paulo Siqueira",
+   "telefone": "+55 (21) 90000-0021",
+   "pet": "Mel (gata SRD)",
+   "status": "resolvida",
+   "atendente": "Diego",
+   "esperaMin": 0,
+   "janela24h": "Encerrada",
+   "ultimaMsgHora": "16:31",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "16:20",
+     "texto": "A Mel é gata e fica muito brava no banho. Vocês aceitam gato mais bravo?"
+    },
+    {
+     "autor": "bot",
+     "hora": "16:20",
+     "texto": "Essa eu não sei te confirmar com segurança. Já toquei a sineta para o Diego falar com você.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    },
+    {
+     "autor": "humano",
+     "responsavel": "Diego",
+     "hora": "16:31",
+     "texto": "Oi, Paulo! Aceitamos, só em horário calmo e sem cães por perto. Posso reservar para a Mel?"
+    }
+   ]
+  },
+  {
+   "id": "ant-2",
+   "dia": "05/12",
+   "cliente": "Larissa Moura",
+   "telefone": "+55 (21) 90000-0022",
+   "pet": "Tigre (gato persa)",
+   "status": "resolvida",
+   "atendente": "Carla",
+   "esperaMin": 0,
+   "janela24h": "Encerrada",
+   "ultimaMsgHora": "11:09",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "10:58",
+     "texto": "Meu gato persa é bravinho com estranhos. Dá para fazer o banho dele aí?"
+    },
+    {
+     "autor": "bot",
+     "hora": "10:58",
+     "texto": "Não tenho uma resposta aprovada sobre gatos agitados. Já toquei a sineta para a Carla.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    },
+    {
+     "autor": "humano",
+     "responsavel": "Carla",
+     "hora": "11:09",
+     "texto": "Oi, Larissa! Fazemos com horário reservado para felinos. Qual dia fica melhor?"
+    }
+   ]
+  },
+  {
+   "id": "ant-3",
+   "dia": "07/12",
+   "cliente": "Sérgio Quintanilha",
+   "telefone": "+55 (21) 90000-0023",
+   "pet": "Bolt (Pinscher)",
+   "status": "resolvida",
+   "atendente": "Carla",
+   "esperaMin": 0,
+   "janela24h": "Encerrada",
+   "ultimaMsgHora": "14:26",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "14:15",
+     "texto": "Quanto tempo depois de tirar os pontos posso levar o Bolt para o banho?"
+    },
+    {
+     "autor": "bot",
+     "hora": "14:15",
+     "texto": "Esse cuidado de pós-operatório eu prefiro não arriscar. Já toquei a sineta para a Carla.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    },
+    {
+     "autor": "humano",
+     "responsavel": "Carla",
+     "hora": "14:26",
+     "texto": "Oi, Sérgio! Confirme com o veterinário; liberado, encaixamos o Bolt na mesma semana."
+    }
+   ]
+  },
+  {
+   "id": "ant-4",
+   "dia": "06/12",
+   "cliente": "Helena Duarte",
+   "telefone": "+55 (21) 90000-0024",
+   "pet": "Amora (Cocker)",
+   "status": "resolvida",
+   "atendente": "Diego",
+   "esperaMin": 0,
+   "janela24h": "Encerrada",
+   "ultimaMsgHora": "10:02",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "09:51",
+     "texto": "Queria marcar a tosa na tesoura com o Diego, como faço?"
+    },
+    {
+     "autor": "bot",
+     "hora": "09:51",
+     "texto": "Para agendar com o Diego eu preciso da agenda dele. Já toquei a sineta para ele continuar.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    },
+    {
+     "autor": "humano",
+     "responsavel": "Diego",
+     "hora": "10:02",
+     "texto": "Oi, Helena! Tenho sábado às 10h para a Amora. Fechamos?"
+    }
+   ]
+  },
+  {
+   "id": "ant-5",
+   "dia": "04/12",
+   "cliente": "Gustavo Ferraz",
+   "telefone": "+55 (21) 90000-0025",
+   "pet": "Zeus e Hera (Rottweilers)",
+   "status": "resolvida",
+   "atendente": "Carla",
+   "esperaMin": 0,
+   "janela24h": "Encerrada",
+   "ultimaMsgHora": "17:12",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "17:01",
+     "texto": "Levo meus 2 cachorros todo mês. Existe pacote com desconto?"
+    },
+    {
+     "autor": "bot",
+     "hora": "17:01",
+     "texto": "Não prometo desconto fora do que está aprovado. Já toquei a sineta para a Carla montar uma proposta.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    },
+    {
+     "autor": "humano",
+     "responsavel": "Carla",
+     "hora": "17:12",
+     "texto": "Oi, Gustavo! Vou montar um pacote mensal para os dois e te mando ainda hoje."
+    }
+   ]
+  },
+  {
+   "id": "ant-6",
+   "dia": "07/12",
+   "cliente": "Beatriz Alencar",
+   "telefone": "+55 (21) 90000-0026",
+   "pet": "Fred (Spitz)",
+   "status": "resolvida",
+   "atendente": "Renata",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "15:08",
+     "texto": "Vocês passam cartão benefício pet da empresa?"
+    },
+    {
+     "autor": "bot",
+     "hora": "15:08",
+     "texto": "Essa eu não sei confirmar com segurança. Já toquei a sineta para a Renata.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    },
+    {
+     "autor": "humano",
+     "responsavel": "Renata",
+     "hora": "15:16",
+     "texto": "Oi, Beatriz! Ainda não aceitamos esse cartão, mas parcelamos no crédito em até 3x."
+    }
+   ]
+  }
+ ],
+ "conversas": [
+  {
+   "id": "conv-1",
+   "cliente": "Fernanda Maia",
+   "telefone": "+55 (21) 90000-0011",
+   "pet": "Mingau (gato SRD)",
+   "status": "sineta",
+   "atendente": "Aguardando equipe",
+   "esperaMin": 4,
+   "janela24h": "23h 18min restantes",
+   "ultimaMsgHora": "10:14",
+   "motivoSineta": "Pergunta sem resposta aprovada na base",
+   "resumoEquipe": {
+    "oQueQuer": "Quer saber se o banho e tosa aceita o Mingau, gato de 5 kg que fica estressado na água.",
+    "jaRespondido": "Bia respondeu o horário do banho e tosa (resposta aprovada) e, sem resposta sobre gato bravo, tocou a sineta.",
+    "sugestao": "Confirmar com o Diego se há horário calmo exclusivo para felinos."
+   },
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "10:11",
+     "texto": "Oi! Qual o horário do banho e tosa hoje?"
+    },
+    {
+     "autor": "bot",
+     "hora": "10:11",
+     "texto": "Oi, Fernanda! Atendemos banho e tosa de segunda a sexta das 8h30 às 18h (último encaixe às 16h30). O banho leva cerca de 1h30.",
+     "fonteId": "resp-2",
+     "fonteTitulo": "Horário de banho e tosa",
+     "confianca": "certeza"
+    },
+    {
+     "autor": "cliente",
+     "hora": "10:14",
+     "texto": "Tenho um gato de 5 kg que fica bem estressado na água. Vocês aceitam gato bravo?"
+    },
+    {
+     "autor": "bot",
+     "hora": "10:14",
+     "texto": "Essa eu não sei te confirmar com segurança. Já toquei a sineta para a Carla falar com você aqui rapidinho.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    }
+   ]
+  },
+  {
+   "id": "conv-2",
+   "cliente": "Marcos Peixoto",
+   "telefone": "+55 (21) 90000-0012",
+   "pet": "Thor (Golden)",
+   "status": "sineta",
+   "atendente": "Aguardando equipe",
+   "esperaMin": 9,
+   "janela24h": "21h 45min restantes",
+   "ultimaMsgHora": "10:09",
+   "motivoSineta": "Regra da sineta: reclamação identificada",
+   "resumoEquipe": {
+    "oQueQuer": "Recebeu uma coleira tamanho P no pedido de ontem, mas comprou tamanho G para Golden.",
+    "jaRespondido": "Bia reconheceu o erro na entrega e avisou que a equipe vai resolver a troca hoje.",
+    "sugestao": "Combinar troca via motoboy sem custo pela Renata."
+   },
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "10:08",
+     "texto": "Bom dia, a coleira que chegou ontem veio no tamanho errado (P em vez de G). Como faço a troca?"
+    },
+    {
+     "autor": "bot",
+     "hora": "10:09",
+     "texto": "Sinto muito pelo transtorno, Marcos! Já chamei a Carla para resolver a troca da sua coleira hoje mesmo.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    }
+   ]
+  },
+  {
+   "id": "conv-3",
+   "cliente": "Luciana Prado",
+   "telefone": "+55 (21) 90000-0013",
+   "pet": "3 labradores",
+   "status": "sineta",
+   "atendente": "Aguardando equipe",
+   "esperaMin": 14,
+   "janela24h": "22h 02min restantes",
+   "ultimaMsgHora": "10:04",
+   "motivoSineta": "Regra da sineta: orçamento acima de R$ 300",
+   "resumoEquipe": {
+    "oQueQuer": "Fechar um pacote mensal de R$ 900 para 3 labradores e saber se há desconto.",
+    "jaRespondido": "Bia passou o valor unitário de porte grande (R$ 95) e não prometeu desconto fora da base.",
+    "sugestao": "Enviar proposta de pacote mensal personalizada."
+   },
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "10:02",
+     "texto": "Quanto custa o banho para cachorro grande?"
+    },
+    {
+     "autor": "bot",
+     "hora": "10:02",
+     "texto": "Para porte grande (acima de 22 kg), o banho completo sai por R$ 95, com corte de unhas, limpeza de ouvido e tosa higiênica inclusos.",
+     "fonteId": "resp-1",
+     "fonteTitulo": "Preços de banho por porte",
+     "confianca": "certeza"
+    },
+    {
+     "autor": "cliente",
+     "hora": "10:04",
+     "texto": "Tenho 3 labradores e queria fechar um pacote mensal de R$ 900. Vocês dão desconto?"
+    },
+    {
+     "autor": "bot",
+     "hora": "10:04",
+     "texto": "Como é um pacote especial para 3 pets, não quero te passar valor errado. Já toquei a sineta para a Carla montar essa proposta para você.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    }
+   ]
+  },
+  {
+   "id": "conv-4",
+   "cliente": "Thiago Nogueira",
+   "telefone": "+55 (21) 90000-0014",
+   "pet": "Bento (Border Collie)",
+   "status": "bot",
+   "atendente": "Bia",
+   "esperaMin": 0,
+   "janela24h": "23h 40min restantes",
+   "ultimaMsgHora": "10:17",
+   "digitando": true,
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "10:15",
+     "texto": "Quanto custa banho em cachorro grande?"
+    },
+    {
+     "autor": "bot",
+     "hora": "10:16",
+     "texto": "O banho completo para porte grande (acima de 22 kg) é R$ 95, com corte de unhas, limpeza de ouvido e tosa higiênica inclusos.",
+     "fonteId": "resp-1",
+     "fonteTitulo": "Preços de banho por porte",
+     "confianca": "certeza"
+    },
+    {
+     "autor": "cliente",
+     "hora": "10:17",
+     "texto": "E qual o último horário para banho no sábado?"
+    }
+   ]
+  },
+  {
+   "id": "conv-5",
+   "cliente": "Beatriz Alencar",
+   "telefone": "+55 (21) 90000-0015",
+   "pet": "Lola (Shih Tzu)",
+   "status": "bot",
+   "atendente": "Bia",
+   "esperaMin": 0,
+   "janela24h": "20h 15min restantes",
+   "ultimaMsgHora": "09:52",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "09:50",
+     "texto": "Vocês buscam a Lola em casa em Icaraí? Quanto fica?"
+    },
+    {
+     "autor": "bot",
+     "hora": "09:51",
+     "texto": "Sim! Temos táxi-dog em Icaraí, Santa Rosa, Ingá e Centro por R$ 15 (ida e volta).",
+     "fonteId": "resp-3",
+     "fonteTitulo": "Táxi-dog e entrega em Niterói",
+     "confianca": "certeza"
+    }
+   ]
+  },
+  {
+   "id": "conv-6",
+   "cliente": "Rodrigo Bastos",
+   "telefone": "+55 (21) 90000-0016",
+   "pet": "Pipoca (Poodle)",
+   "status": "comigo",
+   "atendente": "Carla",
+   "esperaMin": 0,
+   "janela24h": "18h 30min restantes",
+   "ultimaMsgHora": "09:44",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "09:38",
+     "texto": "A Pipoca tirou os pontos ontem, posso remarcar o banho de sexta para terça?"
+    },
+    {
+     "autor": "bot",
+     "hora": "09:38",
+     "texto": "Vou chamar a Carla para conferir direitinho o pós-operatório e remarcar sua agenda.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    },
+    {
+     "autor": "nota",
+     "hora": "09:40",
+     "texto": "Nota interna (Carla): Vet liberou banho só após 7 dias sem pontos."
+    },
+    {
+     "autor": "humano",
+     "responsavel": "Carla",
+     "hora": "09:44",
+     "texto": "Oi, Rodrigo! Aqui é a Carla. Remarquei a Pipoca para terça às 10h com o Diego, combinado?"
+    }
+   ]
+  },
+  {
+   "id": "conv-7",
+   "cliente": "Camila Teixeira",
+   "telefone": "+55 (21) 90000-0017",
+   "pet": "Chico (Spitz)",
+   "status": "resolvida",
+   "atendente": "Bia",
+   "esperaMin": 0,
+   "janela24h": "16h 10min restantes",
+   "ultimaMsgHora": "09:12",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "09:10",
+     "texto": "Precisa levar a carteira de vacinas no primeiro banho?"
+    },
+    {
+     "autor": "bot",
+     "hora": "09:10",
+     "texto": "Sim, pedimos a carteira de vacinação em dia (V8/V10 e antirrábica) no primeiro banho. Pode mandar uma foto por aqui mesmo!",
+     "fonteId": "resp-5",
+     "fonteTitulo": "Vacinas obrigatórias para banho",
+     "confianca": "certeza"
+    },
+    {
+     "autor": "cliente",
+     "hora": "09:12",
+     "texto": "Perfeito, obrigado!"
+    }
+   ]
+  },
+  {
+   "id": "conv-8",
+   "cliente": "André Vasconcelos",
+   "telefone": "+55 (21) 90000-0018",
+   "pet": "Nina (Beagle)",
+   "status": "resolvida",
+   "atendente": "Diego",
+   "esperaMin": 0,
+   "janela24h": "14h 05min restantes",
+   "ultimaMsgHora": "08:48",
+   "mensagens": [
+    {
+     "autor": "cliente",
+     "hora": "08:41",
+     "texto": "Posso falar com o Diego sobre a tosa na tesoura da Nina?"
+    },
+    {
+     "autor": "bot",
+     "hora": "08:41",
+     "texto": "Claro! Já toquei a sineta para o Diego continuar aqui com você.",
+     "confianca": "duvida",
+     "tocouSineta": true
+    },
+    {
+     "autor": "humano",
+     "responsavel": "Diego",
+     "hora": "08:48",
+     "texto": "Oi, André! Deixei reservado quinta às 14h para a tosa na tesoura da Nina."
+    }
+   ]
+  }
+ ]
+}
