@@ -37,7 +37,8 @@ app.get('/*', async (c) => {
   const token = getCookie(c, SESSION_COOKIE);
   const user = token ? await sessionUser(getDb(c.env.DB), token, Date.now()) : null;
   if (!user) {
-    const next = encodeURIComponent(new URL(c.req.url).pathname);
+    const url = new URL(c.req.url);
+    const next = encodeURIComponent(url.pathname + url.search);
     return c.redirect(`/entrar.html?proximo=${next}`, 302);
   }
   return c.env.ASSETS.fetch(c.req.raw);

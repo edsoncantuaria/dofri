@@ -7,7 +7,7 @@ compatibility_flags = ["nodejs_compat"]
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/api/*", "/conversas.html", "/conversa.html", "/respostas.html", "/lacunas.html", "/testar.html", "/assistente.html", "/relatorios.html", "/plano.html", "/estados.html"]
+run_worker_first = ["/api/*", "/conversas", "/conversa", "/respostas", "/lacunas", "/testar", "/assistente", "/relatorios", "/plano", "/estados", "/conversas.html", "/conversa.html", "/respostas.html", "/lacunas.html", "/testar.html", "/assistente.html", "/relatorios.html", "/plano.html", "/estados.html"]
 not_found_handling = "404-page"
 
 # database_id abaixo é o placeholder do `wrangler dev --local`. O id real entra só no deploy

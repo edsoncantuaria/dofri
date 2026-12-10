@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "build": "wrangler deploy --dry-run --outdir dist",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "e2e:prepare": "rm -rf .wrangler/e2e && wrangler d1 migrations apply sineta-db --local --persist-to .wrangler/e2e && SINETA_PERSIST_TO=\"$PWD/.wrangler/e2e/v3\" tsx scripts/seed-demo.ts"
   },
   "dependencies": {
     "drizzle-orm": "^0.44.0",
