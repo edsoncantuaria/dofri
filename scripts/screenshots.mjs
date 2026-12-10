@@ -45,4 +45,13 @@ async function capturar(lista, logado) {
 
 await capturar(PUBLICAS, false);
 await capturar(PAINEL, true);
+
+// A conexão do WhatsApp fica abaixo da dobra em "A assistente": captura só o bloco.
+const conexao = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', locale: 'pt-BR' });
+const tela = await conexao.newPage();
+await tela.request.post(`${BASE}/api/auth/entrar`, { data: { email: 'demo@sineta.test', senha: 'demo-sineta-2026' } });
+await tela.goto(`${BASE}/assistente.html`);
+await tela.waitForLoadState('networkidle');
+await tela.locator('#conexao-whatsapp').screenshot({ path: 'prints/conexao-1440.png', animations: 'disabled' });
+await conexao.close();
 await browser.close();
