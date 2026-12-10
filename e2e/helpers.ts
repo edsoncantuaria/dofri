@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
 
-export const STUB = 'http://127.0.0.1:18791';
+export const STUB = 'http://127.0.0.1:28791';
 export const INBOUND_SECRET = 'e2e-inbound-secret';
 export const SENHA = 'senha-e2e-1234';
 
@@ -27,13 +27,28 @@ export async function importarRespostas(request: APIRequestContext, markdown: st
   expect(res.status()).toBe(201);
 }
 
+/** Entrada como o n8n entrega: o evento `message` do WAHA, com o segredo compartilhado. */
 export async function receber(request: APIRequestContext, conta: Conta, texto: string, phone: string, name = '') {
-  const res = await request.post('/api/inbound', {
+  const res = await request.post(`/api/webhooks/waha?negocio=${conta.businessId}`, {
     headers: { 'x-sineta-secret': INBOUND_SECRET },
-    data: { negocio: conta.businessId, phone, name, text: texto, externalId: `${phone}-${Date.now()}-${Math.random()}` },
+    data: {
+      event: 'message',
+      session: 'default',
+      payload: {
+        id: `false_${phone}@c.us_${Date.now()}${Math.random()}`,
+        timestamp: Math.floor(Date.now() / 1000),
+        from: `${phone}@c.us`,
+        fromMe: false,
+        body: texto,
+        _data: { pushName: name },
+      },
+    },
   });
   expect(res.status()).toBe(200);
-  return (await res.json()) as { conversationId: string; reply: string | null; sineta: boolean; status: string };
+  const { reply, chatId } = (await res.json()) as { reply: string | null; chatId: string };
+  const lista = (await (await request.get(`/api/conversas?filtro=ativas&q=${phone}`)).json()) as { itens: { id: string; status: string }[] };
+  const conversa = lista.itens[0];
+  return { reply, chatId, conversationId: conversa?.id ?? '', status: conversa?.status ?? '', sineta: conversa?.status === 'sineta' };
 }
 
 export async function entrar(page: Page, email: string, senha = SENHA): Promise<void> {

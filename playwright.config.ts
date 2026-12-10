@@ -6,11 +6,15 @@ const VARS = [
   'INBOUND_SECRET:e2e-inbound-secret',
   'AI_STUB:1',
   'N8N_OUTBOUND_SECRET:e2e-n8n-secret',
-  'N8N_OUTBOUND_URL:http://127.0.0.1:18791/outbound',
-  'N8N_EMAIL_URL:http://127.0.0.1:18791/email',
+  'N8N_OUTBOUND_URL:http://127.0.0.1:28791/outbound',
+  'N8N_EMAIL_URL:http://127.0.0.1:28791/email',
+  'META_ACCESS_TOKEN:e2e-meta-token',
+  'META_APP_SECRET:e2e-meta-secret',
+  'META_VERIFY_TOKEN:e2e-verify-token',
+  'META_API_BASE:http://127.0.0.1:28791/graph',
   'MERCADOPAGO_ACCESS_TOKEN:e2e-token',
   'MERCADOPAGO_WEBHOOK_SECRET:e2e-mp-secret',
-  'MERCADOPAGO_API_BASE:http://127.0.0.1:18791/mp',
+  'MERCADOPAGO_API_BASE:http://127.0.0.1:28791/mp',
 ]
   .map((v) => `--var ${v}`)
   .join(' ');
@@ -23,7 +27,7 @@ export default defineConfig({
   use: { baseURL: `http://127.0.0.1:${PORT}`, locale: 'pt-BR', trace: 'retain-on-failure' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
-    { command: 'node e2e/stub-server.mjs', url: 'http://127.0.0.1:18791/_health', reuseExistingServer: false },
+    { command: 'node e2e/stub-server.mjs', url: 'http://127.0.0.1:28791/_health', reuseExistingServer: false },
     {
       command: `npm run e2e:prepare && npx wrangler dev --local --port ${PORT} --persist-to .wrangler/e2e ${VARS}`,
       url: `http://127.0.0.1:${PORT}/entrar.html`,

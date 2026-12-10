@@ -25,7 +25,7 @@ beforeAll(async () => {
 });
 afterAll(() => t.close());
 
-describe('motor de resposta no /api/inbound', () => {
+describe('motor de resposta', () => {
   it('responde com a resposta aprovada, cita a fonte e registra o uso', async () => {
     const r = await ingest(ctx(), msg('5521900000001', 'Qual o horário do banho e tosa?'));
     expect(r).toMatchObject({ sineta: false, status: 'bot', sourceAnswerId: ids.horario });

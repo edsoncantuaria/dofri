@@ -13,7 +13,7 @@ test.describe('conta e acesso', () => {
     await page.click('#btn-passo-1');
 
     await expect(page.locator('#step-2')).toBeVisible();
-    await expect(page.locator('#onb-webhook')).toHaveValue(/\/api\/inbound$/);
+    await expect(page.locator('#onb-webhook')).toHaveValue(/\/api\/webhooks\/waha\?negocio=/);
     await expect(page.locator('#wa-status-titulo')).toHaveText('Aguardando a primeira mensagem');
     await page.click('#step-2 [data-proximo="3"]');
 

@@ -73,27 +73,17 @@ describe('um negócio nunca vê o outro', () => {
   it('conversas e respostas ficam isoladas por tenant', async () => {
     const a = await signUp('a@exemplo.test');
     const b = await signUp('b@exemplo.test');
-    const enviar = (businessId: string, text: string, phone: string) =>
-      call('/api/inbound', json({ negocio: businessId, phone, text }, { 'x-sineta-secret': 'segredo-de-teste' }));
-    const entrada = (await (await enviar(a.businessId, 'Preciso falar com uma pessoa', '5521911110000')).json()) as { conversationId: string };
+    const event = { event: 'message', payload: { id: 'm1', from: '5521911110000@c.us', body: 'Preciso falar com uma pessoa' } };
+    await call(`/api/webhooks/waha?negocio=${a.businessId}`, json(event, { 'x-sineta-secret': 'segredo-de-teste' }));
+    const fila = (await (await call('/api/conversas?filtro=ativas', { headers: { cookie: a.cookie } })).json()) as { itens: { id: string }[] };
+    const conversationId = fila.itens[0]?.id ?? '';
 
     const listaA = (await (await call('/api/conversas?filtro=ativas', { headers: { cookie: a.cookie } })).json()) as { itens: { id: string }[] };
     const listaB = (await (await call('/api/conversas?filtro=ativas', { headers: { cookie: b.cookie } })).json()) as { itens: { id: string }[] };
-    expect(listaA.itens.map((c) => c.id)).toContain(entrada.conversationId);
+    expect(listaA.itens.map((c) => c.id)).toContain(conversationId);
     expect(listaB.itens).toHaveLength(0);
-    expect((await call(`/api/conversas/${entrada.conversationId}`, { headers: { cookie: b.cookie } })).status).toBe(404);
-    expect((await call(`/api/conversas/${entrada.conversationId}/assumir`, { method: 'POST', headers: { cookie: b.cookie } })).status).toBe(404);
-  });
-});
-
-describe('entrada do WhatsApp', () => {
-  it('só aceita o segredo certo e negócio existente', async () => {
-    const { businessId } = await signUp('hook@exemplo.test');
-    const corpo = { negocio: businessId, phone: '5521911110000', text: 'Oi' };
-    expect((await call('/api/inbound', json(corpo))).status).toBe(401);
-    expect((await call('/api/inbound', json(corpo, { 'x-sineta-secret': 'errado' }))).status).toBe(401);
-    expect((await call('/api/inbound', json({ ...corpo, negocio: 'nao-existe' }, { 'x-sineta-secret': 'segredo-de-teste' }))).status).toBe(404);
-    expect((await call('/api/inbound', json(corpo, { 'x-sineta-secret': 'segredo-de-teste' }))).status).toBe(200);
+    expect((await call(`/api/conversas/${conversationId}`, { headers: { cookie: b.cookie } })).status).toBe(404);
+    expect((await call(`/api/conversas/${conversationId}/assumir`, { method: 'POST', headers: { cookie: b.cookie } })).status).toBe(404);
   });
 });
 

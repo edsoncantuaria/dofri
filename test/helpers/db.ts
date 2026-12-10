@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { Miniflare } from 'miniflare';
 import { getDb, type AppDb } from '../../src/db/client';
 import type { Env } from '../../src/env';
@@ -10,7 +10,12 @@ export interface TestDb {
   close: () => Promise<void>;
 }
 
-const MIGRATION = readFileSync(new URL('../../migrations/0000_init.sql', import.meta.url), 'utf8');
+const DIR = new URL('../../migrations/', import.meta.url);
+const MIGRATION = readdirSync(DIR)
+  .filter((f) => f.endsWith('.sql'))
+  .sort()
+  .map((f) => readFileSync(new URL(f, DIR), 'utf8'))
+  .join('\n--> statement-breakpoint\n');
 
 /** D1 local em memória (Miniflare) com as migrations reais aplicadas. */
 export async function createTestDb(overrides: Partial<Env> = {}): Promise<TestDb> {

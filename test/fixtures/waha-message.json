@@ -1,0 +1,22 @@
+{
+  "id": "evt_01aaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "timestamp": 1765300000000,
+  "event": "message",
+  "session": "default",
+  "me": { "id": "5521900000099@c.us", "pushName": "Loja" },
+  "payload": {
+    "id": "false_5521900000001@c.us_AAAAAAAAAAAAAAAAAAAA",
+    "timestamp": 1765300000,
+    "from": "5521900000001@c.us",
+    "fromMe": false,
+    "source": "app",
+    "to": "5521900000099@c.us",
+    "body": "Qual o horário do banho e tosa?",
+    "hasMedia": false,
+    "ack": 1,
+    "vCards": [],
+    "_data": { "pushName": "Fernanda Maia" }
+  },
+  "engine": "NOWEB",
+  "environment": { "version": "2026.11.1", "engine": "NOWEB", "tier": "CORE" }
+}

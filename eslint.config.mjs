@@ -7,7 +7,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['src/**/*.ts', 'test/**/*.ts', 'scripts/**/*.{ts,mjs}'],
+    files: ['src/**/*.ts', 'test/**/*.ts', 'scripts/**/*.{ts,mjs}', 'e2e/**/*.mjs'],
     languageOptions: { globals: { ...globals.node, ...globals.worker } },
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
