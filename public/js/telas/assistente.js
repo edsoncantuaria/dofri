@@ -4,9 +4,9 @@
   const { api } = S;
   const $ = id => document.getElementById(id);
   const PREVIA = {
-    direta: 'Banho completo: R$ 55 (pequeno), R$ 75 (médio), R$ 95 (grande). Quer agendar?',
-    calorosa: 'Claro! O banho completo sai R$ 55 no porte pequeno, R$ 75 no médio e R$ 95 no grande. Posso ver um horário para o seu pet?',
-    formal: 'Prezado(a), o banho completo custa R$ 55 (pequeno), R$ 75 (médio) e R$ 95 (grande). Deseja agendar um horário?',
+    direta: 'Atendemos, sim. Quer agendar?',
+    calorosa: 'Claro! Atendemos, sim. Posso ver um horário para você?',
+    formal: 'Prezado(a), realizamos esse atendimento. Deseja agendar um horário?',
   };
   let tom = 'calorosa';
 

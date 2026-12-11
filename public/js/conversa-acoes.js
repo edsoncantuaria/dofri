@@ -85,7 +85,12 @@
   async function montarCompositorConversa(host, c, aoMudar) {
     const dados = await carregarDadosCompositor();
     const sessao = await S.carregarSessao();
-    const enviar = (corpo, sucesso) => executar(() => api.post(`/conversas/${c.id}/responder`, corpo), sucesso).then(ok => ok && aoMudar('responder'));
+    const enviar = (corpo, sucesso) => executar(() => api.post(`/conversas/${c.id}/responder`, corpo)).then(retorno => {
+      if (!retorno) return;
+      if (retorno.delivery === 'enviada') toast(sucesso);
+      else toast('A mensagem ficou salva, mas não saiu pelo WhatsApp. Confira o Status do sistema.', 'erro');
+      aoMudar('responder');
+    });
     return montarCompositor(host, {
       id: `comp-${c.id}`,
       atendente: sessao.usuario.nome,

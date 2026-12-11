@@ -95,7 +95,7 @@
     const botao = $('btn-pagar');
     const aviso = $('aviso-config');
     aviso.hidden = estado.configurado;
-    if (!estado.configurado) aviso.innerHTML = `${S.ico('alert')}<span><strong>Pagamento não configurado neste ambiente.</strong> Defina <code>MERCADOPAGO_ACCESS_TOKEN</code> para abrir o Checkout Pro. As cobranças só são geradas com o checkout ativo.</span>`;
+    if (!estado.configurado) aviso.innerHTML = `${S.ico('alert')}<span><strong>Pagamento não configurado neste ambiente.</strong> Defina <code>MERCADOPAGO_ACCESS_TOKEN</code> e <code>MERCADOPAGO_WEBHOOK_SECRET</code> para abrir o Checkout Pro. As cobranças só são geradas com o checkout ativo.</span>`;
     botao.disabled = !estado.configurado || (estado.modo === 'parcial' && !parcialValido());
     botao.textContent = estado.modo === 'avista' || estado.modo === 'parcelado' ? `Pagar ${brl(plano().precoCentavos)}` : `Pagar ${brl(agora())} agora`;
   }

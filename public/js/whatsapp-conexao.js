@@ -26,12 +26,12 @@
   function painelWaha(d) {
     return `<div class="conexao-painel" data-painel="waha" hidden>
       <div class="conexao-estado">${chip(d.waha.configurado, 'Servidor configurado', 'Não configurado neste servidor')}
-        <span class="conexao-nota">Entrada e saída passam pelo n8n; o WAHA fica na sua rede.</span></div>
+        <span class="conexao-nota">O WAHA entrega aqui; a resposta sai pelo n8n. O WAHA fica na sua rede.</span></div>
       <div class="grid-2">
-        ${campoCopia('onb-webhook', 'URL que o fluxo do n8n chama (POST)', d.waha.webhook)}
+        ${campoCopia('onb-webhook', 'URL que o WAHA chama (POST)', d.waha.webhook)}
         ${campoCopia('onb-negocio-id', 'Identificador do negócio', d.waha.negocio)}
       </div>
-      <p class="campo-ajuda">O segredo vai no header <code>x-sineta-secret</code>. O número é pareado por QR code no painel do WAHA.</p>
+      <p class="campo-ajuda">O WAHA assina cada entrega com <code>WHATSAPP_HOOK_HMAC_KEY</code>. O número é pareado por QR code no painel do WAHA.</p>
     </div>`;
   }
 

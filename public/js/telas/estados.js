@@ -33,7 +33,6 @@
   function ia(modo) {
     const dados = {
       openrouter: ['Funcionando', 'chip-sucesso', 'sucesso', 'A IA do OpenRouter lê só as respostas aprovadas para entender perguntas parecidas.'],
-      teste: ['Modo de teste', 'chip-atencao', 'atencao', 'Este ambiente usa um respondedor determinístico no lugar da IA (<code>AI_STUB</code>). Não use em produção.'],
       nao_configurada: ['Não configurada', 'chip-atencao', 'atencao', 'Sem <code>OPENROUTER_API_KEY</code>, só respostas aprovadas com palavra-chave batendo são usadas; o resto toca a sineta.'],
     }[modo];
     return carta({ titulo: 'Inteligência artificial', chip: dados[0], tom: dados[1], borda: dados[2], texto: dados[3] });
@@ -61,9 +60,9 @@
         ia(st.ia),
         st.provedorWhatsapp === 'meta'
           ? integracao(st.envioWhatsapp, 'Envio de respostas pelo WhatsApp', 'As respostas saem direto pela Cloud API da Meta.', 'Respostas escritas no painel ficam salvas, mas não chegam ao cliente. Confira o número em “A assistente”.', 'META_ACCESS_TOKEN, META_APP_SECRET e META_VERIFY_TOKEN')
-          : integracao(st.envioWhatsapp, 'Envio de respostas pelo WhatsApp', 'As respostas do painel saem pelo fluxo n8n e pelo WAHA.', 'Respostas escritas no painel ficam salvas, mas não chegam ao cliente.', 'N8N_OUTBOUND_URL'),
-        integracao(st.email, 'E-mail de redefinição de senha', 'Os links de redefinição saem pelo nó SMTP do n8n.', 'Ninguém consegue receber o link de redefinição de senha.', 'N8N_EMAIL_URL'),
-        integracao(st.pagamento, 'Pagamento (Mercado Pago)', 'O Checkout Pro está ativo, com parcelamento em até 12×.', 'Pagamento não configurado neste ambiente.', 'MERCADOPAGO_ACCESS_TOKEN'),
+          : integracao(st.envioWhatsapp, 'Envio de respostas pelo WhatsApp', 'As respostas do painel saem pelo fluxo n8n e pelo WAHA.', 'Respostas escritas no painel ficam salvas, mas não chegam ao cliente.', 'N8N_OUTBOUND_URL e WAHA_WEBHOOK_HMAC_KEY'),
+        integracao(st.email, 'E-mail de redefinição de senha', 'Os links de redefinição saem por SMTP ou pelo fluxo do n8n.', 'Ninguém consegue receber o link de redefinição de senha.', 'SMTP_HOST e SMTP_FROM (ou N8N_EMAIL_URL)'),
+        integracao(st.pagamento, 'Pagamento (Mercado Pago)', 'O Checkout Pro está ativo, com parcelamento em até 12×.', 'Pagamento não configurado neste ambiente.', 'MERCADOPAGO_ACCESS_TOKEN e MERCADOPAGO_WEBHOOK_SECRET'),
         navegador(navigator.onLine),
       ].join('');
     } catch {

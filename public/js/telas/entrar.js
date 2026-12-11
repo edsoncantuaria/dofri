@@ -7,7 +7,7 @@
   const ERROS = {
     credenciais_invalidas: 'E-mail ou senha incorretos.',
     muitas_tentativas: 'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.',
-    email_indisponivel: 'Não foi possível enviar o e-mail neste ambiente: o envio de e-mail não está configurado.',
+    email_indisponivel: 'Não foi possível enviar o e-mail agora. Tente mais tarde ou avise quem cuida do sistema.',
     token_invalido: 'Este link expirou ou já foi usado. Peça um novo em “Recuperar senha”.',
     dados_invalidos: 'Confira os campos: o e-mail precisa ser válido e a senha ter pelo menos 8 caracteres.',
   };
