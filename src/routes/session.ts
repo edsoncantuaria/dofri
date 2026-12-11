@@ -6,6 +6,7 @@ import { isConfigured } from '../billing/mercadopago';
 import { getDb } from '../db/client';
 import { answers, businesses, conversations, gaps, messages } from '../db/schema';
 import type { AppBindings } from '../env';
+import { mailTransport } from '../mail';
 import { PET_SHOP_MODELS, parseMarkdownAnswers } from '../services/answer-models';
 import { createAnswer } from '../services/answers';
 import { loadAssistant } from '../services/assistant';
@@ -51,13 +52,13 @@ sessionRoutes.get('/status', async (c) => {
     .where(and(eq(answers.businessId, c.get('user').businessId), eq(answers.status, 'ativa')))
     .get();
   const whatsapp = await loadWhatsapp(db, c.env, c.get('user').businessId);
-  const ia = c.env.AI_STUB === '1' ? 'teste' : c.env.OPENROUTER_API_KEY ? 'openrouter' : 'nao_configurada';
+  const ia = c.env.OPENROUTER_API_KEY ? 'openrouter' : 'nao_configurada';
   return c.json({
     respostasAtivas: active?.n ?? 0,
     ia,
     envioWhatsapp: whatsapp.provider.isConfigured(whatsapp.conn),
     provedorWhatsapp: whatsapp.provider.id,
-    email: Boolean(c.env.N8N_EMAIL_URL),
+    email: mailTransport(c.env) !== null,
     pagamento: isConfigured(c.env),
   });
 });

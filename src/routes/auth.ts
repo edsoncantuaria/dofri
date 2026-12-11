@@ -3,6 +3,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { SESSION_COOKIE } from '../auth/middleware';
 import {
   SESSION_TTL,
+  allowReset,
   forgotInput,
   login,
   loginInput,
@@ -58,7 +59,9 @@ authRoutes.post('/sair', async (c) => {
 authRoutes.post('/esqueci', async (c) => {
   const body = await readBody(c, forgotInput);
   if ('response' in body) return body.response;
-  const sent = await requestReset(getDb(c.env.DB), c.env, body.data.email, Date.now());
+  const db = getDb(c.env.DB);
+  if (!(await allowReset(db, body.data.email, clientIp(c), Date.now()))) return c.json({ erro: 'muitas_tentativas' }, 429);
+  const sent = await requestReset(db, c.env, body.data.email, Date.now());
   return sent ? c.json({ ok: true }) : c.json({ erro: 'email_indisponivel' }, 503);
 });
 

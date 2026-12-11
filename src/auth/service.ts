@@ -6,7 +6,7 @@ import type { Env, SessionUser } from '../env';
 import { hashPassword, newId, randomToken, sha256Hex, verifyPassword } from '../lib/crypto';
 import { DAY, HOUR, MINUTE } from '../lib/time';
 import { createDefaultAssistant } from '../services/assistant';
-import { sendEmailViaN8n } from '../services/outbound';
+import { mailTransport, sendMail } from '../mail';
 
 export const SESSION_TTL = 14 * DAY;
 const RESET_TTL = HOUR;
@@ -115,18 +115,35 @@ export async function sessionUser(db: AppDb, token: string, now: number): Promis
   return row ?? null;
 }
 
-/** Gera o token de redefinição e pede o e-mail ao n8n. `false` se o e-mail não puder ser enviado. */
+/** Limite de pedidos de redefinição por IP e e-mail, para ninguém encher a caixa de outra pessoa. */
+export async function allowReset(db: AppDb, email: string, ip: string, now: number): Promise<boolean> {
+  const key = `esqueci:${ip}:${email}`;
+  if (await throttled(db, key, now)) return false;
+  await recordFailure(db, key, now);
+  return true;
+}
+
+/**
+ * Gera o token de redefinição e envia o link por e-mail. `false` quando o e-mail não pode sair
+ * (sem transporte, sem `APP_URL` ou envio recusado); o token não enviado é descartado.
+ */
 export async function requestReset(db: AppDb, env: Env, email: string, now: number): Promise<boolean> {
-  if (!env.N8N_EMAIL_URL) return false;
+  if (!mailTransport(env) || !env.APP_URL) {
+    console.error('redefinição de senha indisponível: configure APP_URL e o envio de e-mail (SMTP_* ou N8N_EMAIL_URL)');
+    return false;
+  }
   const user = await db.select().from(users).where(eq(users.email, email)).get();
   if (!user) return true;
   const token = randomToken();
-  await db.insert(passwordResets).values({ tokenHash: await sha256Hex(token), userId: user.id, expiresAt: now + RESET_TTL });
-  return sendEmailViaN8n(env, {
+  const tokenHash = await sha256Hex(token);
+  await db.insert(passwordResets).values({ tokenHash, userId: user.id, expiresAt: now + RESET_TTL });
+  const sent = await sendMail(env, {
     to: user.email,
     subject: 'Redefinir sua senha da Sineta',
     text: `Use este link para escolher uma nova senha (vale por 1 hora e só pode ser usado uma vez):\n${env.APP_URL}/entrar.html?redefinir=${token}`,
   });
+  if (!sent) await db.delete(passwordResets).where(eq(passwordResets.tokenHash, tokenHash));
+  return sent;
 }
 
 export async function resetPassword(

@@ -10,6 +10,12 @@ export interface Env {
   N8N_OUTBOUND_URL?: string;
   N8N_EMAIL_URL?: string;
   N8N_OUTBOUND_SECRET?: string;
+  /** E-mail direto por SMTP; com `SMTP_HOST` definido, tem prioridade sobre o n8n. */
+  SMTP_HOST?: string;
+  SMTP_PORT?: string;
+  SMTP_USER?: string;
+  SMTP_PASS?: string;
+  SMTP_FROM?: string;
   /** Cloud API da Meta: secrets do Worker (nunca no D1). */
   META_ACCESS_TOKEN?: string;
   META_APP_SECRET?: string;
