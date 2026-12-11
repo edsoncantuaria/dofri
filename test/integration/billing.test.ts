@@ -9,7 +9,7 @@ let t: TestDb;
 let businessId: string;
 
 beforeEach(async () => {
-  t = await createTestDb({ MERCADOPAGO_ACCESS_TOKEN: 'token-de-teste' });
+  t = await createTestDb({ MERCADOPAGO_ACCESS_TOKEN: 'token-de-teste', MERCADOPAGO_WEBHOOK_SECRET: 'segredo-mp' });
   businessId = (await createBusiness(t.db)).businessId;
 });
 afterEach(async () => {
@@ -91,5 +91,26 @@ describe('confirmação de pagamento', () => {
     if (!created.ok) throw new Error(created.error);
     const outro = (await createBusiness(t.db, 'outro@exemplo.test')).businessId;
     expect(await payBalance(t.db, t.env, outro, created.chargeId)).toEqual({ ok: false, error: 'plano_inexistente' });
+  });
+});
+
+describe('estorno e checkout sem confirmação', () => {
+  it('pagamento estornado volta a cobrança para pendente e tira o plano', async () => {
+    stubPreference();
+    const created = await createCharge(t.db, t.env, businessId, { planId: 'loja', mode: 'avista' }, NOW);
+    if (!created.ok) throw new Error(created.error);
+    const payment = { id: 'mp-9', externalReference: created.chargeId, amountCents: 14900 };
+    expect(await applyPayment(t.db, { ...payment, status: 'approved' }, NOW)).toBe('aplicado');
+    expect(await applyPayment(t.db, { ...payment, status: 'refunded' }, NOW + 1)).toBe('estornado');
+    expect((await listCharges(t.db, businessId))[0]).toMatchObject({ status: 'pendente', pagoCentavos: 0 });
+    const business = await t.db.select().from(businesses).where(eq(businesses.id, businessId)).get();
+    expect(business).toMatchObject({ planId: null, planStatus: 'sem_plano' });
+  });
+
+  it('sem o segredo do webhook não abre checkout', async () => {
+    const spy = stubPreference();
+    const result = await createCharge(t.db, { ...t.env, MERCADOPAGO_WEBHOOK_SECRET: undefined }, businessId, { planId: 'loja', mode: 'avista' }, NOW);
+    expect(result).toMatchObject({ configured: false, checkoutUrl: null });
+    expect(spy).not.toHaveBeenCalled();
   });
 });

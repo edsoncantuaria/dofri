@@ -1,11 +1,11 @@
 import { desc, eq, and } from 'drizzle-orm';
 import { z } from 'zod';
 import type { AppDb } from '../db/client';
-import { businesses, charges, payments } from '../db/schema';
+import { charges } from '../db/schema';
 import type { Env } from '../env';
 import { newId } from '../lib/crypto';
 import { formatDay } from '../lib/time';
-import { createPreference, isConfigured, type MpPayment } from './mercadopago';
+import { createPreference, isConfigured } from './mercadopago';
 import { PLANS, amountDueNow, type PlanPaymentError } from './plans';
 
 export const chargeInput = z.object({
@@ -62,30 +62,7 @@ export async function createCharge(
   return { ok: true, chargeId, configured: true, checkoutUrl: preference.checkoutUrl, dueNowCents: due.dueNowCents, balanceCents };
 }
 
-/** Registra um pagamento aprovado (idempotente por id do provedor) e atualiza cobrança e plano. */
-export async function applyPayment(db: AppDb, payment: MpPayment, now: number): Promise<'aplicado' | 'duplicado' | 'ignorado'> {
-  if (payment.status !== 'approved') return 'ignorado';
-  const charge = await db.select().from(charges).where(eq(charges.id, payment.externalReference)).get();
-  if (!charge) return 'ignorado';
-  const known = await db.select().from(payments).where(eq(payments.providerPaymentId, payment.id)).get();
-  if (known) return 'duplicado';
-  await db.insert(payments).values({
-    id: newId(),
-    chargeId: charge.id,
-    providerPaymentId: payment.id,
-    amountCents: payment.amountCents,
-    status: payment.status,
-    createdAt: now,
-  });
-  const paid = charge.paidCents + payment.amountCents;
-  const settled = paid >= charge.totalCents;
-  await db.update(charges).set({ paidCents: paid, status: settled ? 'pago' : 'parcial' }).where(eq(charges.id, charge.id));
-  await db
-    .update(businesses)
-    .set({ planId: charge.planId, planStatus: settled ? 'ativo' : 'saldo_pendente' })
-    .where(eq(businesses.id, charge.businessId));
-  return 'aplicado';
-}
+export { applyPayment } from './settlement';
 
 export interface ChargeView {
   id: string;

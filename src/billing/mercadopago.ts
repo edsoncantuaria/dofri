@@ -3,7 +3,7 @@ import { hmacSha256Hex, timingSafeEqual } from '../lib/crypto';
 
 const DEFAULT_BASE = 'https://api.mercadopago.com';
 
-const apiBase = (env: Env): string => env.MERCADOPAGO_API_BASE ?? DEFAULT_BASE;
+const apiBase = (env: Env): string => env.MERCADOPAGO_API_BASE || DEFAULT_BASE;
 
 export interface Preference {
   id: string;
@@ -18,7 +18,8 @@ export interface MpPayment {
 }
 
 export function isConfigured(env: Env): boolean {
-  return !!env.MERCADOPAGO_ACCESS_TOKEN;
+  // Sem o segredo do webhook o pagamento seria cobrado e nunca confirmado: não abre checkout.
+  return !!env.MERCADOPAGO_ACCESS_TOKEN && !!env.MERCADOPAGO_WEBHOOK_SECRET;
 }
 
 /** Cria a preferência do Checkout Pro com o parcelamento máximo escolhido. */
@@ -56,13 +57,15 @@ export async function fetchPayment(env: Env, paymentId: string): Promise<MpPayme
     status?: string;
     external_reference?: string;
     transaction_amount?: number;
+    transaction_amount_refunded?: number;
   };
   if (data.id === undefined || !data.status || !data.external_reference) return null;
   return {
     id: String(data.id),
     status: data.status,
     externalReference: data.external_reference,
-    amountCents: Math.round((data.transaction_amount ?? 0) * 100),
+    // Estorno parcial mantém o status `approved`: conta só o que ficou com o recebedor.
+    amountCents: Math.round(((data.transaction_amount ?? 0) - (data.transaction_amount_refunded ?? 0)) * 100),
   };
 }
 
@@ -74,6 +77,8 @@ export async function verifyWebhookSignature(
   if (!input.signature) return false;
   const parts = Object.fromEntries(input.signature.split(',').map((p) => p.trim().split('=') as [string, string]));
   if (!parts.ts || !parts.v1) return false;
-  const manifest = `id:${input.dataId.toLowerCase()};request-id:${input.requestId ?? ''};ts:${parts.ts};`;
+  // A documentação manda omitir do manifesto o que não veio na requisição.
+  const requestId = input.requestId ? `request-id:${input.requestId};` : '';
+  const manifest = `id:${input.dataId.toLowerCase()};${requestId}ts:${parts.ts};`;
   return timingSafeEqual(await hmacSha256Hex(secret, manifest), parts.v1);
 }
