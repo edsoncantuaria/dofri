@@ -1,5 +1,4 @@
 import type { Env } from '../env';
-import { normalize, significantWords } from '../lib/text';
 import type { AnswerLite, AssistantConfig } from './types';
 
 export type AiResult =
@@ -9,7 +8,7 @@ export type AiResult =
 
 export type AiFn = (question: string, answers: AnswerLite[], assistant: AssistantConfig) => Promise<AiResult>;
 
-const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
+const DEFAULT_BASE = 'https://openrouter.ai/api/v1';
 
 function systemPrompt(answers: AnswerLite[], assistant: AssistantConfig): string {
   const base = answers.map((a) => `### [${a.id}] ${a.title}\n${a.markdown}`).join('\n\n');
@@ -42,11 +41,11 @@ export function parseAiReply(content: string, answers: AnswerLite[]): AiResult {
 
 async function callOpenRouter(env: Env, question: string, answers: AnswerLite[], assistant: AssistantConfig): Promise<AiResult> {
   try {
-    const response = await fetch(ENDPOINT, {
+    const response = await fetch(`${env.OPENROUTER_API_BASE || DEFAULT_BASE}/chat/completions`, {
       method: 'POST',
       headers: { authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({
-        model: env.OPENROUTER_MODEL ?? 'inclusionai/ling-3.0-flash',
+        model: env.OPENROUTER_MODEL || 'inclusionai/ling-3.0-flash',
         temperature: 0.1,
         response_format: { type: 'json_object' },
         messages: [
@@ -64,16 +63,8 @@ async function callOpenRouter(env: Env, question: string, answers: AnswerLite[],
   }
 }
 
-/** Stub dos testes: "entende" a pergunta se ela citar alguma palavra-chave de uma resposta aprovada. */
-function stubAi(question: string, answers: AnswerLite[]): AiResult {
-  const words = new Set(significantWords(question));
-  const hit = answers.find((a) => a.keywords.some((k) => words.has(normalize(k))));
-  return hit ? { kind: 'answer', answerId: hit.id, text: hit.markdown } : { kind: 'unknown' };
-}
-
-/** IA restrita às respostas aprovadas; `null` quando não há chave nem stub configurados. */
+/** IA restrita às respostas aprovadas; `null` quando não há chave configurada. */
 export function createAi(env: Env): AiFn | null {
-  if (env.AI_STUB === '1') return async (question, answers) => stubAi(question, answers);
   if (!env.OPENROUTER_API_KEY) return null;
   return (question, answers, assistant) => callOpenRouter(env, question, answers, assistant);
 }

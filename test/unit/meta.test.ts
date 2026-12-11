@@ -68,7 +68,7 @@ describe('Meta: saída pela Graph API', () => {
 
   it('texto livre: URL versionada, Bearer e corpo documentado', async () => {
     const calls = spy();
-    expect(await meta.sendText(conn, to, 'Oi')).toBe('enviada');
+    expect(await meta.sendText(conn, to, 'Oi')).toMatchObject({ delivery: 'enviada' });
     expect(calls.mock.calls[0]?.[0]).toBe('https://graph.facebook.com/v27.0/106540352242922/messages');
     expect(calls.mock.calls[0]?.[1]?.headers).toMatchObject({ authorization: 'Bearer token' });
     expect(sent(calls)).toEqual({ messaging_product: 'whatsapp', recipient_type: 'individual', to: '16505551234', type: 'text', text: { preview_url: false, body: 'Oi' } });
@@ -92,9 +92,9 @@ describe('Meta: saída pela Graph API', () => {
 
   it('sem chave ou sem número não chama a API; resposta de erro vira falha', async () => {
     const calls = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 401 }));
-    expect(await meta.sendText({ env: {} as Env, phoneNumberId: '1' }, to, 'Oi')).toBe('nao_configurado');
-    expect(await meta.sendText({ env, phoneNumberId: '' }, to, 'Oi')).toBe('nao_configurado');
+    expect(await meta.sendText({ env: {} as Env, phoneNumberId: '1' }, to, 'Oi')).toEqual({ delivery: 'nao_configurado' });
+    expect(await meta.sendText({ env, phoneNumberId: '' }, to, 'Oi')).toEqual({ delivery: 'nao_configurado' });
     expect(calls).not.toHaveBeenCalled();
-    expect(await meta.sendText(conn, to, 'Oi')).toBe('falhou');
+    expect(await meta.sendText(conn, to, 'Oi')).toEqual({ delivery: 'falhou' });
   });
 });

@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Env } from '../../src/env';
-import { parseWahaMessage, waha, wahaChatId } from '../../src/providers/waha';
+import { parseWahaAck, parseWahaMessage, waha, wahaChatId, wahaMessageId } from '../../src/providers/waha';
 import { fixture } from '../helpers/payloads';
+import { wahaSignature } from '../helpers/waha';
 
-const env = { INBOUND_SECRET: 'seg', N8N_OUTBOUND_URL: 'http://n8n.test/saida', N8N_OUTBOUND_SECRET: 'saida' } as Env;
+const env = { WAHA_WEBHOOK_HMAC_KEY: 'seg', N8N_OUTBOUND_URL: 'http://n8n.test/saida', N8N_OUTBOUND_SECRET: 'saida' } as Env;
 const event = fixture('waha-message');
 const withPayload = (changes: Record<string, unknown>) => ({ ...event, payload: { ...(event.payload as object), ...changes } });
 
@@ -39,11 +40,21 @@ describe('WAHA: entrada', () => {
     expect(parseWahaMessage(payload)).toEqual([]);
   });
 
-  it('só autentica com o segredo compartilhado', async () => {
-    const req = (secret?: string) => ({ body: '', header: () => secret });
-    expect(await waha.verify(env, req('seg'))).toBe(true);
-    expect(await waha.verify(env, req('errado'))).toBe(false);
-    expect(await waha.verify({} as Env, req(''))).toBe(false);
+  it('só autentica com o HMAC-SHA512 do corpo cru', async () => {
+    const req = (signature?: string) => ({ body: '{"event":"message"}', header: () => signature });
+    const valid = wahaSignature('{"event":"message"}', 'seg');
+    expect(await waha.verify(env, req(valid))).toBe(true);
+    expect(await waha.verify(env, req(wahaSignature('{}', 'seg')))).toBe(false);
+    expect(await waha.verify(env, req())).toBe(false);
+    expect(await waha.verify({} as Env, req(valid))).toBe(false);
+  });
+
+  it('lê o id enviado nos formatos dos engines e o estado do ack', () => {
+    expect(wahaMessageId({ key: { id: '3EB0' } })).toBe('3EB0');
+    expect(wahaMessageId({ id: { _serialized: 'true_55@c.us_3EB0' } })).toBe('3EB0');
+    expect(wahaMessageId({ id: 'true_55@c.us_3EB0' })).toBe('3EB0');
+    expect(wahaMessageId(null)).toBeUndefined();
+    expect(parseWahaAck({ event: 'message.ack', payload: { id: 'true_55@c.us_3EB0', ack: 0 } })).toEqual([]);
   });
 });
 
@@ -56,7 +67,7 @@ describe('WAHA: saída', () => {
   it('entrega chatId e texto ao fluxo do n8n com o segredo', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}'));
     const delivery = await waha.sendText({ env, phoneNumberId: '' }, { phone: '5521900000001', waId: '' }, 'Oi');
-    expect(delivery).toBe('enviada');
+    expect(delivery).toMatchObject({ delivery: 'enviada' });
     const [url, init] = fetchSpy.mock.calls[0] ?? [];
     expect(url).toBe('http://n8n.test/saida');
     expect(init?.headers).toMatchObject({ 'x-sineta-secret': 'saida' });
@@ -66,7 +77,7 @@ describe('WAHA: saída', () => {
   it('informa falha e falta de configuração', async () => {
     const to = { phone: '5521900000001', waId: '' };
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('', { status: 500 }));
-    expect(await waha.sendText({ env, phoneNumberId: '' }, to, 'Oi')).toBe('falhou');
-    expect(await waha.sendText({ env: {} as Env, phoneNumberId: '' }, to, 'Oi')).toBe('nao_configurado');
+    expect(await waha.sendText({ env, phoneNumberId: '' }, to, 'Oi')).toEqual({ delivery: 'falhou' });
+    expect(await waha.sendText({ env: {} as Env, phoneNumberId: '' }, to, 'Oi')).toEqual({ delivery: 'nao_configurado' });
   });
 });

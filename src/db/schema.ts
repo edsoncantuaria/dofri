@@ -137,11 +137,14 @@ export const messages = sqliteTable(
     attachment: text('attachment'),
     externalId: text('external_id'),
     delivery: text('delivery').notNull().default('na'),
+    /** Id que o provedor deu à mensagem enviada; os webhooks de entrega chegam com ele. */
+    providerMessageId: text('provider_message_id'),
     createdAt: integer('created_at').notNull(),
   },
   (t) => [
     index('messages_conv_idx').on(t.conversationId, t.createdAt),
     uniqueIndex('messages_external_uq').on(t.businessId, t.externalId),
+    index('messages_provider_idx').on(t.businessId, t.providerMessageId),
   ],
 );
 

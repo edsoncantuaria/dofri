@@ -6,6 +6,7 @@ import { hmacSha256Hex } from '../../src/lib/crypto';
 import { HOUR } from '../../src/lib/time';
 import { createTestDb, type TestDb } from '../helpers/db';
 import { fixture, sentAt } from '../helpers/payloads';
+import { wahaSignature } from '../helpers/waha';
 
 const PHONE_ID = '106540352242922';
 let t: TestDb;
@@ -16,8 +17,10 @@ const call = (path: string, init: RequestInit = {}) => app.request(`http://local
 const send = (path: string, method: string, body: unknown, headers: Record<string, string> = {}) =>
   call(path, { method, headers: { 'content-type': 'application/json', cookie, ...headers }, body: JSON.stringify(body) });
 
-const waha = (payload: unknown, secret = 'segredo-de-teste', negocio = businessId) =>
-  call(`/api/webhooks/waha?negocio=${negocio}`, { method: 'POST', headers: { 'x-sineta-secret': secret }, body: JSON.stringify(payload) });
+const waha = (payload: unknown, secret = 'segredo-de-teste', negocio = businessId) => {
+  const body = JSON.stringify(payload);
+  return call(`/api/webhooks/waha?negocio=${negocio}`, { method: 'POST', headers: { 'x-webhook-hmac': wahaSignature(body, secret) }, body });
+};
 
 async function metaHook(payload: unknown, secret = 'app-secret') {
   const body = JSON.stringify(payload);
@@ -28,7 +31,7 @@ const graphCalls = () =>
   vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(JSON.stringify({ messages: [{ id: 'wamid.x' }] })));
 
 beforeEach(async () => {
-  t = await createTestDb({ AI_STUB: '1', META_ACCESS_TOKEN: 'token', META_APP_SECRET: 'app-secret', META_VERIFY_TOKEN: 'verificacao' });
+  t = await createTestDb({ META_ACCESS_TOKEN: 'token', META_APP_SECRET: 'app-secret', META_VERIFY_TOKEN: 'verificacao' });
   const res = await call('/api/auth/registrar', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

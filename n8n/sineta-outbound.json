@@ -92,7 +92,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { ok: true } }}",
+        "responseBody": "={{ { ok: true, waha: $json } }}",
         "options": {
           "responseCode": 200
         }

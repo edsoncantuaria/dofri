@@ -2,7 +2,8 @@ import { createHmac } from 'node:crypto';
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
 
 export const STUB = 'http://127.0.0.1:28791';
-export const INBOUND_SECRET = 'e2e-inbound-secret';
+export const WAHA_HMAC_KEY = 'e2e-waha-hmac';
+export const DEMO = { email: 'demo@sineta.test', senha: 'senha-do-seed-e2e' };
 export const SENHA = 'senha-e2e-1234';
 
 export interface Conta {
@@ -29,9 +30,7 @@ export async function importarRespostas(request: APIRequestContext, markdown: st
 
 /** Entrada como o n8n entrega: o evento `message` do WAHA, com o segredo compartilhado. */
 export async function receber(request: APIRequestContext, conta: Conta, texto: string, phone: string, name = '') {
-  const res = await request.post(`/api/webhooks/waha?negocio=${conta.businessId}`, {
-    headers: { 'x-sineta-secret': INBOUND_SECRET },
-    data: {
+  const corpo = JSON.stringify({
       event: 'message',
       session: 'default',
       payload: {
@@ -42,7 +41,11 @@ export async function receber(request: APIRequestContext, conta: Conta, texto: s
         body: texto,
         _data: { pushName: name },
       },
-    },
+  });
+  // Como o WAHA entrega: HMAC-SHA512 do corpo cru no header.
+  const res = await request.post(`/api/webhooks/waha?negocio=${conta.businessId}`, {
+    headers: { 'x-webhook-hmac': createHmac('sha512', WAHA_HMAC_KEY).update(corpo).digest('hex'), 'content-type': 'application/json' },
+    data: corpo,
   });
   expect(res.status()).toBe(200);
   const { reply, chatId } = (await res.json()) as { reply: string | null; chatId: string };

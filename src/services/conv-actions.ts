@@ -3,7 +3,7 @@ import type { AppDb } from '../db/client';
 import { contacts, conversations, messages, templates } from '../db/schema';
 import type { Env, SessionUser } from '../env';
 import { newId } from '../lib/crypto';
-import type { TemplateSend } from '../providers/types';
+import type { Sent, TemplateSend } from '../providers/types';
 import { isWindowOpen } from '../lib/time';
 import { recordEvent } from './events';
 import type { Delivery } from './outbound';
@@ -85,8 +85,8 @@ export async function reply(ctx: Ctx, id: string, input: ReplyInput): Promise<Re
   if (!text) return { ok: false, error: 'modelo_invalido' };
   await takeOver(ctx, conv);
   const to = { phone: contact.phone, waId: contact.waId };
-  const delivery: Delivery = conv.isTest
-    ? 'enviada'
+  const sent: Sent = conv.isTest
+    ? { delivery: 'enviada' }
     : approved && link.provider.sendTemplate
       ? await link.provider.sendTemplate(link.conn, to, approved)
       : await link.provider.sendText(link.conn, to, text);
@@ -98,11 +98,12 @@ export async function reply(ctx: Ctx, id: string, input: ReplyInput): Promise<Re
     authorName: ctx.user.name,
     text,
     attachment: input.attachment ?? null,
-    delivery,
+    delivery: sent.delivery,
+    providerMessageId: sent.providerMessageId ?? null,
     createdAt: ctx.now,
   });
   await ctx.db.update(conversations).set({ lastMessageAt: ctx.now }).where(eq(conversations.id, conv.id));
-  return { ok: true, delivery };
+  return { ok: true, delivery: sent.delivery };
 }
 
 /** Nota interna: só a equipe vê, não vai ao WhatsApp e não muda o estado da conversa. */

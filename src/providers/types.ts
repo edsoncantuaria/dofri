@@ -2,6 +2,21 @@ import type { Env } from '../env';
 
 export type ProviderId = 'waha' | 'meta';
 export type Delivery = 'enviada' | 'falhou' | 'nao_configurado';
+/** Estado que o provedor informa depois do envio. */
+export type DeliveryState = 'enviada' | 'entregue' | 'lida' | 'falhou';
+
+export interface Sent {
+  delivery: Delivery;
+  /** Id da mensagem no provedor, quando ele devolve. */
+  providerMessageId?: string;
+}
+
+export interface DeliveryUpdate {
+  providerMessageId: string;
+  state: DeliveryState;
+  /** Meta: número que enviou a mensagem (roteia para o negócio). */
+  phoneNumberId?: string;
+}
 
 /** Mensagem de cliente já normalizada, igual para qualquer provedor. */
 export interface InboundMessage {
@@ -59,6 +74,8 @@ export interface WhatsappProvider {
   verify(env: Env, req: RawRequest): Promise<boolean>;
   /** Extrai só as mensagens de texto de clientes; o resto (status, eventos próprios) é ignorado. */
   parseInbound(payload: unknown): InboundMessage[];
-  sendText(conn: Connection, to: Recipient, text: string): Promise<Delivery>;
-  sendTemplate?(conn: Connection, to: Recipient, template: TemplateSend): Promise<Delivery>;
+  /** Extrai as confirmações de entrega e leitura das mensagens enviadas. */
+  parseDeliveries(payload: unknown): DeliveryUpdate[];
+  sendText(conn: Connection, to: Recipient, text: string): Promise<Sent>;
+  sendTemplate?(conn: Connection, to: Recipient, template: TemplateSend): Promise<Sent>;
 }

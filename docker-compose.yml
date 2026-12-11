@@ -14,13 +14,16 @@ services:
     environment:
       WHATSAPP_DEFAULT_ENGINE: NOWEB
       WAHA_API_KEY: ${WAHA_API_KEY}
-      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME}
+      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME:-admin}
       WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
-      WHATSAPP_SWAGGER_USERNAME: ${WAHA_DASHBOARD_USERNAME}
+      WHATSAPP_SWAGGER_USERNAME: ${WAHA_DASHBOARD_USERNAME:-admin}
       WHATSAPP_SWAGGER_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
-      # Webhook global: só o evento `message`, entregue ao fluxo do n8n.
-      WHATSAPP_HOOK_URL: http://n8n:5678/webhook/sineta-whatsapp
-      WHATSAPP_HOOK_EVENTS: message
+      # Webhook global direto na Sineta, assinado por HMAC-SHA512: mensagens e confirmações de entrega.
+      WHATSAPP_HOOK_URL: ${SINETA_URL}/api/webhooks/waha?negocio=${SINETA_BUSINESS_ID}
+      WHATSAPP_HOOK_EVENTS: message,message.ack
+      WHATSAPP_HOOK_HMAC_KEY: ${WAHA_WEBHOOK_HMAC_KEY}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - waha-sessions:/app/.sessions
 
@@ -36,16 +39,11 @@ services:
       N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
       GENERIC_TIMEZONE: America/Sao_Paulo
       # Lidas pelos fluxos em n8n/*.json via $env
-      SINETA_URL: ${SINETA_URL}
-      SINETA_BUSINESS_ID: ${SINETA_BUSINESS_ID}
-      SINETA_INBOUND_SECRET: ${INBOUND_SECRET}
       N8N_OUTBOUND_SECRET: ${N8N_OUTBOUND_SECRET}
       WAHA_URL: http://waha:3000
       WAHA_API_KEY: ${WAHA_API_KEY}
       WAHA_SESSION: default
       MAIL_FROM: ${MAIL_FROM}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     volumes:
       - n8n-data:/home/node/.n8n
 

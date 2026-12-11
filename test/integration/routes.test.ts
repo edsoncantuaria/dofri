@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { app } from '../../src/index';
 import { hmacSha256Hex } from '../../src/lib/crypto';
 import { createTestDb, type TestDb } from '../helpers/db';
+import { wahaSignature } from '../helpers/waha';
 
 let t: TestDb;
 const call = (path: string, init: RequestInit = {}, env = t.env) => app.request(`http://localhost:8789${path}`, init, env);
@@ -20,7 +21,7 @@ async function signUp(email: string): Promise<{ cookie: string; businessId: stri
 }
 
 beforeEach(async () => {
-  t = await createTestDb({ AI_STUB: '1' });
+  t = await createTestDb();
 });
 afterEach(async () => {
   vi.restoreAllMocks();
@@ -74,7 +75,7 @@ describe('um negócio nunca vê o outro', () => {
     const a = await signUp('a@exemplo.test');
     const b = await signUp('b@exemplo.test');
     const event = { event: 'message', payload: { id: 'm1', from: '5521911110000@c.us', body: 'Preciso falar com uma pessoa' } };
-    await call(`/api/webhooks/waha?negocio=${a.businessId}`, json(event, { 'x-sineta-secret': 'segredo-de-teste' }));
+    await call(`/api/webhooks/waha?negocio=${a.businessId}`, json(event, { 'x-webhook-hmac': wahaSignature(JSON.stringify(event), 'segredo-de-teste') }));
     const fila = (await (await call('/api/conversas?filtro=ativas', { headers: { cookie: a.cookie } })).json()) as { itens: { id: string }[] };
     const conversationId = fila.itens[0]?.id ?? '';
 

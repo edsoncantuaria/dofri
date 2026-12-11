@@ -46,15 +46,12 @@ export function randomToken(bytes = 32): string {
   return toHex(crypto.getRandomValues(new Uint8Array(bytes)));
 }
 
-export async function hmacSha256Hex(secret: string, data: string): Promise<string> {
-  const key = await crypto.subtle.importKey(
-    'raw',
-    new TextEncoder().encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign'],
-  );
+async function hmacHex(hash: 'SHA-256' | 'SHA-512', secret: string, data: string): Promise<string> {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash }, false, ['sign']);
   return toHex(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data)));
 }
+
+export const hmacSha256Hex = (secret: string, data: string): Promise<string> => hmacHex('SHA-256', secret, data);
+export const hmacSha512Hex = (secret: string, data: string): Promise<string> => hmacHex('SHA-512', secret, data);
 
 export const newId = (): string => crypto.randomUUID();

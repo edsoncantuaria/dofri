@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { Env } from '../env';
 import { hmacSha256Hex, timingSafeEqual } from '../lib/crypto';
-import { sentAtMs, type Connection, type Delivery, type InboundMessage, type Recipient, type TemplateSend, type WhatsappProvider } from './types';
+import { sentAtMs, type Connection, type DeliveryState, type DeliveryUpdate, type InboundMessage, type Recipient, type Sent, type TemplateSend, type WhatsappProvider } from './types';
 
 /**
  * WhatsApp Cloud API oficial da Meta. Formatos:
@@ -34,6 +34,7 @@ const webhook = z.object({
                 }),
               )
               .optional(),
+            statuses: z.array(z.object({ id: z.string(), status: z.string() })).optional(),
           }),
         }),
       ),
@@ -41,7 +42,7 @@ const webhook = z.object({
   ),
 });
 
-/** Só `messages[]` de texto. `statuses[]` (enviada/entregue/lida) e outros tipos são ignorados. */
+/** Só `messages[]` de texto; outros tipos são ignorados (`statuses[]` é lido por `parseMetaStatuses`). */
 export function parseMetaWebhook(payload: unknown): InboundMessage[] {
   const parsed = webhook.safeParse(payload);
   if (!parsed.success) return [];
@@ -71,6 +72,22 @@ export function parseMetaWebhook(payload: unknown): InboundMessage[] {
   return out;
 }
 
+const STATES: Record<string, DeliveryState> = { sent: 'enviada', delivered: 'entregue', read: 'lida', failed: 'falhou' };
+
+/** `statuses[]`: enviada, entregue, lida ou falhou, pelo id (`wamid`) devolvido no envio. */
+export function parseMetaStatuses(payload: unknown): DeliveryUpdate[] {
+  const parsed = webhook.safeParse(payload);
+  if (!parsed.success) return [];
+  return parsed.data.entry.flatMap((entry) =>
+    entry.changes.flatMap(({ value }) =>
+      (value.statuses ?? []).flatMap((s) => {
+        const state = STATES[s.status];
+        return state ? [{ providerMessageId: s.id, state, phoneNumberId: value.metadata.phone_number_id }] : [];
+      }),
+    ),
+  );
+}
+
 /** Assinatura `X-Hub-Signature-256: sha256=<HMAC-SHA256 do corpo cru com o app secret>`, em tempo constante. */
 export async function verifyMetaSignature(appSecret: string, rawBody: string, header: string | undefined): Promise<boolean> {
   if (!appSecret || !header?.startsWith('sha256=')) return false;
@@ -92,20 +109,22 @@ function target(to: Recipient): { to: string } | { recipient: string } {
   return isPhone(to.phone) ? { to: to.phone } : { recipient: to.waId || to.phone };
 }
 
-async function postMessage(conn: Connection, message: Record<string, unknown>): Promise<Delivery> {
+async function postMessage(conn: Connection, message: Record<string, unknown>): Promise<Sent> {
   const { env, phoneNumberId } = conn;
-  if (!env.META_ACCESS_TOKEN || !phoneNumberId) return 'nao_configurado';
-  const base = env.META_API_BASE ?? DEFAULT_BASE;
+  if (!env.META_ACCESS_TOKEN || !phoneNumberId) return { delivery: 'nao_configurado' };
+  const base = env.META_API_BASE || DEFAULT_BASE;
   try {
-    const response = await fetch(`${base}/${env.META_GRAPH_VERSION ?? 'v27.0'}/${phoneNumberId}/messages`, {
+    const response = await fetch(`${base}/${env.META_GRAPH_VERSION || 'v27.0'}/${phoneNumberId}/messages`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${env.META_ACCESS_TOKEN}` },
       body: JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', ...message }),
       signal: AbortSignal.timeout(8_000),
     });
-    return response.ok ? 'enviada' : 'falhou';
+    if (!response.ok) return { delivery: 'falhou' };
+    const data = (await response.json().catch(() => null)) as { messages?: { id?: string }[] } | null;
+    return { delivery: 'enviada', providerMessageId: data?.messages?.[0]?.id };
   } catch {
-    return 'falhou';
+    return { delivery: 'falhou' };
   }
 }
 
@@ -116,6 +135,7 @@ export const meta: WhatsappProvider = {
     Boolean(env.META_ACCESS_TOKEN && env.META_APP_SECRET && env.META_VERIFY_TOKEN && phoneNumberId),
   verify: (env, req) => verifyMetaSignature(env.META_APP_SECRET ?? '', req.body, req.header('x-hub-signature-256')),
   parseInbound: parseMetaWebhook,
+  parseDeliveries: parseMetaStatuses,
   sendText: (conn, to, text) => postMessage(conn, { ...target(to), type: 'text', text: { preview_url: false, body: text } }),
   sendTemplate: (conn, to, template: TemplateSend) =>
     postMessage(conn, {

@@ -1,4 +1,4 @@
-// Dublê local do n8n, do WAHA (POST /api/sendText), da Graph API da Meta e do Mercado Pago para os testes e2e.
+// Dublê local do n8n, do WAHA (POST /api/sendText), da Graph API da Meta, do OpenRouter e do Mercado Pago.
 // Não é usado fora deles.
 import { createServer } from 'node:http';
 import { URL } from 'node:url';
@@ -17,6 +17,21 @@ const readJson = req => new Promise(resolve => {
 const send = (res, status, body) => {
   res.writeHead(status, { 'content-type': 'application/json' });
   res.end(JSON.stringify(body));
+};
+
+const SAUDACOES = new Set(['voces', 'quero', 'saber', 'como', 'para', 'sobre', 'quando', 'gostaria', 'qual']);
+const palavras = texto => (texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().match(/[a-z0-9]{4,}/g) ?? []).filter(p => !SAUDACOES.has(p));
+
+// OpenRouter determinístico: usa a resposta aprovada cujo título cita uma palavra da pergunta.
+const responderIa = ([sistema, pergunta]) => {
+  const citadas = new Set(palavras(pergunta.content));
+  const blocos = sistema.content.split('\n### [').slice(1).map(bloco => {
+    const [cabecalho, ...corpo] = bloco.split('\n');
+    const [id, titulo] = cabecalho.split('] ');
+    return { id, titulo, texto: corpo.join('\n').trim() };
+  });
+  const achada = blocos.find(b => palavras(b.titulo).some(p => citadas.has(p)));
+  return { answerId: achada?.id ?? null, text: achada?.texto ?? '' };
 };
 
 createServer(async (req, res) => {
@@ -47,13 +62,13 @@ createServer(async (req, res) => {
       headers: { 'content-type': 'application/json', 'x-api-key': WAHA_KEY },
       body: JSON.stringify({ session: 'default', chatId: body.chatId, text: body.text }),
     });
-    return send(res, enviado.ok ? 200 : 502, { ok: enviado.ok });
+    return send(res, enviado.ok ? 200 : 502, { ok: enviado.ok, waha: await enviado.json() });
   }
   if (req.method === 'POST' && url.pathname === '/waha/api/sendText') {
     if (req.headers['x-api-key'] !== WAHA_KEY) return send(res, 401, { message: 'Unauthorized', statusCode: 401 });
     const body = await readJson(req);
     state.waha.push(body);
-    return send(res, 201, { id: 'true_stub', _data: {} });
+    return send(res, 201, { key: { id: `stub${state.waha.length}` }, status: 'PENDING' });
   }
   const graph = /^\/graph\/(v\d+\.\d+)\/(\d+)\/messages$/.exec(url.pathname);
   if (req.method === 'POST' && graph) {
@@ -61,6 +76,10 @@ createServer(async (req, res) => {
     const body = await readJson(req);
     state.graph.push({ version: graph[1], phoneNumberId: graph[2], ...body });
     return send(res, 200, { messaging_product: 'whatsapp', contacts: [{ input: body.to ?? '', wa_id: body.to ?? '' }], messages: [{ id: `wamid.stub${state.graph.length}` }] });
+  }
+  if (req.method === 'POST' && url.pathname === '/ai/chat/completions') {
+    const { messages } = await readJson(req);
+    return send(res, 200, { choices: [{ message: { content: JSON.stringify(responderIa(messages)) } }] });
   }
   if (req.method === 'POST' && url.pathname === '/mp/checkout/preferences') {
     const body = await readJson(req);

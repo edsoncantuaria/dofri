@@ -28,6 +28,6 @@ export async function createTestDb(overrides: Partial<Env> = {}): Promise<TestDb
   for (const statement of MIGRATION.split('--> statement-breakpoint')) {
     if (statement.trim()) await d1.prepare(statement).run();
   }
-  const env = { DB: d1, APP_URL: 'http://localhost:8789', INBOUND_SECRET: 'segredo-de-teste', ...overrides } as Env;
+  const env = { DB: d1, APP_URL: 'http://localhost:8789', WAHA_WEBHOOK_HMAC_KEY: 'segredo-de-teste', ...overrides } as Env;
   return { db: getDb(d1), d1, env, close: () => mf.dispose() };
 }
