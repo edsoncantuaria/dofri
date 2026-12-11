@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { criarConta, entrar, receber } from './helpers';
+import { criarConta, entrar, receber, DEMO } from './helpers';
 
 const NOME_LONGO = 'Maria Eduarda Oliveira dos Santos';
 
 async function entrarDemo(page: Page): Promise<void> {
-  const login = await page.request.post('/api/auth/entrar', { data: { email: 'demo@sineta.test', senha: 'demo-sineta-2026' } });
+  const login = await page.request.post('/api/auth/entrar', { data: DEMO });
   expect(login.ok()).toBe(true);
   const [nome, valor] = ((login.headers()['set-cookie'] ?? '').split(';')[0] ?? '').split('=');
   await page.context().addCookies([{ name: nome ?? '', value: valor ?? '', url: 'http://127.0.0.1:18790' }]);

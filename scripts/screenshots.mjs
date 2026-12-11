@@ -1,8 +1,12 @@
 // Gera as capturas do README a partir do app local (npm run dev + npm run seed:demo).
+// SEED_DEMO_PASSWORD deve ter o mesmo valor usado no seed.
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const BASE = process.env.SINETA_URL ?? 'http://127.0.0.1:8789';
+const SENHA = process.env.SEED_DEMO_PASSWORD;
+if (!SENHA) throw new Error('Defina SEED_DEMO_PASSWORD com a senha usada no npm run seed:demo.');
+const DEMO = { email: 'demo@sineta.test', senha: SENHA };
 const PUBLICAS = [['index', 1440, 900], ['comecar', 1440, 900], ['entrar', 1440, 900]];
 const PAINEL = [
   ['conversas', 1440, 900], ['conversas', 390, 844], ['conversa', 1440, 900], ['conversa', 390, 844],
@@ -26,7 +30,7 @@ async function capturar(lista, logado) {
     const contexto = await browser.newContext({ viewport: { width: largura, height: altura }, reducedMotion: 'reduce', locale: 'pt-BR' });
     const page = await contexto.newPage();
     if (logado) {
-      const login = await page.request.post(`${BASE}/api/auth/entrar`, { data: { email: 'demo@sineta.test', senha: 'demo-sineta-2026' } });
+      const login = await page.request.post(`${BASE}/api/auth/entrar`, { data: DEMO });
       if (!login.ok()) throw new Error('Login do negócio de demonstração falhou. Rode npm run seed:demo.');
     }
     let url = `${BASE}/${tela}.html`;
@@ -49,7 +53,7 @@ await capturar(PAINEL, true);
 // A conexão do WhatsApp fica abaixo da dobra em "A assistente": captura só o bloco.
 const conexao = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', locale: 'pt-BR' });
 const tela = await conexao.newPage();
-await tela.request.post(`${BASE}/api/auth/entrar`, { data: { email: 'demo@sineta.test', senha: 'demo-sineta-2026' } });
+await tela.request.post(`${BASE}/api/auth/entrar`, { data: DEMO });
 await tela.goto(`${BASE}/assistente.html`);
 await tela.waitForLoadState('networkidle');
 await tela.locator('#conexao-whatsapp').screenshot({ path: 'prints/conexao-1440.png', animations: 'disabled' });

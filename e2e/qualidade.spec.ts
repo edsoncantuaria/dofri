@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { DEMO } from './helpers';
 
 const VIEWPORTS = [
   { largura: 1440, altura: 900 },
@@ -56,7 +57,7 @@ for (const viewport of VIEWPORTS) {
         page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1:18790') && !r.url().startsWith('data:')) externas.push(r.url()); });
 
         if (DO_PAINEL.includes(tela)) {
-          const login = await request.post('/api/auth/entrar', { data: { email: 'demo@sineta.test', senha: 'demo-sineta-2026' } });
+          const login = await request.post('/api/auth/entrar', { data: DEMO });
           expect(login.ok()).toBe(true);
           const cookie = (login.headers()['set-cookie'] ?? '').split(';')[0] ?? '';
           const [nome, valor] = cookie.split('=');

@@ -1,10 +1,10 @@
-import type { AppDb } from '../db/client';
+import type { AppDb } from '../../src/db/client';
 import {
   answers, assistants, businesses, contacts, conversations, events, gapMentions, gaps, messages, templates, users,
-} from '../db/schema';
-import { hashPassword, newId } from '../lib/crypto';
-import { DAY, HOUR, MINUTE } from '../lib/time';
-import { normalize, normalizePhone, significantWords } from '../lib/text';
+} from '../../src/db/schema';
+import { hashPassword, newId } from '../../src/lib/crypto';
+import { DAY, HOUR, MINUTE } from '../../src/lib/time';
+import { normalize, normalizePhone, significantWords } from '../../src/lib/text';
 import demoJson from './demo-data.json';
 import type { DemoConversation, DemoData, DemoMessage } from './demo-types';
 import { BOT_QUESTIONS, CONTACT_NAMES, PETS, SINETA_QUESTIONS } from './filler';
@@ -14,7 +14,6 @@ const data = demoJson as unknown as DemoData;
 const REFERENCE_MINUTES = 10 * 60 + 20;
 
 export const DEMO_EMAIL = 'demo@sineta.test';
-export const DEMO_PASSWORD = 'demo-sineta-2026';
 
 interface Ctx {
   db: AppDb;
@@ -172,10 +171,10 @@ async function seedHistory(ctx: Ctx): Promise<void> {
 
 export interface DemoResult { businessId: string; email: string; password: string }
 
-/** Popula um negócio de demonstração (dados fictícios, marcado como demo na UI). */
-export async function seedDemo(db: AppDb, now = Date.now()): Promise<DemoResult> {
+/** Popula um negócio de demonstração (dados fictícios, marcado como demo na UI) com a senha informada. */
+export async function seedDemo(db: AppDb, password: string, now = Date.now()): Promise<DemoResult> {
   const ctx: Ctx = { db, businessId: newId(), now, answerIds: new Map(), messageIds: new Map(), conversationIds: new Map() };
-  await seedBase(ctx, await hashPassword(DEMO_PASSWORD));
+  await seedBase(ctx, await hashPassword(password));
   for (const c of data.anteriores) {
     const k = data.diario.findIndex((d) => d.dia === c.dia);
     await insertConversation(ctx, c, k >= 0 ? data.diario.length - 1 - k : 1);
@@ -183,5 +182,5 @@ export async function seedDemo(db: AppDb, now = Date.now()): Promise<DemoResult>
   for (const c of data.conversas) await insertConversation(ctx, c, 0);
   await seedGaps(ctx);
   await seedHistory(ctx);
-  return { businessId: ctx.businessId, email: DEMO_EMAIL, password: DEMO_PASSWORD };
+  return { businessId: ctx.businessId, email: DEMO_EMAIL, password };
 }
