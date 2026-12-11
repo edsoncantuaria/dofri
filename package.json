@@ -1,6 +1,6 @@
 {
   "name": "sineta",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Sineta — atendente de WhatsApp com IA para pequeno negócio: responde só o que o dono aprovou e toca a sineta quando não sabe. Cloudflare Workers + D1 + Hono + n8n.",
   "license": "MIT",

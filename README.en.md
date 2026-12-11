@@ -16,14 +16,15 @@ The UI copy is in Brazilian Portuguese (the target market); code, docs and tests
 
 ## What works today
 
-- **Accounts and multi-tenancy:** sign-up, login (PBKDF2 + `HttpOnly`/`Secure`/`SameSite=Lax` cookie, session in D1), login rate limiting, password reset through a single-use link sent by n8n. Each account only ever sees its own business.
+- **Accounts and multi-tenancy:** sign-up, login (PBKDF2 + `HttpOnly`/`Secure`/`SameSite=Lax` cookie, session in D1), login rate limiting, password reset through a single-use link sent by direct SMTP or by n8n. Each account only ever sees its own business.
 - **Support flow:** bell queue, take over, reply, internal note, resolve (with confirmation), hand back to the assistant, reopen; server-side search by name, phone and pet; the WhatsApp 24-hour window is enforced in the panel **and** on the server (outside it only an approved template can be sent).
 - **Answer engine:** greeting → bell rules → approved answer → AI restricted to approved answers → no answer. A bell rule does **not** create a gap; only an unanswered question does.
 - **Gap notebook:** groups similar questions, counts distinct customers, turns into an approved answer or gets ignored.
 - **Test the assistant:** a test chat running through the same engine as WhatsApp, flagged as a test, sending nothing.
 - **The assistant:** name, tone, greeting, hours, bell rules and the team's WhatsApp number (gets a summary on every bell).
 - **Reports:** computed from period events (today, 7 and 30 days), with CSV export.
-- **Plan and payment:** pay in full, installments (2–12×), half now, or partial payment (the balance is recorded). Mercado Pago Checkout Pro with `installments`, signature-validated webhook, payment re-fetched from the provider's API. Without `MERCADOPAGO_ACCESS_TOKEN` the screen says payment isn't configured.
+- **Plan and payment:** pay in full, installments (2–12×), half now, or partial payment (the balance is recorded). Mercado Pago Checkout Pro with `installments`, signature-validated webhook, payment re-fetched from the provider's API and refunds reflected on the charge. Without `MERCADOPAGO_ACCESS_TOKEN` and `MERCADOPAGO_WEBHOOK_SECRET` the screen says payment isn't configured. Each charge is one-off: there is no automatic renewal.
+- **Delivery:** the state of every sent message (sent, delivered, read, failed) is updated by the WAHA and Meta webhooks.
 - **System status:** reads what is configured in the environment (WhatsApp, AI, e-mail, payment) plus the queue.
 
 <table>
@@ -41,23 +42,103 @@ On mobile:
 
 <img src="prints/conversas-390.png" alt="Conversations on mobile" width="280"> <img src="prints/conversa-390.png" alt="Open conversation on mobile" width="280">
 
-## Running it
+## Running locally
 
 Requirements: Node 22+ and npm. Nothing is created on Cloudflare: `wrangler dev --local` uses a local D1.
 
 ```bash
-npm install
-cp .dev.vars.example .dev.vars        # fill INBOUND_SECRET (any long string)
+npm ci
+cp .dev.vars.example .dev.vars        # set APP_URL=http://127.0.0.1:8789
 npm run db:migrate:local              # applies migrations/ to the local D1
-npm run seed:demo                     # demo business (optional)
 npm run dev                           # http://127.0.0.1:8789
 ```
 
-After `seed:demo`, sign in at `http://127.0.0.1:8789/entrar.html` with `demo@sineta.test` / `demo-sineta-2026`. All data in that business is fictional and labelled **Dados de demonstração** (demo data). Without the seed, create an account at `/comecar.html`.
+Create your account at `/comecar.html`. To see the panel with fictional data (optional, local D1 only), run `npm run seed:demo`: it prints the e-mail and a password drawn on the spot, and the business is labelled **Dados de demonstração** (demo data).
 
-To see the assistant answer without an AI key, set `AI_STUB=1` in `.dev.vars` (a deterministic responder, **for tests and demos only**).
+## Configuration
 
-### Real WhatsApp: two providers
+In development values go in `.dev.vars`; in production, `npx wrangler secret put <NAME>`. `.dev.vars.example` and `.env.example` contain names only. To generate secrets: `openssl rand -hex 32`.
+
+| Variable | When | What it is and how to get it |
+|---|---|---|
+| `APP_URL` | always (`[vars]` in `wrangler.toml`) | Public URL, no trailing slash. Used in e-mail links and payments |
+| `OPENROUTER_API_KEY` | for AI | openrouter.ai → Keys. Without it only approved answers with a keyword match are used |
+| `OPENROUTER_MODEL` | optional (`[vars]`) | Model (default `inclusionai/ling-3.0-flash`) |
+| `SMTP_HOST`, `SMTP_PORT` | e-mail via SMTP | Your e-mail provider's server. `587` (STARTTLS, default) or `465` (TLS). Cloudflare blocks port 25 |
+| `SMTP_USER`, `SMTP_PASS` | e-mail via SMTP | SMTP credential (on Gmail, an app password) |
+| `SMTP_FROM` | e-mail via SMTP | Authorised sender, `address@domain` or `Name <address@domain>` |
+| `N8N_EMAIL_URL` | e-mail via n8n | Production webhook of the `sineta-email` flow. Only used without `SMTP_HOST` |
+| `WAHA_WEBHOOK_HMAC_KEY` | WAHA provider | Secret you generate; the same in the Worker and in the docker `.env` |
+| `N8N_OUTBOUND_URL` | WAHA provider | Production webhook of the `sineta-outbound` flow (sends the replies) |
+| `N8N_OUTBOUND_SECRET` | with the n8n flows | Secret you generate; the same in the Worker and in the docker `.env` |
+| `META_ACCESS_TOKEN` | Meta provider | developers.facebook.com → your app → WhatsApp. Use a permanent system-user token |
+| `META_APP_SECRET` | Meta provider | App settings → Basic → App secret |
+| `META_VERIFY_TOKEN` | Meta provider | A string you generate and repeat when registering the webhook |
+| `META_GRAPH_VERSION` | optional (`[vars]`) | Pinned Graph API version |
+| `MERCADOPAGO_ACCESS_TOKEN` | to charge | mercadopago.com.br/developers → Your integrations → Production credentials |
+| `MERCADOPAGO_WEBHOOK_SECRET` | to charge | Same application → Webhooks → secret signature |
+
+Docker `.env` only: `SINETA_URL` (URL WAHA calls; in production, same as `APP_URL`), `SINETA_BUSINESS_ID` (shown on the connection screen), `WAHA_API_KEY` (you generate it), `WAHA_DASHBOARD_USERNAME` (default `admin`), `WAHA_DASHBOARD_PASSWORD` (you generate it) and `MAIL_FROM` (if e-mail goes through n8n).
+
+`OPENROUTER_API_BASE`, `META_API_BASE` and `MERCADOPAGO_API_BASE` exist so tests can point at a local server; don't set them in production.
+
+## Deploy
+
+Requirements: a Cloudflare account (Workers Paid is the right plan: password hashing exceeds the free plan's CPU limit) and a domain.
+
+```bash
+npm ci && npm run check && npm test
+npx wrangler login
+npx wrangler d1 create sineta-db
+```
+
+1. In `wrangler.toml`, uncomment `database_id` and paste the id printed above.
+2. Still in `wrangler.toml`, fill `APP_URL` and, to use your own domain, add this before the first `[...]` block:
+
+   ```toml
+   routes = [{ pattern = "support.yourdomain.com", custom_domain = true }]
+   ```
+
+3. Apply the migrations and publish:
+
+   ```bash
+   npx wrangler d1 migrations apply sineta-db --remote
+   npm run build        # checks the bundle without publishing
+   npx wrangler deploy
+   ```
+
+4. Store only the secrets you will use (table above), one by one:
+
+   ```bash
+   npx wrangler secret put OPENROUTER_API_KEY
+   npx wrangler secret put SMTP_HOST
+   npx wrangler secret put SMTP_PORT
+   npx wrangler secret put SMTP_USER
+   npx wrangler secret put SMTP_PASS
+   npx wrangler secret put SMTP_FROM
+   npx wrangler secret put WAHA_WEBHOOK_HMAC_KEY
+   npx wrangler secret put N8N_OUTBOUND_URL
+   npx wrangler secret put N8N_OUTBOUND_SECRET
+   npx wrangler secret put META_ACCESS_TOKEN
+   npx wrangler secret put META_APP_SECRET
+   npx wrangler secret put META_VERIFY_TOKEN
+   npx wrangler secret put MERCADOPAGO_ACCESS_TOKEN
+   npx wrangler secret put MERCADOPAGO_WEBHOOK_SECRET
+   ```
+
+5. Create your account at `<APP_URL>/comecar.html` and try "Recuperar senha" (password recovery). If sending fails, the screen shows an error and `npx wrangler tail` shows why.
+
+There is no cron or queue to configure.
+
+### Webhooks
+
+| Provider | URL | Where to register | Signature checked |
+|---|---|---|---|
+| WAHA | `<APP_URL>/api/webhooks/waha?negocio=<id>` | `docker-compose.yml` (already set) | `X-Webhook-Hmac` (HMAC-SHA512) |
+| Meta | `<APP_URL>/api/webhooks/meta` | App dashboard → WhatsApp → Configuration, `messages` field | `X-Hub-Signature-256` |
+| Mercado Pago | `<APP_URL>/api/webhooks/mercadopago` | Your integrations → Webhooks, **Payments** event | `x-signature` |
+
+## WhatsApp: two providers
 
 Each business picks its provider under **A assistente → Conexão do WhatsApp** (or in sign-up step 2).
 
@@ -67,60 +148,37 @@ Each business picks its provider under **A assistente → Conexão do WhatsApp**
 | To connect | scan a QR code | verified Meta business account and a registered number |
 | Risk | **unofficial** connection: the number can be blocked | no unofficial-connection risk |
 | Outside 24h | Sineta only allows a template, sent as text | only a **Meta-approved** template (`type: template`) |
-| Path | `WhatsApp ⇄ WAHA ⇄ n8n ⇄ Sineta` | `WhatsApp ⇄ Meta ⇄ Sineta` (no n8n) |
+| Inbound | `WAHA → Sineta` | `Meta → Sineta` |
+| Outbound | `Sineta → n8n → WAHA` | `Sineta → Meta` |
 
 ![Choosing the WhatsApp provider in the panel](prints/conexao-1440.png)
 
-In code, both sit behind one interface (`src/providers/`): verification, inbound parsing, text send, template send and capabilities. WAHA goes through n8n because a Cloudflare Worker can't reach a WAHA on a private network; Meta talks to the Worker directly.
+### WAHA and n8n (docker compose)
 
-#### WAHA
+Run on an always-on VPS or machine, after deploying and creating the account:
 
-1. `cp .env.example .env` and fill the secrets (same `INBOUND_SECRET` and `N8N_OUTBOUND_SECRET` as in `.dev.vars`, plus `WAHA_API_KEY` and the dashboard password).
-2. `docker compose up -d` starts WAHA (`127.0.0.1:3000`) and n8n (`127.0.0.1:5678`).
-3. In n8n, import the flows in [`n8n/`](n8n): `sineta-inbound.json` (WAHA `message` event → `POST /api/webhooks/waha` → `POST /api/sendText`), `sineta-outbound.json` (panel reply → `POST /api/sendText`) and `sineta-email.json` (password-reset e-mail). Create the `SMTP Sineta` credential and activate all three.
-4. In `.dev.vars`, point `N8N_OUTBOUND_URL` and `N8N_EMAIL_URL` at the webhooks (already in `.dev.vars.example`). The business id (`SINETA_BUSINESS_ID`) is shown on the connection panel.
-5. In the WAHA dashboard (`http://127.0.0.1:3000/dashboard`), start the `default` session and scan the QR code.
+1. `cp .env.example .env` and fill it (the business id is on the connection screen).
+2. `docker compose up -d` starts WAHA (`127.0.0.1:3000`) and n8n (`127.0.0.1:5678`). From outside the VPS: `ssh -L 3000:127.0.0.1:3000 -L 5678:127.0.0.1:5678 user@vps`.
+3. In n8n, import [`n8n/sineta-outbound.json`](n8n/sineta-outbound.json) and activate it.
+4. Publish the n8n webhook over HTTPS (reverse proxy or Cloudflare Tunnel to port 5678, exposing only `/webhook/`) and use that URL in `N8N_OUTBOUND_URL`: the Worker can't reach `localhost`.
+5. In the WAHA dashboard (`/dashboard`), start the `default` session and scan the QR code.
 
-Calls to the WAHA API carry the `X-Api-Key` header. The image is pinned to `devlikeapro/waha:noweb-2026.11.1`: the NOWEB engine connects over WebSocket with no browser and uses less memory than WEBJS, while keeping the same `message` event and `/api/sendText` Sineta relies on. **To upgrade WAHA**, change the tag in `docker-compose.yml` on purpose, read the changelog and run the tests.
+To send e-mail through n8n instead of direct SMTP: also import `sineta-email.json`, create the `SMTP Sineta` credential, fill `MAIL_FROM` and set `N8N_EMAIL_URL`.
 
-The `message` event doesn't guarantee a sender name; when the engine sends none, the contact is shown by number. Senders with a hidden id (`@lid`) are shown as "Número oculto" (hidden number).
+In development, use `SINETA_URL=http://host.docker.internal:8789`, run `npm run dev -- --ip 0.0.0.0` and point `N8N_OUTBOUND_URL` at `http://localhost:5678/webhook/sineta-outbound`.
 
-#### Meta Cloud API
+Images are pinned in `docker-compose.yml` (WAHA NOWEB engine, no browser); upgrade on purpose and run the tests. One WAHA session serves one business.
 
-1. Create a Meta app with the WhatsApp product and store the Worker secrets: `wrangler secret put META_ACCESS_TOKEN`, `META_APP_SECRET` and `META_VERIFY_TOKEN` (locally, in `.dev.vars`).
-2. In the Meta dashboard, point the webhook at `<APP_URL>/api/webhooks/meta` (public HTTPS required), use the same verify token and subscribe to the `messages` field.
+### Meta Cloud API
+
+1. Create a Meta app with the WhatsApp product and store `META_ACCESS_TOKEN`, `META_APP_SECRET` and `META_VERIFY_TOKEN`.
+2. Point the webhook at `<APP_URL>/api/webhooks/meta`, with the same verify token, and subscribe to the `messages` field.
 3. In Sineta, choose **Meta Cloud API** and enter the `phone_number_id`.
-4. Get templates approved in Meta and register each name and language on the same panel. `{{nome}}` in Sineta's text maps to the template's `{{1}}` variable.
+4. Get templates approved in Meta and register each name and language on the same screen. `{{nome}}` in Sineta's text maps to the template's `{{1}}` variable.
 
-Inbound requests have `X-Hub-Signature-256` (HMAC-SHA256 of the raw body) checked in constant time, delivery statuses are ignored and a message is never processed twice. Sending uses the Graph API version pinned in `META_GRAPH_VERSION` (`wrangler.toml`).
+D1 only stores non-secrets. Access token, app secret and verify token are Worker secrets, so **one installation serves one Meta app**; each `phone_number_id` belongs to a single business.
 
-**Where secrets live:** D1 only stores non-secrets (provider, `phone_number_id`, template names). Access token, app secret and verify token are Worker secrets, so **one installation serves one Meta app**; each `phone_number_id` belongs to a single business.
-
-Current limits: text messages only; the bell notice to the team number is free text, so through Meta it only arrives if that number wrote in the last 24 hours. Both providers are tested against stand-ins: no real number was paired for this repository.
-
-## Environment variables
-
-Local secrets live in `.dev.vars` (git-ignored); in production, `wrangler secret put`. `.dev.vars.example` and `.env.example` contain names only.
-
-| Variable | Required | Purpose |
-|---|---|---|
-| `INBOUND_SECRET` | yes | Secret for the `x-sineta-secret` header n8n sends to `POST /api/webhooks/waha` |
-| `APP_URL` | yes (`wrangler.toml`) | Public app URL; used in e-mail links and payment return URLs |
-| `OPENROUTER_API_KEY` | for AI | OpenRouter key. Without it only approved answers with a keyword match are used |
-| `OPENROUTER_MODEL` | no | Model (default `inclusionai/ling-3.0-flash`) |
-| `N8N_OUTBOUND_URL` | to reply from the panel | Webhook of the `sineta-outbound` flow |
-| `N8N_EMAIL_URL` | for password reset | Webhook of the `sineta-email` flow. Without it the screen shows a clear error |
-| `N8N_OUTBOUND_SECRET` | with the two above | Secret Sineta sends to n8n in the `x-sineta-secret` header |
-| `META_ACCESS_TOKEN` | Meta provider | Graph API Bearer token (Worker secret) |
-| `META_APP_SECRET` | Meta provider | Validates `X-Hub-Signature-256` (Worker secret) |
-| `META_VERIFY_TOKEN` | Meta provider | Webhook verification (Worker secret) |
-| `META_GRAPH_VERSION` | no (`wrangler.toml`) | Pinned Graph API version |
-| `WAHA_API_KEY` | WAHA provider (`.env`) | `X-Api-Key` header of the WAHA API |
-| `WAHA_DASHBOARD_USERNAME` / `WAHA_DASHBOARD_PASSWORD` | WAHA provider (`.env`) | WAHA dashboard and Swagger login |
-| `MERCADOPAGO_ACCESS_TOKEN` | to charge | Mercado Pago token. Without it: "payment not configured in this environment" |
-| `MERCADOPAGO_WEBHOOK_SECRET` | to confirm payments | Secret for the webhook's `x-signature` |
-| `AI_STUB` | no | `1` replaces the AI with a deterministic responder (tests and demos) |
-| `MERCADOPAGO_API_BASE` / `META_API_BASE` | no | Tests only: point at a local server |
+Current limits: text messages only; the bell notice to the team number is free text, so through Meta it only arrives if that number wrote in the last 24 hours. The providers are tested against stand-ins: validate with your own number before opening to customers.
 
 ## Architecture
 
@@ -130,10 +188,12 @@ src/index.ts           Hono: mounts routes and guards the panel pages (no sessio
 src/routes/            HTTP edge: validates bodies with zod and calls services
 src/engine/            pure answer engine (rules, matching, restricted AI) — no database access
 src/providers/         WAHA and Meta Cloud API behind a single interface
+src/mail/              direct SMTP (cloudflare:sockets) or the n8n flow
 src/services/          use cases (conversations, gaps, answers, reports, events)
 src/auth/  src/billing/ session and password · plans, installments, Mercado Pago
 src/db/schema.ts       Drizzle ORM over D1; migrations/ generated by drizzle-kit
-n8n/  docker-compose   importable flows and the local WAHA + n8n stack
+scripts/seed/          fictional data for the optional seed (not in the Worker bundle)
+n8n/  docker-compose   importable flows and the WAHA + n8n stack
 ```
 
 Decisions worth knowing:
@@ -145,28 +205,18 @@ Decisions worth knowing:
 - **Payments never trust the webhook body.** The signature is validated and the payment is re-fetched from Mercado Pago before any credit; replaying the webhook doesn't add twice.
 - **No dead controls.** Non-configurable rules (an unanswered question always rings the bell; prices only come from approved answers) are shown as notes, not toggles. `/estados.html` became the **System status** page, read from the real environment.
 
-## How the deploy would go (documented only)
-
-None of this was run for this repository.
-
-1. `npx wrangler d1 create sineta-db`, then replace `database_id` in `wrangler.toml` with the returned id.
-2. `npx wrangler d1 migrations apply sineta-db --remote`.
-3. Set `APP_URL` to the final domain and store secrets: `wrangler secret put INBOUND_SECRET` (likewise `OPENROUTER_API_KEY`, `N8N_OUTBOUND_URL`, `N8N_EMAIL_URL`, `N8N_OUTBOUND_SECRET`, `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET` and, for Meta, `META_ACCESS_TOKEN`, `META_APP_SECRET`, `META_VERIFY_TOKEN`).
-4. `npm run build` validates the bundle (`wrangler deploy --dry-run`); `npx wrangler deploy` publishes.
-5. In Mercado Pago, point the webhook to `<APP_URL>/api/webhooks/mercadopago`. n8n and WAHA run on your own VPS with `docker compose`.
-
 ## Tests
 
 ```bash
 npm run check       # tsc --noEmit + eslint
 npm test            # Vitest: unit and integration against an in-memory D1 (Miniflare)
-npm run test:e2e    # Playwright: boots wrangler dev --local with migrated + seeded D1 and n8n, WAHA, Graph API and Mercado Pago stand-ins
-npm run screenshots # regenerates prints/ (needs npm run dev + seed:demo)
+npm run test:e2e    # Playwright: boots wrangler dev --local with migrated + seeded D1 and n8n, WAHA, Graph API, OpenRouter and Mercado Pago stand-ins
+npm run screenshots # regenerates prints/ (npm run dev + seed:demo, same SEED_DEMO_PASSWORD in both)
 ```
 
-- **Vitest (82 tests):** WAHA and Meta providers (fixtures, verification, signature, ignored statuses, text vs. template), answer engine, bell × gap, 24-hour window, suggestions, search, authentication (sign-up, expiry, rate limiting, password reset), installments and partial payment, webhook signature, idempotent credit, tenant isolation.
+- **Vitest (100 tests):** WAHA and Meta providers (fixtures, verification, signature, ignored statuses, text vs. template), answer engine, bell × gap, 24-hour window, suggestions, search, authentication (sign-up, expiry, rate limiting, password reset via SMTP and n8n), SMTP client, WAHA HMAC, delivery states, refunds, installments and partial payment, webhook signature, idempotent credit, tenant isolation.
 - **Playwright (75 tests):** full flows (provider choice, inbound through both webhooks, reply inside the window, approved template outside it, onboarding, login, password reset through n8n, incoming message → sourced answer → bell → take over → reply → note → resolve with confirmation, search, gap → answer, test chat, installment and partial plans with webhook) and **quality at 1440, 1366, 768 and 390 px** across the 13 screens: no console errors, no horizontal scroll, no external requests, AA contrast (axe) and touch targets ≥ 44 px on phone/tablet. Run captures go to `capturas/` (git-ignored).
-- AI in tests is `AI_STUB`; no test calls OpenRouter.
+- No test calls an external service: providers, AI and SMTP are local stand-ins.
 
 ## License
 
