@@ -313,7 +313,9 @@
     const botao = document.createElement('button');
     botao.type = 'button';
     botao.className = 'pergunta-botao';
-    botao.innerHTML = `<span>${resumo.innerHTML}</span><span class="pergunta-sinal" aria-hidden="true">${det.open ? '−' : '+'}</span>`;
+    const titulo = resumo.cloneNode(true);
+    titulo.querySelectorAll('*').forEach((el) => { if (/^[+\u2212-]$/.test(el.textContent.trim())) el.remove(); });
+    botao.innerHTML = `<span>${titulo.innerHTML.trim().replace(/\s*[+\u2212-]$/, '')}</span><span class="pergunta-sinal" aria-hidden="true">${det.open ? '−' : '+'}</span>`;
     const corpo = [...det.children].filter((c) => c !== resumo);
     const caixa = document.createElement('div');
     caixa.className = det.className;

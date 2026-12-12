@@ -330,3 +330,5 @@
 .foto-acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pergunta-botao{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;font-weight:700;text-align:left;min-height:44px}
 .pergunta-sinal{font-size:20px;line-height:1;flex:none}
+
+.foto-acoes [hidden] { display: none !important; }
