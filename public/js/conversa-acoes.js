@@ -1,4 +1,4 @@
-/* Sineta — ações sobre uma conversa, iguais no painel lateral e na conversa cheia */
+/* Bazex — ações sobre uma conversa, iguais no painel lateral e na conversa cheia */
 (function (global) {
   const S = (global.SINETA = global.SINETA || {});
   const { ico, esc, api, toast, confirmar, menuAcoes, montarCompositor } = S;
@@ -109,7 +109,7 @@
     if (!r) return;
     S.abrirModal({
       titulo: r.titulo,
-      corpoHtml: `<p style="font-size:var(--fs-sm);color:var(--ameixa-media);margin-bottom:10px;">Tema: <strong>${esc(r.tema)}</strong></p><div class="md-previa">${S.mdHtml(r.markdown)}</div>`,
+      corpoHtml: `<p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:10px;">Tema: <strong>${esc(r.tema)}</strong></p><div class="md-previa">${S.mdHtml(r.markdown)}</div>`,
       acoesHtml: '<a class="btn btn-escuro btn-sm" href="respostas.html">Editar resposta</a><button type="button" class="btn btn-secundario btn-sm" data-modal-fechar>Fechar</button>',
     });
   }

@@ -5,20 +5,20 @@
   align-items: start;
 }
 .sim-box {
-  background: var(--branco);
-  border: 1.5px solid var(--ameixa);
+  background: var(--superficie);
+  border: 1.5px solid var(--linha);
   border-radius: var(--radius-card);
   overflow: hidden;
 }
 .sim-topo {
-  background: var(--ameixa);
-  color: var(--giz);
+  background: var(--superficie);
+  color: var(--tinta);
   padding: var(--sp-4) var(--sp-5);
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .sim-mensagens {
   padding: var(--sp-5);
-  background: var(--fundo-chat);
+  background: var(--ameixa);
   min-height: 360px;
   max-height: 480px;
   overflow-y: auto;
@@ -28,7 +28,7 @@
 }
 .sim-form {
   padding: var(--sp-4) var(--sp-5);
-  border-top: 1.5px solid var(--nevoa);
+  border-top: 1.5px solid var(--linha);
   display: flex;
   gap: var(--sp-2);
 }
@@ -38,19 +38,19 @@
   padding: 10px 14px;
   min-height: 44px;
   border-radius: var(--radius-card);
-  border: 1.5px solid var(--nevoa);
-  background: var(--branco);
+  border: 1.5px solid var(--linha);
+  background: var(--ameixa);
   font-size: var(--fs-sm);
   cursor: pointer;
-  transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); color: var(--tinta);
 }
 .btn-pronta:active { transform: scale(.98); }
-.btn-pronta:hover { border-color: var(--ameixa); background: var(--giz); }
+.btn-pronta:hover { border-color: var(--tinta-2); background: var(--realce); }
 .fila-cartao {
-  padding: var(--sp-3) var(--sp-4); border: 1.5px solid var(--nevoa); border-radius: var(--radius-card);
+  padding: var(--sp-3) var(--sp-4); border: 1.5px solid var(--linha); border-radius: var(--radius-card);
   display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-sm);
 }
-.fila-motivo { font-size: var(--fs-xs); color: var(--ameixa-media); }
+.fila-motivo { font-size: var(--fs-xs); color: var(--tinta-2); }
 @media (max-width: 980px) {
   .sim-grid { grid-template-columns: 1fr; }
 }

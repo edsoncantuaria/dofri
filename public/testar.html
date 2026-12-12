@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Testar a assistente — Sineta</title>
+  <title>Testar a assistente — Bazex</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/sineta.css">
   <link rel="stylesheet" href="/css/telas/testar.css">
@@ -16,7 +16,7 @@
       <div class="pagina-topo">
         <div class="pagina-topo-esq">
           <h1>Testar a <span data-assistente-nome>Bia</span></h1>
-          <p class="pagina-apoio">Digite como se fosse um cliente no WhatsApp. Perguntas fora das minhas respostas tocam a sineta e entram no caderno de lacunas.</p>
+          <p class="pagina-apoio">Digite como se fosse um cliente no WhatsApp. Perguntas fora das minhas respostas chamam a equipe e entram no caderno de lacunas.</p>
         </div>
         <div class="pagina-acoes">
           <button type="button" class="btn btn-secundario btn-sm" id="btn-limpar-sim">Reiniciar conversa</button>
@@ -27,10 +27,10 @@
         <section class="sim-box" aria-label="Simulador de conversa">
           <div class="sim-topo">
             <div style="display:flex;align-items:center;gap:10px;">
-              <span id="sim-ico-sineta" style="color:var(--alerta-sobre-escuro);"></span>
+              <span id="sim-ico-sineta" style="color: var(--aguardando);"></span>
               <div>
                 <strong>Simulador · <span data-assistente-nome>Bia</span></strong>
-                <div style="font-size:var(--fs-xs);color:var(--ameixa-clara);" id="sim-subtitulo">Lendo respostas aprovadas</div>
+                <div style="font-size:var(--fs-xs);color: var(--tinta-2);" id="sim-subtitulo">Lendo respostas aprovadas</div>
               </div>
             </div>
             <span class="selo-demo">TESTE</span>
@@ -46,14 +46,14 @@
         <aside class="card" style="display:flex;flex-direction:column;gap:var(--sp-4);">
           <div>
             <h3 style="margin-bottom:4px;">Perguntas prontas</h3>
-            <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Uma pergunta para cada resposta ativa e uma de fora da base. Clique para enviar.</p>
+            <p style="font-size:var(--fs-xs);color: var(--tinta-2);">Uma pergunta para cada resposta ativa e uma de fora da base. Clique para enviar.</p>
           </div>
           <div class="prontas-lista" id="prontas-lista"></div>
-          <div style="padding-top:var(--sp-3);border-top:1.5px solid var(--nevoa);display:flex;flex-direction:column;gap:var(--sp-2);">
-            <h3 style="font-size:var(--fs-base);">Fila da sineta (simulação)</h3>
+          <div style="padding-top:var(--sp-3);border-top: 1.5px solid var(--linha);display:flex;flex-direction:column;gap:var(--sp-2);">
+            <h3 style="font-size:var(--fs-base);">Fila de espera (simulação)</h3>
             <div id="sim-fila" style="display:flex;flex-direction:column;gap:var(--sp-2);" aria-live="polite"></div>
           </div>
-          <div style="padding-top:var(--sp-3);border-top:1.5px solid var(--nevoa);font-size:var(--fs-xs);color:var(--ameixa-media);">
+          <div style="padding-top:var(--sp-3);border-top: 1.5px solid var(--linha);font-size:var(--fs-xs);color: var(--tinta-2);">
             <span id="sim-contagens"></span>
           </div>
         </aside>

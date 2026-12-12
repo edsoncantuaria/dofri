@@ -1,4 +1,4 @@
-/* Sineta — toast, modal próprio (alertdialog) e popover ⓘ acessível */
+/* Bazex — toast, modal próprio (alertdialog) e popover ⓘ acessível */
 (function (global) {
   const S = (global.SINETA = global.SINETA || {});
   const { ico, esc } = S;
@@ -14,7 +14,7 @@
     }
     const el = document.createElement('div');
     el.className = 'toast' + (tipo === 'erro' ? ' toast-erro' : '');
-    el.innerHTML = `${ico(tipo === 'erro' ? 'alert' : 'sineta')}<span>${esc(mensagem)}</span>`;
+    el.innerHTML = `${ico(tipo === 'erro' ? 'alert' : 'check')}<span>${esc(mensagem)}</span>`;
     pilha.appendChild(el);
     setTimeout(() => {
       el.style.opacity = '0';
@@ -86,7 +86,7 @@
       const fundo = abrirModal({
         titulo,
         alerta: true,
-        corpoHtml: `<p style="font-size:var(--fs-sm);color:var(--ameixa-media);">${esc(texto)}</p>`,
+        corpoHtml: `<p style="font-size:var(--fs-sm);color: var(--tinta-2);">${esc(texto)}</p>`,
         acoesHtml: `<button type="button" class="btn ${perigo ? 'btn-perigo' : 'btn-escuro'} btn-sm" data-confirmar>${esc(rotulo)}</button><button type="button" class="btn btn-secundario btn-sm" data-modal-fechar>Cancelar</button>`,
       });
       let decidido = false;

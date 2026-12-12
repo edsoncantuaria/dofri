@@ -11,7 +11,7 @@
 
 .sidebar {
   background: var(--ameixa);
-  color: var(--giz);
+  color: var(--tinta);
   padding: var(--sp-6) var(--sp-4);
   display: flex;
   flex-direction: column;
@@ -19,7 +19,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
-  overflow-y: auto;
+  overflow-y: auto; border-right: 1px solid var(--superficie);
 }
 
 .marca {
@@ -36,7 +36,7 @@
 .marca-badge {
   width: 38px;
   height: 38px;
-  border-radius: 14px 14px 14px 5px;
+  border-radius: 11px 11px 11px 3px;
   background: var(--lima);
   color: var(--ameixa);
   display: grid;
@@ -46,14 +46,14 @@
 
 .sidebar-negocio {
   padding: var(--sp-3) var(--sp-4);
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--realce);
   border-radius: var(--radius-card);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
-.sidebar-negocio-nome { font-weight: 600; font-size: var(--fs-sm); color: var(--branco); }
-.sidebar-negocio-meta { font-size: var(--fs-xs); color: var(--ameixa-clara); }
+.sidebar-negocio-nome { font-weight: 600; font-size: var(--fs-sm); color: var(--tinta); }
+.sidebar-negocio-meta { font-size: var(--fs-xs); color: var(--tinta-2); }
 
 .nav-lista {
   list-style: none;
@@ -72,16 +72,16 @@
   padding: 10px 14px;
   border-radius: var(--radius-btn);
   text-decoration: none;
-  color: var(--ameixa-clara);
+  color: var(--tinta-2);
   font-size: var(--fs-sm);
   font-weight: 500;
   transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .nav-link-esq { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.nav-link:hover { background: var(--ameixa-hover); color: var(--branco); }
+.nav-link:hover { background: var(--realce); color: var(--tinta); }
 .nav-link.ativo {
-  background: var(--nav-ativo);
-  color: var(--branco);
+  background: var(--superficie);
+  color: var(--tinta);
   font-weight: 700;
 }
 .nav-contador {
@@ -89,7 +89,7 @@
   height: 22px;
   padding: 0 7px;
   border-radius: 999px;
-  background: var(--lavanda);
+  background: var(--selecao);
   color: var(--ameixa);
   font-size: 0.75rem;
   font-weight: 700;
@@ -98,7 +98,7 @@
   font-variant-numeric: tabular-nums;
 }
 .nav-link.ativo .nav-contador {
-  background: var(--branco);
+  background: var(--lima);
   color: var(--ameixa);
 }
 
@@ -114,7 +114,7 @@
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--ameixa-clara);
+  color: var(--tinta-2);
   opacity: .8;
   padding: 0 14px 4px;
 }
@@ -138,7 +138,7 @@
   margin-bottom: var(--sp-6);
 }
 .pagina-topo-esq { display: flex; flex-direction: column; gap: 6px; max-width: 65ch; }
-.pagina-apoio { color: var(--ameixa-media); font-size: var(--fs-base); }
+.pagina-apoio { color: var(--tinta-2); font-size: var(--fs-base); }
 .pagina-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
 
 /* Mobile header & bottom bar próprios */
@@ -174,26 +174,26 @@
   white-space: pre-line;
 }
 .msg-cliente .balao {
-  background: var(--branco);
-  border: 1.5px solid var(--borda-balao);
+  background: var(--superficie);
+  border: 1.5px solid var(--superficie);
   border-radius: var(--radius-balao);
-  color: var(--ameixa);
+  color: var(--tinta);
 }
 .msg-bot .balao {
-  background: var(--ameixa);
-  color: var(--giz);
+  background: var(--selecao);
+  color: var(--ameixa);
   border-radius: var(--radius-balao-dir);
 }
 /* Equipe: tom um degrau acima da Bia (ameixa-média), nunca a ameixa escura */
 .msg-humano .balao {
-  background: var(--ameixa-media);
-  color: var(--branco);
+  background: var(--tinta-2);
+  color: var(--ameixa);
   border-radius: var(--radius-balao-dir);
 }
 .msg-nota .balao {
-  background: var(--atencao-fundo);
-  border: 1.5px dashed var(--atencao);
-  color: var(--ameixa);
+  background: var(--realce);
+  border: 1.5px dashed var(--aguardando);
+  color: var(--tinta);
   border-radius: var(--radius-card);
   font-size: var(--fs-xs);
 }
@@ -204,9 +204,9 @@
   align-items: center;
   gap: 8px;
   font-size: var(--fs-xs);
-  color: var(--ameixa-media);
+  color: var(--tinta-2);
 }
-.msg-autor { font-weight: 600; color: var(--ameixa); }
+.msg-autor { font-weight: 600; color: var(--tinta); }
 
 /* Fonte + confiança numa linha só, discreta: "✓ Fonte: Preços de banho por porte" */
 .chip-fonte {
@@ -217,7 +217,7 @@
   border: 0;
   border-bottom: 1.5px solid transparent;
   background: none;
-  color: var(--sucesso);
+  color: var(--respondido);
   font-size: var(--fs-xs);
   font-weight: 600;
   cursor: pointer;
@@ -226,14 +226,14 @@
 }
 .chip-fonte:hover { border-bottom-color: currentColor; }
 .chip-fonte .ico { width: 14px; height: 14px; }
-.linha-duvida { display: inline-flex; align-items: center; gap: 5px; color: var(--atencao-forte); font-weight: 600; }
+.linha-duvida { display: inline-flex; align-items: center; gap: 5px; color: var(--aguardando); font-weight: 600; }
 .linha-duvida .ico { width: 14px; height: 14px; }
-.balao-anexo { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .28); font-size: var(--fs-xs); font-weight: 600; }
+.balao-anexo { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(42, 21, 48, .3); font-size: var(--fs-xs); font-weight: 600; }
 
 .resumo-sineta {
-  background: var(--lavanda);
-  color: var(--ameixa);
-  border: 1.5px solid var(--lavanda-borda);
+  background: var(--realce);
+  color: var(--tinta);
+  border: 1.5px solid var(--linha);
   border-radius: var(--radius-card);
   padding: var(--sp-5);
   display: flex;
@@ -253,10 +253,10 @@
   display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0; margin: 0;
   background: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; color: inherit; text-align: left;
 }
-.resumo-toggle .ico:last-child { transition: transform var(--dur-base) var(--ease-out); color: var(--ameixa-media); }
+.resumo-toggle .ico:last-child { transition: transform var(--dur-base) var(--ease-out); color: var(--tinta-2); }
 .resumo-toggle[aria-expanded="false"] .ico:last-child { transform: rotate(-90deg); }
 .resumo-corpo-in { display: flex; flex-direction: column; gap: var(--sp-3); padding-top: var(--sp-3); }
-.resumo-sineta-motivo { font-family: var(--font-ui); font-weight: 500; font-size: var(--fs-xs); color: var(--ameixa-media); }
+.resumo-sineta-motivo { font-family: var(--font-ui); font-weight: 500; font-size: var(--fs-xs); color: var(--tinta-2); }
 .resumo-sineta ul {
   margin: 0;
   padding-left: 18px;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Configurar assistente — Sineta</title>
+  <title>Configurar assistente — Bazex</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/sineta.css">
   <link rel="stylesheet" href="/css/telas/assistente.css">
@@ -17,7 +17,7 @@
       <div class="pagina-topo">
         <div class="pagina-topo-esq">
           <h1>A <span data-assistente-nome>Bia</span></h1>
-          <p class="pagina-apoio">Escolha o nome, o tom de voz, o horário e as regras exatas para tocar a sineta.</p>
+          <p class="pagina-apoio">Escolha o nome, o tom de voz, o horário e as regras exatas para chamar você.</p>
         </div>
         <div class="pagina-acoes">
           <button type="button" class="btn btn-primario" id="btn-salvar-assistente">Salvar alterações</button>
@@ -31,7 +31,7 @@
             <div class="campo">
               <label for="ass-nome">Nome da assistente</label>
               <input id="ass-nome" class="input" type="text" required>
-              <span class="campo-ajuda">Ao salvar, o novo nome atualiza todas as telas da Sineta.</span>
+              <span class="campo-ajuda">Ao salvar, o novo nome atualiza todas as telas do Bazex.</span>
             </div>
             <div class="campo">
               <label for="ass-negocio">Nome do negócio</label>
@@ -48,8 +48,8 @@
             </div>
           </div>
 
-          <div style="padding:var(--sp-4);background:var(--giz);border-radius:var(--radius-card);">
-            <div style="font-size:var(--fs-xs);color:var(--ameixa-media);font-weight:600;margin-bottom:8px;">Prévia ao vivo</div>
+          <div style="padding:var(--sp-4);background: var(--ameixa);border-radius:var(--radius-card);">
+            <div style="font-size:var(--fs-xs);color: var(--tinta-2);font-weight:600;margin-bottom:8px;">Prévia ao vivo</div>
             <div class="msg msg-bot" style="max-width:100%;">
               <div class="balao" id="previa-tom-texto"></div>
             </div>
@@ -87,9 +87,9 @@
 
         <section class="card" style="display:flex;flex-direction:column;gap:var(--sp-5);">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <h2>Regras da sineta</h2>
-            <button type="button" class="btn-info" aria-expanded="false" aria-label="Sobre as regras da sineta"
-              data-info-titulo="Quando a sineta toca"
+            <h2>Regras de chamado</h2>
+            <button type="button" class="btn-info" aria-expanded="false" aria-label="Sobre as regras de chamado"
+              data-info-titulo="Quando a assistente chama você"
               data-info="Sempre que uma dessas condições acontecer, a assistente pausa na conversa, envia um resumo para o painel e avisa a equipe no WhatsApp, se houver número configurado.">i</button>
           </div>
 
@@ -110,32 +110,32 @@
                 <span class="switch-trilha"></span>
                 <span>Orçamento acima do valor ao lado</span>
               </label>
-              <p class="regra-fixa"><i class="regra-ponto" aria-hidden="true"></i><span>Sempre toca a sineta quando a pergunta não tem resposta aprovada. Não é opcional: é o que impede a <span data-assistente-nome>Bia</span> de inventar.</span></p>
+              <p class="regra-fixa"><i class="regra-ponto" aria-hidden="true"></i><span>Sempre chama a equipe quando a pergunta não tem resposta aprovada. Não é opcional: é o que impede a <span data-assistente-nome>Bia</span> de inventar.</span></p>
               <p class="regra-fixa"><i class="regra-ponto" aria-hidden="true"></i><span>A <span data-assistente-nome>Bia</span> só informa preço que está nas respostas aprovadas.</span></p>
             </div>
 
             <div style="display:flex;flex-direction:column;gap:var(--sp-4);">
               <div class="campo">
-                <label for="r-valor">Tocar sineta quando orçamento passar de (R$)</label>
+                <label for="r-valor">Chamar quando o orçamento passar de (R$)</label>
                 <input id="r-valor" class="input num" type="number" min="50" step="10">
               </div>
               <div class="campo">
-                <label for="r-palavras">Palavras-chave que tocam a sineta</label>
+                <label for="r-palavras">Palavras-chave que chamam a equipe</label>
                 <input id="r-palavras" class="input" type="text" placeholder="reclamação, errado, cancelar">
               </div>
             </div>
           </div>
 
-          <div class="grid-2" style="padding-top:var(--sp-4);border-top:1.5px solid var(--nevoa);">
+          <div class="grid-2" style="padding-top:var(--sp-4);border-top: 1.5px solid var(--linha);">
             <div class="campo">
-              <label for="dest-resp">Quem recebe a sineta</label>
+              <label for="dest-resp">Quem é chamado</label>
               <input id="dest-resp" class="input" type="text" maxlength="60" autocomplete="off">
-              <span class="campo-ajuda">Aparece no aviso ao cliente: “já toquei a sineta para …”.</span>
+              <span class="campo-ajuda">Aparece no aviso ao cliente: “já chamei …”.</span>
             </div>
             <div class="campo">
               <label for="dest-wa">WhatsApp da equipe</label>
               <input id="dest-wa" class="input num" type="text" inputmode="tel" placeholder="+55 21 90000-0000">
-              <span class="campo-ajuda">Receba um resumo a cada sineta. Vazio = só no painel.</span>
+              <span class="campo-ajuda">Receba um resumo a cada chamado. Vazio = só no painel.</span>
             </div>
           </div>
         </section>

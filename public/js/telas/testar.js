@@ -1,4 +1,4 @@
-/* Sineta — Testar a assistente: chat de teste real, passa pelo mesmo motor do WhatsApp e não envia nada */
+/* Bazex — Testar a assistente: chat de teste real, passa pelo mesmo motor do WhatsApp e não envia nada */
 (function () {
   const S = window.SINETA;
   const { esc, api } = S;
@@ -16,7 +16,7 @@
   }
 
   function filaVazia() {
-    filaEl.innerHTML = '<p data-fila-vazia style="font-size:var(--fs-xs);color:var(--ameixa-media);">Nenhuma sineta tocada nesta conversa de teste.</p>';
+    filaEl.innerHTML = '<p data-fila-vazia style="font-size:var(--fs-xs);color: var(--tinta-2);">Nenhum chamado nesta conversa de teste.</p>';
   }
 
   function cartaoNaFila(pergunta, motivo) {
@@ -27,7 +27,7 @@
     cartao.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <strong>Cliente (teste)</strong>
-        <span class="chip chip-alerta badge-sineta tocou">${S.ico('sinetaOndas')}<span>Sineta · agora</span></span>
+        <span class="chip chip-alerta badge-sineta tocou">${S.ico('sinetaOndas')}<span>Aguardando · agora</span></span>
       </div>
       <p>${esc(pergunta)}</p>
       <span class="fila-motivo">${esc(motivo)}</span>`;
@@ -48,7 +48,7 @@
     const perguntas = estado.respostas.slice(0, 3).map(r => ({ texto: r.titulo, fora: false }));
     perguntas.push({ texto: FORA_DA_BASE, fora: true });
     $('prontas-lista').innerHTML = perguntas.map(p => `
-      <button type="button" class="btn-pronta" data-pergunta="${esc(p.texto)}" ${p.fora ? 'style="border-style:dashed;border-color:var(--ameixa-media);"' : ''}>
+      <button type="button" class="btn-pronta" data-pergunta="${esc(p.texto)}" ${p.fora ? 'style="border-style:dashed;border-color: var(--tinta-2);"' : ''}>
         ${esc(p.texto)}${p.fora ? '<span class="chip chip-atencao" style="margin-top:6px;">Provavelmente sem resposta na base</span>' : ''}
       </button>`).join('');
     $('prontas-lista').querySelectorAll('[data-pergunta]').forEach(b => b.addEventListener('click', () => enviar(b.dataset.pergunta)));
@@ -64,7 +64,7 @@
     if (!r) return;
     S.abrirModal({
       titulo: r.titulo,
-      corpoHtml: `<p style="font-size:var(--fs-sm);color:var(--ameixa-media);margin-bottom:10px;">Tema: <strong>${esc(r.tema)}</strong></p><div class="md-previa">${S.mdHtml(r.markdown)}</div>`,
+      corpoHtml: `<p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:10px;">Tema: <strong>${esc(r.tema)}</strong></p><div class="md-previa">${S.mdHtml(r.markdown)}</div>`,
       acoesHtml: '<a class="btn btn-escuro btn-sm" href="respostas.html">Editar resposta</a><button type="button" class="btn btn-secundario btn-sm" data-modal-fechar>Fechar</button>',
     });
   }
@@ -86,7 +86,7 @@
         S.tocarSinetaAnimacao($('sim-ico-sineta'));
         S.tocarSinetaAnimacao(boxMsgs.lastElementChild.querySelector('.sineta-ico'));
         cartaoNaFila(q, res.motivo);
-        S.toast('A sineta tocou! Numa conversa real, a equipe seria avisada agora.');
+        S.toast('Chamado! Numa conversa real, a equipe seria avisada agora.');
       } else {
         el.innerHTML = S.msgHtml({ autor: 'bot', hora: 'agora', texto: res.resposta, fonteId: res.fonte && res.fonte.id, fonteTitulo: res.fonte && res.fonte.titulo, confianca: 'certeza' }, ctx());
         boxMsgs.appendChild(el.firstElementChild);

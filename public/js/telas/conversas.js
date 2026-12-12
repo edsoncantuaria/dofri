@@ -1,4 +1,4 @@
-/* Sineta — Conversas: fila ativa, busca no servidor, período, resolvidas e painel lateral */
+/* Bazex — Conversas: fila ativa, busca no servidor, período, resolvidas e painel lateral */
 (function () {
   const S = window.SINETA;
   const { esc, api } = S;
@@ -22,7 +22,7 @@
     const r = await api.get(`/relatorios?periodo=${estado.periodo}`);
     document.getElementById('kpi-periodo').textContent = r.periodoLabel;
     document.getElementById('kpi-total').textContent = r.totalConversas;
-    document.getElementById('kpi-bot-detalhe').textContent = `${S.rotulo(r.totalConversas, 'conversa', 'conversas')} · ${r.totalBot} pela ${estado.bot} + ${S.plural(r.totalSineta, 'sineta', 'sinetas')}`;
+    document.getElementById('kpi-bot-detalhe').textContent = `${S.rotulo(r.totalConversas, 'conversa', 'conversas')} · ${r.totalBot} pela ${estado.bot} + ${S.plural(r.totalSineta, 'chamado', 'chamados')}`;
     document.getElementById('kpi-taxa').textContent = `${r.taxaBot}%`;
     document.getElementById('kpi-lacunas').textContent = r.lacunasAbertas;
     document.getElementById('kpi-lacunas-rot').textContent = S.rotulo(r.lacunasAbertas, 'lacuna aberta', 'lacunas abertas');
@@ -33,7 +33,7 @@
     const ativas = conta('sineta') + conta('bot') + conta('comigo');
     const abas = [
       { id: 'ativas', label: 'Todas', n: ativas },
-      { id: 'sineta', label: 'Sineta', n: conta('sineta') },
+      { id: 'sineta', label: 'Aguardando', n: conta('sineta') },
       { id: 'bot', label: `Com a ${estado.bot}`, n: conta('bot') },
       { id: 'comigo', label: 'Comigo', n: conta('comigo') },
     ];
@@ -73,9 +73,9 @@
   }
 
   function vazioHtml() {
-    if (estado.q) return `<div class="card"><h3 style="margin-bottom:6px;">Nenhuma conversa encontrada</h3><p style="font-size:var(--fs-sm);color:var(--ameixa-media);">Nada com “${esc(estado.q)}” no nome, telefone ou pet. Confira a grafia ou limpe a busca.</p></div>`;
-    if (estado.resolvidas) return '<div class="card"><h3 style="margin-bottom:6px;">Nenhuma conversa resolvida neste período</h3><p style="font-size:var(--fs-sm);color:var(--ameixa-media);">Escolha um período maior para ver as resolvidas anteriores.</p></div>';
-    return `<div class="card"><h3 style="margin-bottom:6px;">Fila vazia</h3><p style="font-size:var(--fs-sm);color:var(--ameixa-media);margin-bottom:14px;">Nenhuma conversa ativa agora. Quando um cliente escrever no WhatsApp, ela aparece aqui. Para ver o fluxo funcionando, faça um teste.</p><a class="btn btn-secundario btn-sm" href="testar.html">Testar a ${esc(estado.bot)}</a></div>`;
+    if (estado.q) return `<div class="card"><h3 style="margin-bottom:6px;">Nenhuma conversa encontrada</h3><p style="font-size:var(--fs-sm);color: var(--tinta-2);">Nada com “${esc(estado.q)}” no nome, telefone ou pet. Confira a grafia ou limpe a busca.</p></div>`;
+    if (estado.resolvidas) return '<div class="card"><h3 style="margin-bottom:6px;">Nenhuma conversa resolvida neste período</h3><p style="font-size:var(--fs-sm);color: var(--tinta-2);">Escolha um período maior para ver as resolvidas anteriores.</p></div>';
+    return `<div class="card"><h3 style="margin-bottom:6px;">Fila vazia</h3><p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:14px;">Nenhuma conversa ativa agora. Quando um cliente escrever no WhatsApp, ela aparece aqui. Para ver o fluxo funcionando, faça um teste.</p><a class="btn btn-secundario btn-sm" href="testar.html">Testar a ${esc(estado.bot)}</a></div>`;
   }
 
   function renderLista(entrada) {
@@ -109,7 +109,7 @@
   async function renderPainel() {
     const painel = document.getElementById('painel-lateral');
     if (!desktop()) return;
-    if (!estado.selecionadaId) { painel.innerHTML = '<div style="padding:24px;color:var(--ameixa-media);">Selecione uma conversa para ver o histórico.</div>'; return; }
+    if (!estado.selecionadaId) { painel.innerHTML = '<div style="padding:24px;color: var(--tinta-2);">Selecione uma conversa para ver o histórico.</div>'; return; }
     const id = estado.selecionadaId;
     const { conversa: c } = await api.get(`/conversas/${encodeURIComponent(id)}`);
     if (id !== estado.selecionadaId) return;
@@ -117,7 +117,7 @@
       <div class="painel-topo">
         <div class="painel-topo-info">
           <div class="painel-topo-nome"><h3>${esc(c.cliente)}</h3>${S.chipStatus(c, estado.bot, estado.trocaId === c.id)}</div>
-          <div style="font-size:var(--fs-xs);color:var(--ameixa-media);margin-top:2px;">${esc(c.pet || c.telefone)}</div>
+          <div style="font-size:var(--fs-xs);color: var(--tinta-2);margin-top:2px;">${esc(c.pet || c.telefone)}</div>
         </div>
         <div class="painel-topo-acoes">${A.acoesTopoHtml(c, `conversa.html?id=${encodeURIComponent(c.id)}`)}</div>
       </div>

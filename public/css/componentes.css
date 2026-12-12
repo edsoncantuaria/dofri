@@ -33,41 +33,41 @@
 }
 
 .btn-secundario {
-  background: var(--branco);
-  color: var(--ameixa);
-  border-color: var(--ameixa);
+  background: transparent;
+  color: var(--tinta);
+  border-color: var(--linha-forte);
 }
 .btn-secundario:hover:not(:disabled) {
-  background: var(--nevoa);
+  background: var(--realce);
   transform: translateY(-1px);
 }
 
 .btn-suave {
   background: transparent;
-  color: var(--ameixa);
-  border-color: var(--ameixa-suave);
+  color: var(--tinta);
+  border-color: var(--linha-forte);
 }
-.btn-suave:hover:not(:disabled) { background: var(--branco); border-color: var(--ameixa-media); transform: translateY(-1px); }
+.btn-suave:hover:not(:disabled) { background: var(--realce); border-color: var(--tinta-2); transform: translateY(-1px); }
 
 .btn-escuro {
-  background: var(--ameixa);
-  color: var(--branco);
-  border-color: var(--ameixa);
+  background: var(--selecao);
+  color: var(--ameixa);
+  border-color: var(--selecao);
 }
 .btn-escuro:hover:not(:disabled) {
-  background: var(--ameixa-hover);
+  background: var(--tinta);
   transform: translateY(-1px);
 }
 
 .btn-claro {
-  background: var(--giz);
+  background: var(--selecao);
   color: var(--ameixa);
-  border-color: var(--giz);
+  border-color: var(--selecao);
 }
-.btn-claro:hover:not(:disabled) { background: var(--branco); transform: translateY(-1px); }
+.btn-claro:hover:not(:disabled) { background: var(--tinta); transform: translateY(-1px); }
 .btn-contorno-claro {
   background: transparent;
-  color: var(--giz);
+  color: var(--tinta);
   border-color: rgba(247, 247, 244, 0.45);
 }
 .btn-contorno-claro:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
@@ -77,7 +77,7 @@
 .btn-icone[data-dica]::after {
   content: attr(data-dica);
   position: absolute; top: calc(100% + 6px); right: 0;
-  background: var(--ameixa); color: var(--giz);
+  background: var(--selecao); color: var(--ameixa);
   font-size: var(--fs-xs); font-weight: 600; white-space: nowrap;
   padding: 5px 10px; border-radius: var(--radius-sm);
   opacity: 0; transform: translateY(-3px); pointer-events: none;
@@ -90,7 +90,7 @@
 .link-acao {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 44px; font-size: var(--fs-sm); font-weight: 600;
-  color: var(--ameixa); text-decoration: none;
+  color: var(--tinta); text-decoration: none;
   border: 0; border-bottom: 1.5px solid transparent; align-self: flex-start;
   background: none; padding: 0; cursor: pointer; font-family: inherit;
 }
@@ -98,18 +98,18 @@
 
 .btn-fantasma {
   background: transparent;
-  color: var(--ameixa);
+  color: var(--tinta);
   border-color: transparent;
   padding-inline: 12px;
 }
 .btn-fantasma:hover:not(:disabled) {
-  background: var(--nevoa);
+  background: var(--realce);
 }
 
 .btn-perigo {
-  background: var(--erro);
-  color: var(--branco);
-  border-color: var(--erro);
+  background: var(--falha);
+  color: var(--ameixa);
+  border-color: var(--falha);
 }
 .btn-perigo:hover:not(:disabled) {
   opacity: 0.92;
@@ -117,12 +117,12 @@
 }
 
 .btn-perigo-contorno {
-  background: var(--branco);
-  color: var(--erro);
-  border-color: var(--erro);
+  background: var(--ameixa);
+  color: var(--falha);
+  border-color: var(--falha);
 }
 .btn-perigo-contorno:hover:not(:disabled) {
-  background: var(--erro-fundo);
+  background: var(--realce);
 }
 
 .btn-sm { min-height: 36px; padding: 6px 14px; font-size: var(--fs-xs); }
@@ -133,19 +133,19 @@
    Cartões, Chips, Badges e Campos
    ========================================================================== */
 .card {
-  background: var(--branco);
-  border: 1.5px solid var(--nevoa);
+  background: var(--superficie);
+  border: 1.5px solid var(--linha);
   border-radius: var(--radius-card);
   padding: var(--sp-6);
 }
 .card-escuro {
   background: var(--ameixa);
-  color: var(--giz);
-  border-color: var(--ameixa);
+  color: var(--tinta);
+  border-color: var(--tinta-2);
 }
 .card-destaque {
-  border-color: var(--ameixa);
-  background: var(--branco);
+  border-color: var(--lima);
+  background: var(--superficie);
 }
 
 .chip {
@@ -157,19 +157,19 @@
   font-size: var(--fs-xs);
   font-weight: 600;
   line-height: 1.3;
-  background: var(--nevoa);
-  color: var(--ameixa);
+  background: var(--realce);
+  color: var(--tinta);
 }
 .chip-alerta {
-  background: var(--alerta-fundo); color: var(--alerta-texto);
-  border: 1px solid var(--alerta-borda); padding-block: 3px;
+  background: var(--aguardando); color: var(--ameixa);
+  border: 1px solid var(--aguardando); padding-block: 3px;
 }
-.chip-alerta .ico, .chip-alerta .sineta-ico { color: var(--alerta-borda); }
-.chip-suave { background: var(--lavanda); color: var(--ameixa); border: 1px solid var(--lavanda-borda); }
-.chip-ameixa { background: var(--ameixa); color: var(--branco); }
-.chip-sucesso { background: var(--sucesso-fundo); color: var(--sucesso); }
-.chip-atencao { background: var(--alerta-fundo); color: var(--alerta-texto); }
-.chip-erro { background: var(--erro-fundo); color: var(--erro); }
+.chip-alerta .ico, .chip-alerta .sineta-ico { color: var(--ameixa); }
+.chip-suave { background: var(--realce); color: var(--tinta); border: 1px solid var(--linha); }
+.chip-ameixa { background: var(--selecao); color: var(--ameixa); }
+.chip-sucesso { background: var(--respondido); color: var(--ameixa); }
+.chip-atencao { background: var(--aguardando); color: var(--ameixa); }
+.chip-erro { background: var(--falha); color: var(--ameixa); }
 
 .selo-demo {
   display: inline-flex;
@@ -181,28 +181,28 @@
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  background: rgba(90, 63, 94, .10);
-  color: var(--ameixa-media);
+  background: var(--realce);
+  color: var(--tinta-2);
 }
-.sidebar .selo-demo, .mobile-topo .selo-demo, .sim-topo .selo-demo, .palco-topo .selo-demo { background: rgba(255, 255, 255, .12); color: var(--ameixa-clara); }
+.sidebar .selo-demo, .mobile-topo .selo-demo, .sim-topo .selo-demo, .palco-topo .selo-demo { background: var(--ameixa); color: var(--tinta-2); }
 
 /* Selo de frequência: o tom e o peso crescem com a contagem (1 < 2 < 3+) */
-.freq { font-weight: 600; color: var(--alerta-texto); border: 1px solid transparent; }
-.freq-1 { background: var(--alerta-1); border-color: #F5D9BC; }
-.freq-2 { background: var(--alerta-2); border-color: #F2B77E; font-weight: 700; }
-.freq-3 { background: var(--alerta-3); border-color: var(--alerta-borda); font-weight: 700; padding-inline: 14px; }
+.freq { font-weight: 600; color: var(--tinta); border: 1px solid transparent; }
+.freq-1 { background: var(--ameixa); border-color: var(--aguardando); }
+.freq-2 { background: var(--ameixa); font-weight: 700; border: 2px solid var(--aguardando); }
+.freq-3 { background: var(--aguardando); border-color: var(--aguardando); font-weight: 700; padding-inline: 14px; color: var(--ameixa); }
 
 /* Chip de confiança dentro da pílula (status + ícone, nunca rótulo solto) */
 .chip-conf { gap: 5px; padding: 2px 10px 2px 8px; }
 .chip-conf .ico { width: 14px; height: 14px; }
-.chip-interno { background: var(--branco); border: 1px solid var(--lavanda-borda); color: var(--ameixa-media); }
+.chip-interno { background: var(--ameixa); border: 1px solid var(--linha); color: var(--tinta-2); }
 
 /* Campos de formulário */
 .campo { display: flex; flex-direction: column; gap: 6px; }
 .campo label {
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--ameixa);
+  color: var(--tinta);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -211,15 +211,15 @@
   width: 100%;
   min-height: 44px;
   padding: 10px 14px;
-  background: var(--branco);
-  border: 1.5px solid var(--nevoa-forte);
+  background: var(--ameixa);
+  border: 1.5px solid var(--linha-forte);
   border-radius: var(--radius-input);
   font-size: var(--fs-base);
-  color: var(--ameixa);
+  color: var(--tinta);
   transition: border-color var(--dur-fast) var(--ease-out);
 }
 .input:focus, .select:focus, .textarea:focus {
-  border-color: var(--ameixa);
+  border-color: var(--lima);
   outline: 2.5px solid var(--lima);
   outline-offset: 0;
 }
@@ -228,22 +228,22 @@
   -webkit-appearance: none;
   padding-right: 44px;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232A1530' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F8F4FA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
   background-size: 16px 16px;
 }
-.select:hover { border-color: var(--ameixa-media); }
+.select:hover { border-color: var(--tinta-2); }
 .select:disabled { opacity: .5; cursor: not-allowed; }
 .input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .input[type=number]::-webkit-inner-spin-button, .input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-.input::placeholder, .textarea::placeholder { color: var(--ameixa-media); opacity: .8; }
-.input:hover:not(:focus), .textarea:hover:not(:focus) { border-color: var(--ameixa-media); }
+.input::placeholder, .textarea::placeholder { color: var(--tinta-2); opacity: .8; }
+.input:hover:not(:focus), .textarea:hover:not(:focus) { border-color: var(--tinta-2); }
 .textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
-.campo-ajuda { font-size: var(--fs-xs); color: var(--ameixa-media); }
-.campo-erro { font-size: var(--fs-xs); color: var(--erro); font-weight: 600; }
-.input.invalido { border-color: var(--erro); background: var(--erro-fundo); }
+.campo-ajuda { font-size: var(--fs-xs); color: var(--tinta-2); }
+.campo-erro { font-size: var(--fs-xs); color: var(--ameixa); font-weight: 600; background: var(--falha); padding: 6px 10px; border-radius: var(--radius-sm); }
+.input.invalido { border-color: var(--falha); background: var(--ameixa); }
 
 /* Switch acessível */
 .switch {
@@ -261,8 +261,8 @@
   width: 46px;
   height: 26px;
   border-radius: 999px;
-  background: var(--nevoa);
-  border: 1.5px solid var(--nevoa-forte);
+  background: var(--ameixa);
+  border: 1.5px solid var(--linha-forte);
   position: relative;
   flex-shrink: 0;
   transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
@@ -275,19 +275,31 @@
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  background: var(--ameixa);
+  background: var(--tinta-2);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 .switch input:checked + .switch-trilha {
-  background: var(--ameixa-media);
-  border-color: var(--ameixa-media);
+  background: var(--lima);
+  border-color: var(--lima);
 }
 .switch input:checked + .switch-trilha::after {
-  background: var(--branco);
+  background: var(--ameixa);
   transform: translateX(20px);
 }
 .switch input:focus-visible + .switch-trilha {
-  outline: 2.5px solid var(--ameixa);
+  outline: 2.5px solid var(--lima);
   outline-offset: 2px;
 }
 
+
+/* Trio semântico nunca depende só da cor: chip sem ícone próprio ganha o do estado */
+.chip-sucesso, .chip-atencao, .chip-erro { align-items: center; }
+.chip-sucesso:not(:has(.ico))::before, .chip-atencao:not(:has(.ico))::before, .chip-erro:not(:has(.ico))::before, .chip-alerta:not(:has(.ico))::before,
+.campo-erro::before {
+  content: ''; display: inline-block; flex: none; width: 13px; height: 13px; background: currentColor; vertical-align: -2px;
+  -webkit-mask: var(--mascara) center / contain no-repeat; mask: var(--mascara) center / contain no-repeat;
+}
+.campo-erro::before { margin-right: 6px; }
+.chip-sucesso { --mascara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.chip-atencao, .chip-alerta { --mascara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E"); }
+.chip-erro, .campo-erro { --mascara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 3 20h18L12 4ZM12 10v4M12 17h.01'/%3E%3C/svg%3E"); }

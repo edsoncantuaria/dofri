@@ -1,4 +1,4 @@
-/* Sineta — cliente da API JSON do Worker. Sessão expirada (401) volta para o login. */
+/* Bazex — cliente da API JSON do Worker. Sessão expirada (401) volta para o login. */
 (function (global) {
   const S = (global.SINETA = global.SINETA || {});
 

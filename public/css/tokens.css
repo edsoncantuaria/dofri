@@ -1,49 +1,30 @@
 @import url('./fonts.css');
 
 /* ==========================================================================
-   Sineta — Design System & Tokens
-   Ponto de vista: "O bot do meu negócio responde o que eu aprovei e toca a sineta quando não sabe."
+   Bazex — Design System & Tokens
+   Ponto de vista: "O bot da minha loja responde o que eu aprovei e me chama quando precisa."
    Escala tipográfica modular: base 1rem (16px), ratio 1.25
    ========================================================================== */
 
 :root {
-  /* Paleta — campo de cor único, plano, sem gradiente */
-  --ameixa: #2A1530;
-  --ameixa-hover: #3B2042;
-  --ameixa-media: #5A3F5E;
-  --ameixa-clara: #D4C5D8;
-  --nevoa: #E9E3EA;
-  --nevoa-forte: #7A637E;
-  --giz: #F7F7F4;
-  --branco: #FFFFFF;
+  color-scheme: dark;
+
+  /* Paleta — o ameixa é o campo de todas as telas; a lima é a ação sobre ele, com tinta escura */
+  --ameixa: #2A1530;          /* campo dominante e tinta sobre preenchimentos claros */
+  --superficie: #5A3F5E;      /* cartões, barras, balão do cliente */
+  --realce: #3B2042;          /* hover, chips neutros, blocos internos */
   --lima: #D7F25C;
   --lima-hover: #C8E642;
-  --lavanda: #F3EEF6;          /* superfície "interna" (resumo da equipe), tinta clara da seleção */
-  --lavanda-borda: #D9CCE0;
-  --fundo-chat: #F1EFE9;       /* fundo da conversa: um degrau abaixo do giz para os balões brancos se destacarem */
-  --borda-balao: #DDD8CE;
+  --tinta: #F8F4FA;           /* texto principal */
+  --tinta-2: #D4C5D8;         /* texto secundário (AA sobre campo e superfície) */
+  --selecao: #E9DDEE;         /* estado selecionado e ação neutra cheia, com tinta ameixa */
+  --linha: #755878;           /* divisórias e bordas de cartão */
+  --linha-forte: #B59BB9;     /* borda de campo e de botão secundário (3:1) */
 
-  /* Cor semântica da Rodada 4
-     lima  = SÓ ação primária (uma por tela) e identidade (logo);
-     alerta = urgência da sineta (badge Sineta, espera, SLA, selo de frequência);
-     ameixa/lavanda = estado ativo e contadores neutros. */
-  --alerta-fundo: #FFEBD6;      /* fundo suave do badge/chip de alerta */
-  --alerta-texto: #7A3100;      /* texto escuro AA sobre o fundo suave */
-  --alerta-borda: #E8590C;      /* borda e ponto saturados (o "● 14 min" do SLA) */
-  --alerta-sobre-escuro: #FFA463; /* ícone/ponto de alerta sobre ameixa */
-  --alerta-1: #FFF3E6;          /* selo de frequência: 1 cliente */
-  --alerta-2: #FFE0BD;          /* 2 clientes */
-  --alerta-3: #FFC48F;          /* 3+ clientes */
-  --nav-ativo: #5A3F5E;         /* item ativo da sidebar e da barra inferior (sóbrio, nunca lima) */
-
-  /* Estados semânticos */
-  --sucesso: #1F7A4D;
-  --sucesso-fundo: #E7F4ED;
-  --atencao: #A35A00;
-  --atencao-forte: var(--alerta-texto);
-  --atencao-fundo: var(--alerta-fundo);
-  --erro: #B3261E;
-  --erro-fundo: #FCEBE9;
+  /* Trio semântico (sempre ícone + rótulo). Como preenchimento, leva tinta ameixa */
+  --respondido: #D7F25C;
+  --aguardando: #B79FD1;
+  --falha: #FF7A66;
 
   /* Tipografia — 2 famílias fixas, escala modular ratio 1.25 */
   --font-display: 'Familjen Grotesk', system-ui, -apple-system, sans-serif;
@@ -73,17 +54,14 @@
   --sp-24: 96px;
   --sp-32: 128px;
 
-  /* Forma — anatomia do balão (rabicho 6px) */
-  /* Canto reto (rabicho 6px) só nos balões de chat e no logo; botões, cartões e campos usam raio uniforme */
-  --radius-card: 18px;
-  --radius-card-dir: 18px;
-  --radius-btn: 999px;
-  --radius-balao: 20px 20px 20px 4px;      /* canto de origem do cliente: inferior-esquerdo */
-  --radius-balao-dir: 20px 20px 4px 20px;  /* canto de origem da Bia/equipe: inferior-direito */
-  --radius-chip: 999px;
-  --radius-input: 14px;
-  --radius-sm: 12px;      /* blocos internos (citações, prévias, código) */
-  --ameixa-suave: #9A869E; /* borda de botão secundário discreto (3,1:1 sobre giz) */
+  /* Forma — balão com rabicho: raio 16, canto de origem 4 (canto inferior de quem fala) */
+  --radius-card: 16px 16px 16px 4px;
+  --radius-btn: 16px 16px 16px 4px;
+  --radius-balao: 16px 16px 16px 4px;      /* cliente: rabicho inferior-esquerdo */
+  --radius-balao-dir: 16px 16px 4px 16px;  /* assistente/equipe: rabicho inferior-direito */
+  --radius-chip: 16px 16px 16px 4px;
+  --radius-input: 16px 16px 16px 4px;
+  --radius-sm: 12px 12px 12px 4px;         /* blocos internos (citações, prévias, código) */
 
   /* Movimento — só transform e opacity */
   --dur-press: 80ms;     /* hover/press de botões e cartões (< 100 ms) */
@@ -113,8 +91,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--giz);
-  color: var(--ameixa);
+  background: var(--ameixa);
+  color: var(--tinta);
   font-family: var(--font-ui);
   font-size: var(--fs-base);
   line-height: 1.55;
@@ -127,15 +105,8 @@ body {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--ameixa);
+  outline: 2.5px solid var(--lima);
   outline-offset: 2px;
-}
-
-.tema-escuro :focus-visible,
-.sidebar :focus-visible,
-.mobile-nav :focus-visible,
-.faixa-sineta :focus-visible {
-  outline-color: var(--lima);
 }
 
 h1, h2, h3, h4, .popover-titulo, .marca, .resumo-sineta-topo, .kpi-valor, .faixa-kpi-item strong {
@@ -158,11 +129,10 @@ a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 img, svg { display: block; max-width: 100%; }
 /* Barras de rolagem no tom do produto (nada de cinza nativo) */
-* { scrollbar-width: thin; scrollbar-color: var(--ameixa-clara) transparent; }
+* { scrollbar-width: thin; scrollbar-color: var(--superficie) transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: var(--ameixa-clara); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
-::-webkit-scrollbar-thumb:hover { background: var(--nevoa-forte); background-clip: content-box; }
-.sidebar { scrollbar-color: rgba(255, 255, 255, .24) transparent; }
+::-webkit-scrollbar-thumb { background: var(--superficie); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--linha); background-clip: content-box; }
 [hidden] { display: none !important; }
 
 .num { font-variant-numeric: tabular-nums; }

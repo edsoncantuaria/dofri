@@ -1,4 +1,4 @@
-/* Sineta — Começar: cadastro e onboarding em 4 passos, tudo salvo no D1 */
+/* Bazex — Começar: cadastro e onboarding em 4 passos, tudo salvo no D1 */
 (function () {
   const S = window.SINETA;
   const { api } = S;
@@ -134,7 +134,7 @@
   }
 
   async function iniciar() {
-    $('onb-logo').innerHTML = S.ico('sineta');
+    $('onb-logo').innerHTML = S.ico('marca');
     await carregarConta();
     document.querySelectorAll('[data-proximo]').forEach(b => b.addEventListener('click', () => ir(Number(b.dataset.proximo))));
     document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => ir(Number(b.dataset.step))));

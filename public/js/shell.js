@@ -1,4 +1,4 @@
-/* Sineta — shell do app: sidebar desktop, topo e barra inferior mobile, contadores da navegação */
+/* Bazex — shell do app: sidebar desktop, topo e barra inferior mobile, contadores da navegação */
 (function (global) {
   const S = (global.SINETA = global.SINETA || {});
   const { ico, esc, api, animarClasse } = S;
@@ -18,7 +18,7 @@
 
   function marcaHtml(href, mini) {
     return `<a class="marca" href="${href}"${mini ? ' style="font-size:1.25rem;"' : ''}>
-      <span class="marca-badge"${mini ? ' style="width:32px;height:32px;"' : ''}>${ico('sineta')}</span><span>Sineta</span></a>`;
+      <span class="marca-badge"${mini ? ' style="width:32px;height:32px;"' : ''}>${ico('marca')}</span><span>Bazex</span></a>`;
   }
 
   function linksHtml(itens, ativa, classe) {
@@ -41,7 +41,7 @@
       <nav aria-label="Menu principal"><ul class="nav-lista">${linksHtml(itens, ativa, 'nav-link')}</ul></nav>
       <div class="sidebar-rodape">
         <a class="nav-link nav-link-discreto ${ativa === 'estados' ? 'ativo' : ''}" href="estados.html"><span class="nav-link-esq">${ico('estados')}<span>Status do sistema</span></span></a>
-        <a class="nav-link nav-link-discreto" href="index.html"><span class="nav-link-esq">${ico('sineta')}<span>Página inicial</span></span></a>
+        <a class="nav-link nav-link-discreto" href="index.html"><span class="nav-link-esq">${ico('marca')}<span>Página inicial</span></span></a>
         <button type="button" class="nav-link nav-link-discreto nav-sair" data-sair><span class="nav-link-esq">${ico('arrow')}<span>Sair (${esc(s.usuario.nome)})</span></span></button>
       </div>`;
   }

@@ -1,4 +1,4 @@
-/* Sineta — conexão do WhatsApp: escolha do provedor (WAHA ou Meta Cloud API) e estado real de cada um */
+/* Bazex — conexão do WhatsApp: escolha do provedor (WAHA ou Meta Cloud API) e estado real de cada um */
 (function (global) {
   const S = (global.SINETA = global.SINETA || {});
   const { api, esc, toast } = S;
@@ -49,7 +49,7 @@
       </div>
       ${campoCopia('meta-webhook', 'URL do webhook na Meta', d.meta.webhook)}
       <p class="campo-ajuda">Assine o campo <code>messages</code> e use o mesmo token de verificação configurado como secret.</p>
-      <p class="campo-ajuda">O aviso da sineta para o número da equipe é texto livre: pela Meta, só chega se esse número escreveu para o seu nas últimas 24 horas.</p>
+      <p class="campo-ajuda">O aviso de chamado para o número da equipe é texto livre: pela Meta, só chega se esse número escreveu para o seu nas últimas 24 horas.</p>
       <div class="conexao-modelos" id="conexao-modelos"></div>
     </div>`;
   }

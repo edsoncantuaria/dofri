@@ -1,4 +1,4 @@
-/* Sineta — Relatórios: tudo calculado no servidor a partir dos eventos do período */
+/* Bazex — Relatórios: tudo calculado no servidor a partir dos eventos do período */
 (function () {
   const S = window.SINETA;
   const { api, esc } = S;
@@ -21,7 +21,7 @@
     alvo.innerHTML = diario.map((d, i) => {
       const altura = n => `${Math.round((n / maximo) * 100)}%`;
       const rotulo = !denso || i % 5 === 0 || i === diario.length - 1;
-      return `<div class="barra-col" title="${esc(d.dia)}: ${d.bot} pela assistente, ${d.sineta} sinetas">
+      return `<div class="barra-col" title="${esc(d.dia)}: ${d.bot} pela assistente, ${d.sineta} chamados">
         <span class="barra-total num">${denso ? '' : d.total}</span>
         <div class="barra-stack">
           ${d.sineta ? `<div class="barra-seg-sineta" style="height:${altura(d.sineta)}"></div>` : ''}
@@ -33,12 +33,12 @@
   }
 
   function linhasVazias(colunas, texto) {
-    return `<tr><td colspan="${colunas}" style="color:var(--ameixa-media);">${texto}</td></tr>`;
+    return `<tr><td colspan="${colunas}" style="color: var(--tinta-2);">${texto}</td></tr>`;
   }
 
   function render(r) {
     $('rel-total').textContent = r.totalConversas;
-    $('rel-sub').textContent = `${r.totalBot} pela ${S.nomeAssistente()} + ${r.totalSineta} ${r.totalSineta === 1 ? 'sineta' : 'sinetas'}`;
+    $('rel-sub').textContent = `${r.totalBot} pela ${S.nomeAssistente()} + ${r.totalSineta} ${r.totalSineta === 1 ? 'chamado' : 'chamados'}`;
     $('rel-bot').textContent = r.totalBot;
     $('rel-taxa').textContent = r.totalConversas ? `${r.taxaBot}% do total` : 'Sem conversas no período';
     $('rel-espera').innerHTML = duracao(r.tempoMedioAssumirSeg);
@@ -65,7 +65,7 @@
     const resposta = await fetch(`/api/relatorios.csv?periodo=${periodo}`, { credentials: 'same-origin' });
     if (!resposta.ok) { S.toast('Não consegui gerar o CSV agora.', 'erro'); return; }
     const url = URL.createObjectURL(await resposta.blob());
-    const link = Object.assign(document.createElement('a'), { href: url, download: `sineta-${periodo}.csv` });
+    const link = Object.assign(document.createElement('a'), { href: url, download: `bazex-${periodo}.csv` });
     link.click();
     URL.revokeObjectURL(url);
   }

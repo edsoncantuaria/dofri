@@ -1,4 +1,4 @@
-/* Sineta — Plano e pagamento: planos, modalidades (à vista, 2–12×, metade, parcial) e histórico de cobranças */
+/* Bazex — Plano e pagamento: planos, modalidades (à vista, 2–12×, metade, parcial) e histórico de cobranças */
 (function () {
   const S = window.SINETA;
   const { api, esc } = S;
@@ -35,7 +35,7 @@
   function renderPlanos() {
     $('planos-seletor').innerHTML = estado.planos.map(p => `
       <button type="button" class="plano-opt${p.id === estado.planoId ? ' ativo' : ''}" data-plano="${p.id}" aria-pressed="${p.id === estado.planoId}">
-        <strong>${esc(p.nome)}${p.destaque ? ' · mais escolhido' : ''}</strong>
+        <strong>${esc(p.nome)}${p.destaque ? ' · recomendado' : ''}</strong>
         <span class="kpi-valor num">${brl(p.precoCentavos)}<span class="un">/mês</span></span>
         <span class="kpi-detalhe">${esc(p.descricao)}</span>
         <span class="kpi-detalhe">${p.itens.map(esc).join(' · ')}</span>

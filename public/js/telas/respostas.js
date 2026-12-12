@@ -1,4 +1,4 @@
-/* Sineta — Minhas respostas aprovadas: lista por tema, editor markdown e prévia ao vivo */
+/* Bazex — Minhas respostas aprovadas: lista por tema, editor markdown e prévia ao vivo */
 (function () {
   const S = window.SINETA;
   const { esc, api } = S;
@@ -61,7 +61,7 @@
     const lista = $('resp-lista');
     const itens = estado.respostas.filter(r => estado.tema === 'Todos' || r.tema === estado.tema);
     if (!itens.length) {
-      lista.innerHTML = '<div class="card"><h3 style="margin-bottom:6px;">Nenhuma resposta aprovada ainda</h3><p style="font-size:var(--fs-sm);color:var(--ameixa-media);">Sem respostas aprovadas, a assistente toca a sineta em toda pergunta. Crie a primeira ao lado ou importe modelos na configuração inicial.</p></div>';
+      lista.innerHTML = '<div class="card"><h3 style="margin-bottom:6px;">Nenhuma resposta aprovada ainda</h3><p style="font-size:var(--fs-sm);color: var(--tinta-2);">Sem respostas aprovadas, a assistente chama a equipe em toda pergunta. Crie a primeira ao lado ou importe modelos na configuração inicial.</p></div>';
       return;
     }
     lista.innerHTML = itens.map(r => `
@@ -72,12 +72,12 @@
             <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
               <span class="chip">${esc(r.tema)}</span>
               <span class="chip ${r.status === 'ativa' ? 'chip-sucesso' : 'chip-atencao'}">${r.status === 'ativa' ? 'Ativa' : 'Rascunho'}</span>
-              <span class="num" style="font-size:var(--fs-xs);color:var(--ameixa-media);">${r.usos === 0 ? 'Ainda não usada' : `Usada ${r.usos}× no período`}</span>
+              <span class="num" style="font-size:var(--fs-xs);color: var(--tinta-2);">${r.usos === 0 ? 'Ainda não usada' : `Usada ${r.usos}× no período`}</span>
             </div>
           </div>
           <button type="button" class="btn btn-secundario btn-sm" data-editar="${esc(r.id)}">Editar</button>
         </div>
-        <p style="font-size:var(--fs-sm);color:var(--ameixa-media);">${esc(resumo(r.markdown))}</p>
+        <p style="font-size:var(--fs-sm);color: var(--tinta-2);">${esc(resumo(r.markdown))}</p>
       </article>`).join('');
     lista.querySelectorAll('[data-editar]').forEach(b => b.addEventListener('click', () => {
       carregarEditor(estado.respostas.find(x => x.id === b.dataset.editar));
@@ -118,7 +118,7 @@
     const ok = await S.confirmar({
       titulo: desativar ? 'Desativar esta resposta?' : 'Reativar esta resposta?',
       texto: desativar
-        ? `A assistente vai parar de responder usando “${r.titulo}” e passará a tocar a sineta quando a pergunta for sobre isso. A resposta vira rascunho e nada é apagado.`
+        ? `A assistente vai parar de responder usando “${r.titulo}” e passará a chamar a equipe quando a pergunta for sobre isso. A resposta vira rascunho e nada é apagado.`
         : `A assistente volta a responder usando “${r.titulo}”.`,
       rotulo: desativar ? 'Desativar agora' : 'Reativar',
       perigo: desativar,

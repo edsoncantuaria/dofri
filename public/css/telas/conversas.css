@@ -8,43 +8,43 @@
 .fila-grupo {
   display: flex; align-items: center; gap: 8px;
   margin: var(--sp-2) 0 0; font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; color: var(--ameixa-media);
+  letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2);
 }
 .fila-grupo:first-child { margin-top: 0; }
-.fila-grupo .num { padding: 0 8px; border-radius: 999px; background: var(--nevoa); color: var(--ameixa); letter-spacing: 0; }
+.fila-grupo .num { padding: 0 8px; border-radius: 999px; background: var(--realce); color: var(--tinta); letter-spacing: 0; }
 .conv-item {
   width: 100%;
   text-align: left;
-  background: var(--branco);
-  border: 2px solid var(--nevoa);
+  background: var(--superficie);
+  border: 2px solid var(--linha);
   border-radius: var(--radius-card);
   padding: var(--sp-4);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out); color: var(--tinta);
 }
-.conv-item:hover { border-color: var(--ameixa-media); transform: translateY(-1px); }
+.conv-item:hover { border-color: var(--tinta-2); transform: translateY(-1px); }
 .conv-item:active { transform: scale(.98); }
 /* Selecionado (só desktop): UM indicador só (borda ameixa 2px + tinta clara). */
-.conv-item.ativo { border-color: var(--ameixa); background: var(--lavanda); }
+.conv-item.ativo { border-color: var(--lima); background: var(--superficie); }
 .conv-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .conv-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-.conv-item-pet { font-size: var(--fs-xs); color: var(--ameixa-media); }
-.conv-hora { font-size: var(--fs-xs); color: var(--ameixa-media); }
+.conv-item-pet { font-size: var(--fs-xs); color: var(--tinta-2); }
+.conv-hora { font-size: var(--fs-xs); color: var(--tinta-2); }
 .conv-item-preview {
   font-size: var(--fs-sm);
-  color: var(--ameixa-media);
+  color: var(--tinta-2);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.conv-item-preview .prev-autor { font-weight: 700; color: var(--ameixa); }
+.conv-item-preview .prev-autor { font-weight: 700; color: var(--tinta); }
 .painel-lateral {
-  background: var(--branco);
-  border: 1.5px solid var(--nevoa);
+  background: var(--superficie);
+  border: 1.5px solid var(--linha);
   border-radius: var(--radius-card);
   position: sticky;
   top: var(--sp-4);
@@ -57,18 +57,18 @@
 }
 .painel-topo {
   padding: var(--sp-4) var(--sp-5);
-  border-bottom: 1.5px solid var(--nevoa);
+  border-bottom: 1.5px solid var(--linha);
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3);
 }
 .painel-topo-info { min-width: 0; }
 .painel-topo-nome { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .painel-topo-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
 .painel-topo, .painel-compositor { flex: 0 0 auto; }
-.painel-resumo { flex: 0 0 auto; padding: var(--sp-2) var(--sp-5); background: var(--fundo-chat); border-bottom: 1.5px solid var(--nevoa); max-height: 45%; overflow-y: auto; }
+.painel-resumo { flex: 0 0 auto; padding: var(--sp-2) var(--sp-5); background: var(--ameixa); border-bottom: 1.5px solid var(--linha); max-height: 45%; overflow-y: auto; }
 .painel-corpo > .chat-lista { margin-top: auto; }
 .painel-corpo {
   padding: var(--sp-5);
-  background: var(--fundo-chat);
+  background: var(--ameixa);
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -78,7 +78,7 @@
 }
 .painel-compositor {
   padding: var(--sp-2) var(--sp-5) var(--sp-3);
-  border-top: 1.5px solid var(--nevoa);
+  border-top: 1.5px solid var(--linha);
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
@@ -91,7 +91,7 @@
   .painel-lateral { display: none; }
   .conv-item { padding: var(--sp-3) var(--sp-4); gap: 6px; }
   /* Lista mobile sem "selecionado": todos com a mesma borda neutra; o destaque é só o badge Sineta */
-  .conv-item.ativo { border-color: var(--nevoa); background: var(--branco); }
+  .conv-item.ativo { border-color: var(--linha); background: var(--superficie); }
   .filtros-rotulo { margin-bottom: 6px; }
   /* Cartão compacto: nome + badge inline + espera na 1ª linha, pet na 2ª, pergunta na 3ª (3+ cartões na 1ª dobra) */
   .conv-lista { gap: var(--sp-2); }

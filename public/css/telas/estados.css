@@ -1,6 +1,6 @@
 .estado-card {
-  background: var(--branco);
-  border: 1.5px solid var(--nevoa);
+  background: var(--superficie);
+  border: 1.5px solid var(--linha);
   border-radius: var(--radius-card);
   padding: var(--sp-6);
   display: flex;
@@ -8,5 +8,5 @@
   gap: var(--sp-3);
 }
 .estado-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.estado-meta { font-size: var(--fs-sm); color: var(--ameixa-media); }
+.estado-meta { font-size: var(--fs-sm); color: var(--tinta-2); }
 .estado-acoes { margin-top: auto; padding-top: var(--sp-3); display: flex; flex-wrap: wrap; gap: var(--sp-2); }

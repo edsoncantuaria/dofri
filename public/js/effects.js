@@ -1,4 +1,4 @@
-/* Sineta — efeitos de página: scroll reversível, filtros rolando, fade de rolagem */
+/* Bazex — efeitos de página: scroll reversível, filtros rolando, fade de rolagem */
 (function (global) {
   const S = (global.SINETA = global.SINETA || {});
   /* Scroll reversível (landing) */

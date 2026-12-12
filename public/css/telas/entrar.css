@@ -5,12 +5,12 @@
 }
 .auth-lado {
   background: var(--ameixa);
-  color: var(--giz);
+  color: var(--tinta);
   padding: var(--sp-12);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--sp-8);
+  gap: var(--sp-8); border-right: 1px solid var(--superficie);
 }
 .auth-main {
   padding: var(--sp-12) var(--sp-8);
@@ -22,7 +22,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 6px;
-  background: var(--nevoa);
+  background: var(--ameixa);
   padding: 5px;
   border-radius: var(--radius-btn);
   margin-bottom: var(--sp-6);
@@ -35,9 +35,9 @@
   font-weight: 600;
   font-size: var(--fs-sm);
   cursor: pointer;
-  color: var(--ameixa-media);
+  color: var(--tinta-2);
 }
-.auth-aba.ativo { background: var(--ameixa); color: var(--branco); }
+.auth-aba.ativo { background: var(--selecao); color: var(--ameixa); }
 .auth-form { display: flex; flex-direction: column; gap: var(--sp-4); }
 .auth-form:not([hidden]) { animation: slide-aba var(--dur-base) var(--ease-out) both; }
 @media (max-width: 860px) {
@@ -45,6 +45,6 @@
   .auth-lado { padding: var(--sp-6) var(--sp-4); gap: var(--sp-4); }
   .auth-main { padding: var(--sp-6) var(--sp-4); }
 }
-.auth-rodape { font-size: var(--fs-sm); color: var(--ameixa-media); text-align: center; }
-.auth-rodape a { color: var(--ameixa); font-weight: 700; text-decoration: underline; }
+.auth-rodape { font-size: var(--fs-sm); color: var(--tinta-2); text-align: center; }
+.auth-rodape a { color: var(--tinta); font-weight: 700; text-decoration: underline; }
 .auth-aviso { padding: 12px 14px; border-radius: var(--radius-sm); white-space: normal; }

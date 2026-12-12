@@ -1,4 +1,4 @@
-/* Sineta — A assistente: identidade, tom, horário e regras da sineta, salvos no D1 */
+/* Bazex — A assistente: identidade, tom, horário e regras da sineta, salvos no D1 */
 (function () {
   const S = window.SINETA;
   const { api } = S;

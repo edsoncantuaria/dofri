@@ -1,4 +1,4 @@
-/* Sineta — modelos aprovados na Meta: o que pode ser enviado fora das 24 horas */
+/* Bazex — modelos aprovados na Meta: o que pode ser enviado fora das 24 horas */
 (function (global) {
   const S = (global.SINETA = global.SINETA || {});
   const { api, esc, toast } = S;

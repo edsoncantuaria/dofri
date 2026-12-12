@@ -6,19 +6,19 @@
 }
 .resp-lista { display: flex; flex-direction: column; gap: var(--sp-3); }
 .resp-item {
-  background: var(--branco);
-  border: 1.5px solid var(--nevoa);
+  background: var(--superficie);
+  border: 1.5px solid var(--linha);
   border-radius: var(--radius-card);
   padding: var(--sp-5);
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
 }
-.resp-item.selecionada { border-color: var(--ameixa); }
+.resp-item.selecionada { border-color: var(--lima); }
 .editor-box { position: sticky; top: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-4); }
 .previa-bot {
   padding: var(--sp-4);
-  background: var(--giz);
+  background: var(--ameixa);
   border-radius: var(--radius-card);
   display: flex;
   flex-direction: column;

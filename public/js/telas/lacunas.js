@@ -1,4 +1,4 @@
-/* Sineta — Caderno de lacunas: dúvidas sem resposta agrupadas, viram resposta aprovada */
+/* Bazex — Caderno de lacunas: dúvidas sem resposta agrupadas, viram resposta aprovada */
 (function () {
   const S = window.SINETA;
   const { esc, api, ico } = S;
@@ -31,7 +31,7 @@
   }
 
   function situacaoHtml(sit) {
-    if (sit.tipo === 'aguardando') return `<span class="lac-sit" data-situacao="aguardando"><i class="lac-sit-ponto" aria-hidden="true"></i>${sit.aguardando} aguardando</span>`;
+    if (sit.tipo === 'aguardando') return `<span class="lac-sit" data-situacao="aguardando">${ico('clock')}${sit.aguardando} aguardando</span>`;
     if (sit.tipo === 'manual') return `<span class="lac-sit lac-sit-manual" data-situacao="manual">${ico('check')}Respondida manualmente</span>`;
     return '<span class="lac-sit lac-sit-sem" data-situacao="sem">Sem conversa ativa</span>';
   }
@@ -84,8 +84,8 @@
   }
 
   function vazio() {
-    if (estado.termo || estado.categoria) return '<div class="card"><h2 style="margin-bottom:6px;">Nenhuma lacuna com esses filtros</h2><p style="color:var(--ameixa-media);margin-bottom:var(--sp-4);">Tente outra palavra ou outra categoria.</p><button type="button" class="btn btn-secundario btn-sm" id="btn-limpar">Limpar filtros</button></div>';
-    if (estado.aba === 'abertas') return `<div class="card"><h2 style="margin-bottom:6px;">Nenhuma lacuna aberta</h2><p style="color:var(--ameixa-media);margin-bottom:var(--sp-4);">Quando a ${esc(estado.bot)} não souber responder uma pergunta fora das regras da sineta, ela aparece aqui. Faça um teste para ver como funciona.</p><a class="btn btn-secundario btn-sm" href="testar.html">Testar a ${esc(estado.bot)}</a></div>`;
+    if (estado.termo || estado.categoria) return '<div class="card"><h2 style="margin-bottom:6px;">Nenhuma lacuna com esses filtros</h2><p style="color: var(--tinta-2);margin-bottom:var(--sp-4);">Tente outra palavra ou outra categoria.</p><button type="button" class="btn btn-secundario btn-sm" id="btn-limpar">Limpar filtros</button></div>';
+    if (estado.aba === 'abertas') return `<div class="card"><h2 style="margin-bottom:6px;">Nenhuma lacuna aberta</h2><p style="color: var(--tinta-2);margin-bottom:var(--sp-4);">Quando a ${esc(estado.bot)} não souber responder uma pergunta fora das regras da sineta, ela aparece aqui. Faça um teste para ver como funciona.</p><a class="btn btn-secundario btn-sm" href="testar.html">Testar a ${esc(estado.bot)}</a></div>`;
     return '<div class="card"><h2>Nenhuma lacuna virou resposta ainda</h2></div>';
   }
 

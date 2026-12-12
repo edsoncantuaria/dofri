@@ -1,11 +1,11 @@
-/* Sineta — Status do sistema: estado real das integrações deste ambiente */
+/* Bazex — Status do sistema: estado real das integrações deste ambiente */
 (function () {
   const S = window.SINETA;
   const { api, esc } = S;
   const $ = id => document.getElementById(id);
 
   const carta = ({ titulo, chip, tom, texto, acoes = '', borda = '' }) => `
-    <article class="estado-card"${borda ? ` style="border-color:var(--${borda});"` : ''}>
+    <article class="estado-card"${borda ? ` style="border-color: var(--${borda});"` : ''}>
       <div class="estado-head"><h3>${titulo}</h3><span class="chip ${tom}">${chip}</span></div>
       <p class="estado-meta">${texto}</p>
       ${acoes ? `<div class="estado-acoes">${acoes}</div>` : ''}
@@ -14,38 +14,38 @@
 
   function whatsapp(wa) {
     return wa.status === 'conectado'
-      ? carta({ titulo: 'WhatsApp conectado', chip: 'Funcionando', tom: 'chip-sucesso', borda: 'sucesso', texto: `O provedor já entregou ${wa.mensagensRecebidas} ${wa.mensagensRecebidas === 1 ? 'mensagem real' : 'mensagens reais'} a este negócio.` })
-      : carta({ titulo: 'WhatsApp aguardando a primeira mensagem', chip: 'Não conectado', tom: 'chip-atencao', borda: 'atencao', texto: 'Nenhuma mensagem real chegou do provedor ainda. A conexão só conta depois da primeira entrega.', acoes: link('comecar.html', 'Ver dados de conexão') });
+      ? carta({ titulo: 'WhatsApp conectado', chip: 'Funcionando', tom: 'chip-sucesso', borda: 'respondido', texto: `O provedor já entregou ${wa.mensagensRecebidas} ${wa.mensagensRecebidas === 1 ? 'mensagem real' : 'mensagens reais'} a este negócio.` })
+      : carta({ titulo: 'WhatsApp aguardando a primeira mensagem', chip: 'Não conectado', tom: 'chip-atencao', borda: 'aguardando', texto: 'Nenhuma mensagem real chegou do provedor ainda. A conexão só conta depois da primeira entrega.', acoes: link('comecar.html', 'Ver dados de conexão') });
   }
 
   function respostas(n) {
     return n > 0
       ? carta({ titulo: 'Respostas aprovadas', chip: `${n} ativas`, tom: 'chip-sucesso', texto: `A ${esc(S.nomeAssistente())} responde usando ${S.plural(n, 'resposta aprovada', 'respostas aprovadas')}.`, acoes: link('respostas.html', 'Ver respostas') })
-      : carta({ titulo: 'Nenhuma resposta aprovada', chip: 'Primeiro uso', tom: 'chip-atencao', borda: 'atencao', texto: `Sem respostas ativas, a ${esc(S.nomeAssistente())} toca a sineta para toda pergunta.`, acoes: link('respostas.html', 'Criar primeira resposta', 'btn-escuro') });
+      : carta({ titulo: 'Nenhuma resposta aprovada', chip: 'Primeiro uso', tom: 'chip-atencao', borda: 'aguardando', texto: `Sem respostas ativas, a ${esc(S.nomeAssistente())} chama a equipe em toda pergunta.`, acoes: link('respostas.html', 'Criar primeira resposta', 'btn-escuro') });
   }
 
   function fila(n) {
     return n > 0
-      ? carta({ titulo: 'Sineta tocando', chip: `${n} na fila`, tom: 'chip-alerta', borda: 'alerta-borda', texto: `${S.plural(n, 'conversa espera', 'conversas esperam')} uma pessoa da equipe.`, acoes: link('conversas.html', 'Assumir conversas', 'btn-escuro') })
-      : carta({ titulo: 'Nenhuma sineta tocando', chip: 'Tudo em dia', tom: 'chip-sucesso', texto: 'A fila da sineta está vazia agora.', acoes: link('conversas.html', 'Ver conversas') });
+      ? carta({ titulo: 'Clientes aguardando', chip: `${n} na fila`, tom: 'chip-alerta', borda: 'aguardando', texto: `${S.plural(n, 'conversa espera', 'conversas esperam')} uma pessoa da equipe.`, acoes: link('conversas.html', 'Assumir conversas', 'btn-escuro') })
+      : carta({ titulo: 'Ninguém aguardando', chip: 'Tudo em dia', tom: 'chip-sucesso', texto: 'A fila de espera está vazia agora.', acoes: link('conversas.html', 'Ver conversas') });
   }
 
   function ia(modo) {
     const dados = {
-      openrouter: ['Funcionando', 'chip-sucesso', 'sucesso', 'A IA do OpenRouter lê só as respostas aprovadas para entender perguntas parecidas.'],
-      nao_configurada: ['Não configurada', 'chip-atencao', 'atencao', 'Sem <code>OPENROUTER_API_KEY</code>, só respostas aprovadas com palavra-chave batendo são usadas; o resto toca a sineta.'],
+      openrouter: ['Funcionando', 'chip-sucesso', 'respondido', 'A IA do OpenRouter lê só as respostas aprovadas para entender perguntas parecidas.'],
+      nao_configurada: ['Não configurada', 'chip-atencao', 'aguardando', 'Sem <code>OPENROUTER_API_KEY</code>, só respostas aprovadas com palavra-chave batendo são usadas; o resto chama a equipe.'],
     }[modo];
     return carta({ titulo: 'Inteligência artificial', chip: dados[0], tom: dados[1], borda: dados[2], texto: dados[3] });
   }
 
   const integracao = (ok, titulo, okTexto, faltaTexto, variavel) => ok
     ? carta({ titulo, chip: 'Configurado', tom: 'chip-sucesso', texto: okTexto })
-    : carta({ titulo, chip: 'Não configurado', tom: 'chip-atencao', borda: 'atencao', texto: `${faltaTexto} Defina <code>${variavel}</code> neste ambiente.` });
+    : carta({ titulo, chip: 'Não configurado', tom: 'chip-atencao', borda: 'aguardando', texto: `${faltaTexto} Defina <code>${variavel}</code> neste ambiente.` });
 
   function navegador(online) {
     return online
       ? carta({ titulo: 'Conexão do navegador', chip: 'Online', tom: 'chip-sucesso', texto: 'Este navegador está conectado. Novas conversas aparecem sozinhas.' })
-      : carta({ titulo: 'Você está sem conexão', chip: 'Offline', tom: 'chip-atencao', borda: 'atencao', texto: 'O navegador perdeu a internet. A assistente continua no servidor; as mensagens novas só aparecem quando você reconectar.' });
+      : carta({ titulo: 'Você está sem conexão', chip: 'Offline', tom: 'chip-atencao', borda: 'aguardando', texto: 'O navegador perdeu a internet. A assistente continua no servidor; as mensagens novas só aparecem quando você reconectar.' });
   }
 
   async function carregar() {
@@ -66,7 +66,7 @@
         navegador(navigator.onLine),
       ].join('');
     } catch {
-      grade.innerHTML = carta({ titulo: 'Não consegui ler o status', chip: 'Erro', tom: 'chip-erro', borda: 'erro', texto: 'O servidor não respondeu. Suas conversas no WhatsApp continuam salvas.', acoes: '<button type="button" class="btn btn-escuro btn-sm" id="btn-tentar-status">Tentar de novo</button>' });
+      grade.innerHTML = carta({ titulo: 'Não consegui ler o status', chip: 'Erro', tom: 'chip-erro', borda: 'falha', texto: 'O servidor não respondeu. Suas conversas no WhatsApp continuam salvas.', acoes: '<button type="button" class="btn btn-escuro btn-sm" id="btn-tentar-status">Tentar de novo</button>' });
       $('btn-tentar-status').addEventListener('click', carregar);
     }
     grade.setAttribute('aria-busy', 'false');

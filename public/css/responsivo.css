@@ -20,7 +20,7 @@
     justify-content: space-between;
     gap: var(--sp-3);
     background: var(--ameixa);
-    color: var(--giz);
+    color: var(--tinta);
     padding: 12px 16px;
     position: sticky;
     top: 0;
@@ -33,7 +33,7 @@
     border-radius: var(--radius-btn);
     border: 1.5px solid rgba(255, 255, 255, 0.28);
     background: transparent;
-    color: var(--giz);
+    color: var(--tinta);
     font-size: var(--fs-xs);
     font-weight: 600;
     cursor: pointer;
@@ -54,14 +54,14 @@
     z-index: 700;
     background: var(--ameixa);
     padding: 6px;
-    border-radius: 999px;
-    box-shadow: 0 12px 28px rgba(42, 21, 48, 0.28);
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 0 1px var(--superficie), 0 12px 28px rgba(10, 4, 12, .45);
   }
   .mobile-nav a {
     min-height: 52px;
-    border-radius: 999px;
+    border-radius: var(--radius-btn);
     text-decoration: none;
-    color: var(--ameixa-clara);
+    color: var(--tinta-2);
     font-size: 0.72rem;
     font-weight: 600;
     display: flex;
@@ -72,16 +72,16 @@
     position: relative;
   }
   /* Fade atrás da barra flutuante: fica abaixo da barra (z 699 < 700), nenhum cartão aparece "por baixo" dela */
-  body::after {
+  body:has(.mobile-nav)::after {
     content: ''; position: fixed; left: 0; right: 0; bottom: 0; z-index: 699; pointer-events: none;
     height: calc(var(--nav-h) + 36px + env(safe-area-inset-bottom));
-    background: linear-gradient(to top, var(--giz) 58%, rgba(247, 247, 244, 0));
+    background: linear-gradient(to top, var(--ameixa) 58%, rgba(42, 21, 48, 0));
   }
   .mobile-nav a { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
   .mobile-nav a:active { transform: scale(.96); }
   .mobile-nav a.ativo {
-    background: var(--nav-ativo);
-    color: var(--branco);
+    background: var(--superficie);
+    color: var(--tinta);
   }
   .mobile-nav .m-badge {
     position: absolute;
@@ -91,7 +91,7 @@
     height: 18px;
     padding: 0 5px;
     border-radius: 999px;
-    background: var(--lavanda);
+    background: var(--selecao);
     color: var(--ameixa);
     font-size: 0.68rem;
     font-weight: 700;
@@ -99,7 +99,7 @@
     place-items: center;
   }
   .mobile-nav a.ativo .m-badge {
-    background: var(--branco);
+    background: var(--lima);
     color: var(--ameixa);
   }
 
@@ -108,7 +108,7 @@
     position: fixed;
     inset: 0;
     z-index: 850;
-    background: rgba(42, 21, 48, 0.5);
+    background: rgba(14, 6, 17, .65);
   }
   .mobile-sheet[hidden] { display: none; }
   .mobile-sheet-painel {
@@ -117,7 +117,7 @@
     right: 12px;
     bottom: 84px;
     background: var(--ameixa);
-    color: var(--giz);
+    color: var(--tinta);
     border-radius: var(--radius-card);
     padding: var(--sp-5);
     display: flex;
@@ -128,9 +128,10 @@
 
   .app-main { padding: var(--sp-5) var(--sp-4) calc(var(--nav-h) + var(--sp-16) + env(safe-area-inset-bottom)); }
   .resumo-dia-toggle {
+    color: var(--tinta);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     width: 100%; min-height: 48px; padding: 0 var(--sp-4);
-    background: var(--branco); border: 1.5px solid var(--nevoa); border-radius: var(--radius-card);
+    background: var(--superficie); border: 1.5px solid var(--linha); border-radius: var(--radius-card);
     font-weight: 600; font-size: var(--fs-sm); cursor: pointer; text-align: left;
   }
   .resumo-dia-toggle .ico { transition: transform var(--dur-base) var(--ease-out); }
@@ -142,10 +143,10 @@
   .resumo-dia-corpo.aberto { grid-template-rows: 1fr; opacity: 1; transform: none; margin-top: var(--sp-2); }
   .faixa-kpi { flex-direction: column; }
   .faixa-kpi-item { min-height: 48px; padding: 6px var(--sp-4); }
-  .faixa-kpi-item + .faixa-kpi-item { border-left: 0; border-top: 1.5px solid var(--nevoa); }
-  .faixa-kpi-periodo { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  .faixa-kpi-item + .faixa-kpi-item { border-left: 0; border-top: 1.5px solid var(--linha); }
+  .faixa-kpi-periodo { border-radius: 16px 16px 0 0; }
   .modal-fundo { align-items: end; padding: 0; }
-  .modal-caixa { width: 100%; border-radius: 24px 24px 0 0; }
+  .modal-caixa { width: 100%; border-radius: 16px 16px 0 0; }
   .filtros-bar {
     flex-wrap: nowrap;
     overflow-x: auto;

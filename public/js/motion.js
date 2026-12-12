@@ -1,4 +1,4 @@
-/* Sineta — movimento: só transform/opacity, respeitando prefers-reduced-motion */
+/* Bazex — movimento: só transform/opacity, respeitando prefers-reduced-motion */
 (function (global) {
   const S = (global.SINETA = global.SINETA || {});
   const { esc } = S;

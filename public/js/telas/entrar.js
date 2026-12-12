@@ -1,4 +1,4 @@
-/* Sineta — Entrar: login, recuperação de senha e redefinição por link de uso único */
+/* Bazex — Entrar: login, recuperação de senha e redefinição por link de uso único */
 (function () {
   const S = window.SINETA;
   const { api } = S;
@@ -89,7 +89,7 @@
     });
   }
 
-  $('auth-logo').innerHTML = S.ico('sineta');
+  $('auth-logo').innerHTML = S.ico('marca');
   document.querySelectorAll('[data-aba]').forEach(b => b.addEventListener('click', () => trocarAba(b.dataset.aba)));
   ligarLogin();
   ligarRecuperar();

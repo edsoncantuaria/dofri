@@ -1,4 +1,4 @@
-/* Sineta — compositor único (split view e conversa cheia): abas Resposta/Nota interna, "/" e emoji */
+/* Bazex — compositor único (split view e conversa cheia): abas Resposta/Nota interna, "/" e emoji */
 (function (global) {
   const S = (global.SINETA = global.SINETA || {});
   const { ico, esc, mdPlano, toast } = S;

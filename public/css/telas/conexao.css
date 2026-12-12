@@ -5,24 +5,24 @@
 .conexao-opcao {
   flex: 1; padding: var(--sp-4); text-align: left; cursor: pointer;
   display: flex; flex-direction: column; gap: 4px;
-  border-radius: var(--radius-card); border: 1.5px solid var(--nevoa); background: var(--branco);
+  border-radius: var(--radius-card); border: 1.5px solid var(--linha); background: var(--ameixa); color: var(--tinta);
 }
-.conexao-opcao-desc { font-size: var(--fs-xs); color: var(--ameixa-media); }
-.conexao-opcao.ativo { border-color: var(--ameixa); background: var(--ameixa); color: var(--giz); }
-.conexao-opcao.ativo .conexao-opcao-desc { color: var(--giz); }
+.conexao-opcao-desc { font-size: var(--fs-xs); color: var(--tinta-2); }
+.conexao-opcao.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--ameixa); }
+.conexao-opcao.ativo .conexao-opcao-desc { color: var(--ameixa); }
 .conexao-painel { display: flex; flex-direction: column; gap: var(--sp-4); }
 .conexao-estado { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .conexao-painel > .conexao-estado { justify-content: flex-start; }
-.conexao-nota { font-size: var(--fs-sm); color: var(--ameixa-media); }
+.conexao-nota { font-size: var(--fs-sm); color: var(--tinta-2); }
 .conexao-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 640px) { .conexao-opcoes { grid-template-columns: 1fr; } }
 .conexao-modelos { display: flex; flex-direction: column; gap: var(--sp-3); }
 .conexao-modelo {
   display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); min-width: 0;
-  padding: var(--sp-4); border-radius: var(--radius-card); border: 1.5px solid var(--nevoa);
+  padding: var(--sp-4); border-radius: var(--radius-card); border: 1.5px solid var(--linha);
 }
 .conexao-modelo > .grid-2, .conexao-modelo > .campo { align-self: stretch; }
 .status-wa {
-  padding: var(--sp-5); border-radius: var(--radius-card); background: var(--giz);
-  border: 1.5px solid var(--nevoa); display: flex; flex-direction: column; gap: var(--sp-3);
+  padding: var(--sp-5); border-radius: var(--radius-card); background: var(--ameixa);
+  border: 1.5px solid var(--linha); display: flex; flex-direction: column; gap: var(--sp-3);
 }

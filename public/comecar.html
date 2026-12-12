@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Começar em 4 passos — Sineta</title>
+  <title>Começar em 4 passos — Bazex</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/sineta.css">
   <link rel="stylesheet" href="/css/telas/comecar.css">
@@ -14,10 +14,10 @@
     <div class="onb-topo-in">
       <a class="marca" href="index.html">
         <span class="marca-badge" id="onb-logo"></span>
-        <span>Sineta</span>
+        <span>Bazex</span>
       </a>
       <div style="display:flex;align-items:center;gap:10px;">
-        <a class="btn btn-secundario btn-sm" id="link-painel" href="conversas.html" hidden style="background:transparent;color:var(--giz);border-color:rgba(255,255,255,0.35);">Ir para o painel</a>
+        <a class="btn btn-secundario btn-sm" id="link-painel" href="conversas.html" hidden style="background:transparent;color: var(--tinta);border-color:rgba(255,255,255,0.35);">Ir para o painel</a>
       </div>
     </div>
   </header>
@@ -27,12 +27,12 @@
       <button type="button" class="passo-pill ativo" data-step="1"><span class="passo-num">1</span><span>Negócio e nome</span></button>
       <button type="button" class="passo-pill" data-step="2"><span class="passo-num">2</span><span>WhatsApp</span></button>
       <button type="button" class="passo-pill" data-step="3"><span class="passo-num">3</span><span>Respostas</span></button>
-      <button type="button" class="passo-pill" data-step="4"><span class="passo-num">4</span><span>Horário e sineta</span></button>
+      <button type="button" class="passo-pill" data-step="4"><span class="passo-num">4</span><span>Horário e chamado</span></button>
     </div>
 
     <section class="card" id="step-1">
       <h1 style="margin-bottom:6px;">Crie sua conta e conte sobre o negócio</h1>
-      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Em 4 passos a assistente está pronta para testar. Trocar o nome dela atualiza todas as telas da Sineta.</p>
+      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Em 4 passos a assistente está pronta para testar. Trocar o nome dela atualiza todas as telas do Bazex.</p>
       <div id="bloco-conta">
         <div class="grid-2" style="margin-bottom:var(--sp-4);">
           <div class="campo">
@@ -72,7 +72,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
         <h1>Conecte o número do WhatsApp</h1>
       </div>
-      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Escolha como a Sineta fala com o WhatsApp. Dá para trocar depois em “A assistente”.</p>
+      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Escolha como o Bazex fala com o WhatsApp. Dá para trocar depois em “A assistente”.</p>
       <div class="conexao" id="conexao-whatsapp" aria-live="polite"></div>
       <div class="onb-rodape">
         <button type="button" class="btn btn-secundario" data-proximo="1">Voltar</button>
@@ -85,20 +85,20 @@
       <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">A assistente só responde com o que você aprovar. Dá para pular e escrever depois em “Minhas respostas”.</p>
 
       <div class="grid-3" style="margin-bottom:var(--sp-5);">
-        <button type="button" class="card" id="opt-modelos" style="text-align:left;cursor:pointer;border-color:var(--ameixa);">
+        <button type="button" class="card" id="opt-modelos" style="text-align:left;cursor:pointer;border-color: var(--tinta-2);">
           <span class="chip chip-suave" style="margin-bottom:8px;">Mais rápido</span>
           <h3 style="margin-bottom:6px;">8 modelos de pet shop</h3>
-          <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Banho, preços, táxi-dog, vacinas e pagamento entram como rascunho para você revisar.</p>
+          <p style="font-size:var(--fs-xs);color: var(--tinta-2);">Banho, preços, táxi-dog, vacinas e pagamento entram como rascunho para você revisar.</p>
         </button>
         <button type="button" class="card" id="opt-colar" style="text-align:left;cursor:pointer;">
           <span class="chip" style="margin-bottom:8px;">Markdown</span>
           <h3 style="margin-bottom:6px;">Colar texto agora</h3>
-          <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Cole seu FAQ em markdown e transformamos em respostas por tema.</p>
+          <p style="font-size:var(--fs-xs);color: var(--tinta-2);">Cole seu FAQ em markdown e transformamos em respostas por tema.</p>
         </button>
         <label class="card" style="text-align:left;cursor:pointer;display:block;">
           <span class="chip" style="margin-bottom:8px;">Arquivo .md</span>
           <h3 style="margin-bottom:6px;">Enviar arquivo .md</h3>
-          <p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Selecione um arquivo markdown local para importar.</p>
+          <p style="font-size:var(--fs-xs);color: var(--tinta-2);">Selecione um arquivo markdown local para importar.</p>
           <input type="file" id="input-md" accept=".md,.txt" class="sr-only">
         </label>
       </div>
@@ -112,12 +112,12 @@
 
       <div class="onb-rodape">
         <button type="button" class="btn btn-secundario" data-proximo="2">Voltar</button>
-        <button type="button" class="btn btn-primario" data-proximo="4">Continuar para sineta</button>
+        <button type="button" class="btn btn-primario" data-proximo="4">Continuar para o chamado</button>
       </div>
     </section>
 
     <section class="card" id="step-4" hidden>
-      <h1 style="margin-bottom:6px;">Horário e regra da sineta</h1>
+      <h1 style="margin-bottom:6px;">Horário e regra de chamado</h1>
       <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Defina o horário e quem a assistente chama quando precisar de uma pessoa.</p>
 
       <div class="grid-2" style="margin-bottom:var(--sp-5);">
@@ -126,18 +126,18 @@
           <input id="onb-horario" class="input" type="text">
         </div>
         <div class="campo">
-          <label for="onb-resp">Quem recebe a sineta primeiro</label>
+          <label for="onb-resp">Quem é chamado primeiro</label>
           <input id="onb-resp" class="input" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: Carla">
         </div>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:12px;padding:var(--sp-4);background:var(--giz);border-radius:var(--radius-card);">
+      <div style="display:flex;flex-direction:column;gap:12px;padding:var(--sp-4);background: var(--ameixa);border-radius:var(--radius-card);">
         <label class="switch">
           <input type="checkbox" id="regra-reclamacao" checked>
           <span class="switch-trilha"></span>
-          <span>Tocar a sineta em reclamação ou quando o cliente pedir uma pessoa</span>
+          <span>Chamar a equipe em reclamação ou quando o cliente pedir uma pessoa</span>
         </label>
-        <p class="campo-ajuda">Pergunta sem resposta aprovada sempre toca a sineta. As demais regras ficam em “A assistente”.</p>
+        <p class="campo-ajuda">Pergunta sem resposta aprovada sempre chama a equipe. As demais regras ficam em “A assistente”.</p>
       </div>
 
       <div class="onb-rodape">

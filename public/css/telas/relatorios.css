@@ -17,15 +17,15 @@
   gap: 3px;
 }
 .barra-total { text-align: center; font-size: var(--fs-xs); font-weight: 700; line-height: 1; margin-bottom: 3px; }
-.barra-seg-sineta { background: var(--alerta-borda); border-radius: 8px 8px 3px 3px; }
-.barra-seg-bot { background: var(--ameixa); border-radius: 3px 3px 8px 3px; }
+.barra-seg-sineta { background: var(--aguardando); border-radius: 8px 8px 3px 3px; }
+.barra-seg-bot { background: var(--respondido); border-radius: 3px 3px 8px 3px; }
 .tabela { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
 .tabela th, .tabela td {
   padding: 12px 10px;
   text-align: left;
-  border-bottom: 1.5px solid var(--nevoa);
+  border-bottom: 1.5px solid var(--linha);
 }
-.tabela th { color: var(--ameixa-media); font-size: var(--fs-xs); font-weight: 700; }
+.tabela th { color: var(--tinta-2); font-size: var(--fs-xs); font-weight: 700; }
 .tabela td.num, .tabela th.num { text-align: right; }
 @media (max-width: 640px) {
   .barras-grid { gap: 4px; }

@@ -1,4 +1,4 @@
-/* Sineta — blocos de conversa compartilhados (balões, status, resumo para a equipe) */
+/* Bazex — blocos de conversa compartilhados (balões, status, resumo para a equipe) */
 (function (global) {
   const S = (global.SINETA = global.SINETA || {});
   const { ico, esc } = S;
@@ -8,7 +8,7 @@
   /* Status da conversa. curto=true omite o tempo (a lista mostra a espera em chip próprio). */
   function chipStatus(c, bot, troca, curto) {
     const t = troca ? ' troca-estado' : '';
-    if (c.status === 'sineta') return `<span class="chip chip-alerta badge-sineta${t}" data-status-badge>${ico('sinetaOndas')}<span>${curto ? 'Sineta' : `Sineta · há ${c.esperaMin} min`}</span></span>`;
+    if (c.status === 'sineta') return `<span class="chip chip-alerta badge-sineta${t}" data-status-badge>${ico('sinetaOndas')}<span>${curto ? 'Aguardando' : `Aguardando · há ${c.esperaMin} min`}</span></span>`;
     if (c.status === 'bot') return `<span class="chip${t}" data-status-badge>Com a ${esc(bot)}</span>`;
     if (c.status === 'comigo') return `<span class="chip chip-ameixa${t}" data-status-badge>Comigo (${esc(c.atendente || 'Equipe')})</span>`;
     return `<span class="chip chip-sucesso${t}" data-status-badge>Resolvida</span>`;
@@ -29,7 +29,7 @@
     }
     if (m.tocouSineta) {
       const motivo = m.motivo ? ` · ${esc(m.motivo)}` : '';
-      return `<span class="chip chip-alerta badge-sineta tocou">${ico('sinetaOndas')}<span>Sineta${motivo}</span></span><span class="linha-duvida">${ico('alert')}<span>Dúvida</span></span>`;
+      return `<span class="chip chip-alerta badge-sineta tocou">${ico('sinetaOndas')}<span>Aguardando${motivo}</span></span><span class="linha-duvida">${ico('alert')}<span>Dúvida</span></span>`;
     }
     if (m.confianca === 'duvida') return `<span class="linha-duvida">${ico('alert')}<span>Dúvida</span></span>`;
     return '';

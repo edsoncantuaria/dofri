@@ -1,4 +1,4 @@
-/* Sineta — conversa cheia: histórico, ações, compositor único e coluna de detalhes */
+/* Bazex — conversa cheia: histórico, ações, compositor único e coluna de detalhes */
 (function () {
   const S = window.SINETA;
   const { esc, api } = S;
@@ -19,7 +19,7 @@
   }
 
   function sugestoesHtml(sugestoes) {
-    if (!sugestoes.length) return '<p style="font-size:var(--fs-xs);color:var(--ameixa-media);">Nenhuma resposta aprovada nova combina com esta conversa. Se a dúvida é nova, crie uma resposta a partir dela.</p>';
+    if (!sugestoes.length) return '<p style="font-size:var(--fs-xs);color: var(--tinta-2);">Nenhuma resposta aprovada nova combina com esta conversa. Se a dúvida é nova, crie uma resposta a partir dela.</p>';
     return sugestoes.map(r => `
       <button type="button" class="sugestao" data-sugestao="${esc(r.id)}" aria-label="Inserir no campo de resposta: ${esc(r.titulo)}">
         <span class="sugestao-topo"><strong>${esc(r.titulo)}</strong><span class="sug-inserir" aria-hidden="true">${S.ico('plus')}Inserir</span></span>
@@ -103,7 +103,7 @@
     try {
       await render();
     } catch {
-      document.querySelector('.conv-detalhe-grid').innerHTML = `<div class="card"><h2>Conversa não encontrada</h2><p style="color:var(--ameixa-media);margin:8px 0 14px;">Ela pode ter sido apagada ou pertencer a outro negócio.</p><a class="btn btn-secundario btn-sm" href="conversas.html">Voltar para conversas</a></div>`;
+      document.querySelector('.conv-detalhe-grid').innerHTML = `<div class="card"><h2>Conversa não encontrada</h2><p style="color: var(--tinta-2);margin:8px 0 14px;">Ela pode ter sido apagada ou pertencer a outro negócio.</p><a class="btn btn-secundario btn-sm" href="conversas.html">Voltar para conversas</a></div>`;
     }
   }
 
