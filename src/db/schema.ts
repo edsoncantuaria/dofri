@@ -66,6 +66,7 @@ export const assistants = sqliteTable('assistants', {
     .primaryKey()
     .references(() => businesses.id),
   name: text('name').notNull().default('Bia'),
+  photoUrl: text('photo_url').notNull().default(''),
   tone: text('tone').notNull().default('calorosa'),
   greeting: text('greeting').notNull().default(''),
   afterHours: text('after_hours').notNull().default(''),

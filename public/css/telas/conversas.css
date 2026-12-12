@@ -11,7 +11,7 @@
   letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2);
 }
 .fila-grupo:first-child { margin-top: 0; }
-.fila-grupo .num { padding: 0 8px; border-radius: 999px; background: var(--realce); color: var(--tinta); letter-spacing: 0; }
+.fila-grupo .num { padding: 0 8px; border-radius: 8px; background: var(--realce); color: var(--tinta); letter-spacing: 0; }
 .conv-item {
   width: 100%;
   text-align: left;

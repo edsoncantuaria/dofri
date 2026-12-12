@@ -24,6 +24,8 @@
 
   function preencher(cfg, negocio) {
     $('ass-nome').value = cfg.name;
+    $('ass-foto').value = cfg.photoUrl || '';
+    $('ass-foto').dispatchEvent(new Event('change', { bubbles: true }));
     $('ass-negocio').value = negocio.nome;
     $('ass-saudacao').value = cfg.greeting;
     $('ass-fora').value = cfg.afterHours;
@@ -43,6 +45,7 @@
   function coletar(base) {
     return {
       name: $('ass-nome').value,
+      photoUrl: $('ass-foto').value || '',
       tone: tom,
       greeting: $('ass-saudacao').value,
       afterHours: $('ass-fora').value,

@@ -95,7 +95,8 @@ test('Meta: escolher no painel, responder na janela e exigir modelo aprovado for
   await abrirDaFila(page, 'Otto');
   const enviadasAntes = (await enviosGraph(request, '5521955550003')).length;
   await expect(page.getByText('só dá para enviar um modelo aprovado')).toBeVisible();
-  await page.selectOption('select[id$="-modelo"]', { label: 'Retomar atendimento' });
+  await page.getByRole('button', { name: 'Modelo aprovado' }).click();
+  await page.getByRole('option', { name: 'Retomar atendimento' }).click();
   await page.click('[data-enviar-modelo]');
   await expect(page.getByText('ainda não tem aprovação da Meta')).toBeVisible();
   expect(await enviosGraph(request, '5521955550003')).toHaveLength(enviadasAntes);
@@ -109,7 +110,8 @@ test('Meta: escolher no painel, responder na janela e exigir modelo aprovado for
   await page.fill('#busca', 'Otto');
   await expect(page.locator('[data-conv-id]')).toHaveCount(1);
   await page.goto(`/conversa.html?id=${await page.locator('[data-conv-id]').getAttribute('data-conv-id')}`);
-  await page.selectOption('select[id$="-modelo"]', { label: 'Retomar atendimento' });
+  await page.getByRole('button', { name: 'Modelo aprovado' }).click();
+  await page.getByRole('option', { name: 'Retomar atendimento' }).click();
   await page.click('[data-enviar-modelo]');
   await expect.poll(async () => (await enviosGraph(request, '5521955550003')).at(-1)).toMatchObject({ type: 'template', template: { name: 'retomar_atendimento' } });
 });

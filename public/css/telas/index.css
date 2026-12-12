@@ -3,7 +3,7 @@
 .l-header {
   position: sticky; top: 0; z-index: 500;
   background: rgba(42, 21, 48, .94);
-  backdrop-filter: blur(8px);
+  
   border-bottom: 1px solid var(--superficie);
 }
 .l-header-in {

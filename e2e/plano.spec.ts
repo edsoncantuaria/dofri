@@ -9,7 +9,8 @@ test('plano: parcelado em 3× abre o checkout, o webhook confirma e o histórico
 
   await page.click('[data-plano="loja"]');
   await page.click('[data-mod="parcelado"]');
-  await page.selectOption('#sel-parcelas', '3');
+  await page.getByRole('button', { name: 'Número de parcelas' }).click();
+  await page.getByRole('option', { name: /3× de/ }).click();
   await expect(page.locator('.tabela-parcelas tbody tr')).toHaveCount(3);
   await expect(page.locator('.tabela-parcelas tbody tr').first()).toContainText('R$ 49,68');
   await page.click('#btn-pagar');

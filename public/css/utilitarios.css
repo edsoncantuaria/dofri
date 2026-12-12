@@ -85,7 +85,7 @@
 .filtro-pill:active { transform: scale(.98); }
 .filtro-pill .num {
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--realce);
   color: var(--tinta);
   font-size: var(--fs-xs);

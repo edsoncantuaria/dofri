@@ -19,7 +19,7 @@
 }
 .btn-resolvidas[aria-pressed="true"] { border-style: solid; border-color: var(--selecao); background: var(--selecao); color: var(--ameixa); }
 .btn-resolvidas { margin-left: auto; min-height: 44px; }
-.btn-resolvidas .num { padding: 1px 7px; border-radius: 999px; background: var(--realce); color: var(--tinta); }
+.btn-resolvidas .num { padding: 1px 7px; border-radius: 8px; background: var(--realce); color: var(--tinta); }
 
 /* Menu "…" */
 .acoes-menu { position: relative; display: inline-flex; }

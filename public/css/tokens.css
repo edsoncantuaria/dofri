@@ -55,13 +55,13 @@
   --sp-32: 128px;
 
   /* Forma — balão com rabicho: raio 16, canto de origem 4 (canto inferior de quem fala) */
-  --radius-card: 16px 16px 16px 4px;
-  --radius-btn: 16px 16px 16px 4px;
-  --radius-balao: 16px 16px 16px 4px;      /* cliente: rabicho inferior-esquerdo */
-  --radius-balao-dir: 16px 16px 4px 16px;  /* assistente/equipe: rabicho inferior-direito */
-  --radius-chip: 16px 16px 16px 4px;
-  --radius-input: 16px 16px 16px 4px;
-  --radius-sm: 12px 12px 12px 4px;         /* blocos internos (citações, prévias, código) */
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-balao: 12px 12px 12px 4px;      /* cliente: rabicho inferior-esquerdo */
+  --radius-balao-dir: 12px 12px 4px 12px;  /* assistente/equipe: rabicho inferior-direito */
+  --radius-chip: 6px;
+  --radius-input: 8px;
+  --radius-sm: 8px;         /* blocos internos (citações, prévias, código) */
 
   /* Movimento — só transform e opacity */
   --dur-press: 80ms;     /* hover/press de botões e cartões (< 100 ms) */
@@ -131,7 +131,7 @@ img, svg { display: block; max-width: 100%; }
 /* Barras de rolagem no tom do produto (nada de cinza nativo) */
 * { scrollbar-width: thin; scrollbar-color: var(--superficie) transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: var(--superficie); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb { background: var(--superficie); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-thumb:hover { background: var(--linha); background-clip: content-box; }
 [hidden] { display: none !important; }
 
@@ -141,3 +141,16 @@ img, svg { display: block; max-width: 100%; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
+
+/* App: neutro profundo e quieto; ameixa e lima ficam como acento. Landing mantem o campo ameixa. */
+body:has(.app-shell) {
+  --ameixa: #17141C;
+  --superficie: #23202B;
+  --realce: #2C2836;
+  --linha: #403A4D;
+  --linha-forte: #948CA6;
+  --tinta-2: #C9C2D4;
+  --selecao: #E8E2F0;
+  background: #17141C;
+}
+.num, .kpi-valor, td, .preco { font-variant-numeric: tabular-nums; }

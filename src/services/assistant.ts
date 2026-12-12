@@ -6,6 +6,12 @@ import { DEFAULT_HOURS, DEFAULT_RULES, type AssistantConfig, type Tone } from '.
 
 export const assistantInput = z.object({
   name: z.string().trim().min(1).max(40),
+  photoUrl: z
+    .string()
+    .trim()
+    .max(360_000)
+    .refine((v) => v === '' || /^https:\/\//.test(v) || /^data:image\/(png|jpeg|webp);base64,/.test(v))
+    .default(''),
   tone: z.enum(['direta', 'calorosa', 'formal']),
   greeting: z.string().trim().max(500),
   afterHours: z.string().trim().max(500),
@@ -31,6 +37,7 @@ export const assistantInput = z.object({
 export type AssistantInput = z.infer<typeof assistantInput>;
 
 export interface AssistantView extends AssistantConfig {
+  photoUrl: string;
   notifyPanel: boolean;
   notifyNumber: string;
 }
@@ -40,6 +47,7 @@ export async function loadAssistant(db: AppDb, businessId: string): Promise<Assi
   if (!row) throw new Error('assistente_inexistente');
   return {
     name: row.name,
+    photoUrl: row.photoUrl ?? '',
     tone: row.tone as Tone,
     greeting: row.greeting,
     afterHours: row.afterHours,
@@ -75,6 +83,7 @@ export async function saveAssistant(db: AppDb, businessId: string, input: Assist
     .update(assistants)
     .set({
       name: input.name,
+      photoUrl: input.photoUrl,
       tone: input.tone,
       greeting: input.greeting,
       afterHours: input.afterHours,

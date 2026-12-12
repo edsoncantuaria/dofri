@@ -1,0 +1,1 @@
+ALTER TABLE assistants ADD COLUMN photo_url TEXT NOT NULL DEFAULT '';

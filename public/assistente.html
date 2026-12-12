@@ -34,6 +34,19 @@
               <span class="campo-ajuda">Ao salvar, o novo nome atualiza todas as telas do Bazex.</span>
             </div>
             <div class="campo">
+              <label>Foto da assistente (opcional)</label>
+              <span class="foto-campo" data-foto>
+                <span class="foto-previa" data-foto-previa></span>
+                <span class="foto-acoes">
+                  <button type="button" class="btn btn-secundario" data-foto-botao data-adicionar="Adicionar foto" data-trocar="Trocar foto">Adicionar foto</button>
+                  <button type="button" class="btn btn-secundario" data-foto-remover hidden>Remover</button>
+                  <span class="campo-ajuda" data-foto-ajuda data-erro="Foto acima de 240 KB. Escolha uma menor.">PNG, JPG ou WebP, até 240 KB.</span>
+                </span>
+                <input type="file" accept="image/png,image/jpeg,image/webp" class="controle-oculto" tabindex="-1" aria-label="Foto da assistente">
+                <input type="hidden" id="ass-foto" value="">
+              </span>
+            </div>
+            <div class="campo">
               <label for="ass-negocio">Nome do negócio</label>
               <input id="ass-negocio" class="input" type="text" required>
             </div>
