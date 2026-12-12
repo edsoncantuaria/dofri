@@ -1,16 +1,16 @@
-/* Sineta — landing: conversa de exemplo animada, resumo para a equipe e planos reais da API */
+/* Bazex — landing: conversa de exemplo animada, resumo para a equipe e planos reais da API */
 (function () {
   const S = window.SINETA;
   const $ = id => document.getElementById(id);
   const BOT = 'Assistente';
-  const MSG_SINETA = 'Essa eu não sei responder sem chutar. Já toquei a sineta e a equipe continua com você.';
+  const MSG_CHAMADO = 'Essa eu não sei responder sem chutar. Já chamei a equipe para continuar com você.';
   const EXEMPLO = {
     cliente: 'Cliente',
     mensagens: [
       { autor: 'cliente', hora: '10:02', texto: 'Oi! Quanto custa o banho para um cachorro médio?' },
       { autor: 'bot', hora: '10:02', texto: 'O banho completo para porte médio (10 a 22 kg) sai por R$ 75, com limpeza de ouvido e corte de unhas.', fonteId: 'exemplo', fonteTitulo: 'Preços de banho por porte', confianca: 'certeza' },
       { autor: 'cliente', hora: '10:03', texto: 'E vocês aceitam gato bravo no banho e tosa?' },
-      { autor: 'bot', hora: '10:03', texto: MSG_SINETA, tocouSineta: true, motivo: 'Pergunta sem resposta aprovada' },
+      { autor: 'bot', hora: '10:03', texto: MSG_CHAMADO, tocouSineta: true, motivo: 'Pergunta sem resposta aprovada' },
     ],
     resumo: {
       id: 'exemplo',
@@ -31,7 +31,7 @@
 
   function estadoHero(final) {
     status.innerHTML = final
-      ? `<span class="chip chip-alerta badge-sineta tocou troca-estado">${S.ico('sinetaOndas')}<span>Sineta · equipe chamada</span></span>`
+      ? `<span class="chip chip-alerta badge-sineta tocou troca-estado">${S.ico('sinetaOndas')}<span>Aguardando · equipe chamada</span></span>`
       : `<span class="chip troca-estado">${BOT} atendendo</span>`;
     if (final) S.tocarSinetaAnimacao(status.querySelector('.sineta-ico'));
   }
@@ -48,7 +48,7 @@
     el.remove();
   }
 
-  /* pergunta → digita → responde com fonte → pergunta sem resposta → digita → a sineta toca */
+  /* pergunta → digita → responde com fonte → pergunta sem resposta → digita → chama a equipe */
   async function ciclo(passos) {
     if (rodando) return;
     rodando = true;
@@ -85,7 +85,7 @@
     })));
     const passos = [...hero.querySelectorAll('[data-passo]')];
     botao.addEventListener('click', () => {
-      S.toast('A sineta tocou! A equipe recebeu o resumo da conversa.');
+      S.toast('Chamado enviado: a equipe recebeu o resumo da conversa.');
       if (S.reduzMovimento()) S.tocarSinetaAnimacao(status.querySelector('.sineta-ico'));
       else ciclo(passos);
     });
@@ -102,7 +102,7 @@
       <article class="plano-card ${p.destaque ? 'destaque' : ''}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <h3>Plano ${S.esc(p.nome)}</h3>
-          ${p.destaque ? '<span class="chip">Mais usado</span>' : ''}
+          ${p.destaque ? '<span class="chip">Recomendado</span>' : ''}
         </div>
         <div>
           <div class="plano-preco">${reais(p.precoCentavos)}<span style="font-size:var(--fs-sm);font-weight:500;">/mês</span></div>
@@ -123,11 +123,12 @@
     }
   }
 
-  ['logo-sineta', 'footer-sineta', 'palco-sineta-ico'].forEach(id => { $(id).innerHTML = S.ico('sineta'); });
+  ['logo-marca', 'footer-marca'].forEach(id => { $(id).innerHTML = S.ico('marca'); });
+  $('palco-sineta-ico').innerHTML = S.ico('sineta');
   $('seta-lacuna').innerHTML = S.ico('arrow');
   $('btn-palco-sineta').addEventListener('click', () => {
     S.tocarSinetaAnimacao($('palco-sineta-ico'));
-    S.toast('A sineta tocou! A equipe recebeu o resumo da conversa.');
+    S.toast('Chamado enviado: a equipe recebeu o resumo da conversa.');
   });
   montarHero();
   montarResumo();

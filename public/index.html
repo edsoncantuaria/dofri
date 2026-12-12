@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sineta — O atendente de WhatsApp com IA que não chuta</title>
-  <meta name="description" content="O bot do seu negócio responde o que você aprovou no WhatsApp e toca a sineta para a equipe quando não sabe.">
-  <meta property="og:title" content="Sineta — Atendente de WhatsApp com IA para pequeno negócio">
-  <meta property="og:description" content="Responde com as respostas que você aprovou, admite quando não sabe e toca a sineta com o resumo da conversa.">
+  <title>Bazex — bot de WhatsApp para o comércio do bairro</title>
+  <meta name="description" content="Bot de WhatsApp simples para lojinha, salão, pet shop e lanchonete: responde preço, horário e catálogo, recebe o pedido e chama você quando precisa.">
+  <meta property="og:title" content="Bazex — bot de WhatsApp para o comércio do bairro">
+  <meta property="og:description" content="Responde preço, horário e catálogo com o que você aprovou e chama o dono, com o resumo da conversa, quando precisa.">
   <meta property="og:image" content="/assets/og.png">
+  <meta name="theme-color" content="#2A1530">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/css/sineta.css">
@@ -17,11 +18,12 @@
   <header class="l-header">
     <div class="l-container l-header-in">
       <a class="marca" href="index.html">
-        <span class="marca-badge" id="logo-sineta"></span>
-        <span>Sineta</span>
+        <span class="marca-badge" id="logo-marca"></span>
+        <span>Bazex</span>
       </a>
       <nav class="l-nav" aria-label="Navegação da página">
-        <a href="#sineta">A sineta</a>
+        <a href="#para-quem">Para quem é</a>
+        <a href="#chamado">Quando chama você</a>
         <a href="#lacunas">Caderno de lacunas</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#planos">Planos</a>
@@ -36,8 +38,8 @@
   <main>
     <section class="l-container hero">
       <div>
-        <h1 class="hero-titulo">O bot do seu negócio responde o que você aprovou e toca a sineta quando não sabe.</h1>
-        <p class="hero-apoio">Atendimento no WhatsApp para pequeno negócio: a assistente cita a resposta que você escreveu e chama a sua equipe, com o resumo da conversa, na hora em que surge uma dúvida nova.</p>
+        <h1 class="hero-titulo">O WhatsApp da sua loja responde preço e horário, e chama você quando precisa.</h1>
+        <p class="hero-apoio">Bot simples para o comércio do bairro: lojinha, salão, pet shop e lanchonete. Ele responde preço, horário e catálogo com o que você escreveu, recebe o pedido e passa para você o que precisa de gente, com o resumo da conversa.</p>
         <div class="hero-bloco">
         <div class="hero-cta-wrap">
           <a class="btn btn-primario btn-lg" href="comecar.html">Criar conta e configurar</a>
@@ -50,27 +52,57 @@
         <div class="palco-topo">
           <div>
             <strong>Cliente</strong>
-            <div style="font-size:var(--fs-xs);color:var(--ameixa-clara);" id="hero-sub"></div>
+            <div style="font-size:var(--fs-xs);color: var(--tinta-2);" id="hero-sub"></div>
             <span class="palco-status" id="hero-status"></span>
           </div>
           <span class="selo-demo">EXEMPLO</span>
         </div>
         <div class="palco-corpo chat-lista" id="hero-chat" aria-live="polite"></div>
         <div class="palco-rodape">
-          <span style="font-size:var(--fs-xs);color:var(--ameixa-media);" id="hero-rodape"></span>
-          <button type="button" class="btn btn-secundario btn-sm" id="btn-hero-tocar">Tocar a sineta de novo</button>
+          <span style="font-size:var(--fs-xs);color: var(--tinta-2);" id="hero-rodape"></span>
+          <button type="button" class="btn btn-secundario btn-sm" id="btn-hero-tocar">Ver o chamado de novo</button>
         </div>
       </div>
     </section>
 
-    <section class="faixa-sineta tema-escuro" id="sineta">
+    <section class="secao l-container revelar" id="para-quem">
+      <div class="secao-head">
+        <h2>Feito para quem atende o bairro entre um cliente e outro.</h2>
+        <p>Você está no balcão, na cadeira do salão ou na chapa. O Bazex cuida das perguntas repetidas e avisa quando a conversa é com você.</p>
+      </div>
+      <ul class="publico-grid">
+        <li class="publico-item">
+          <h3>Lojinha</h3>
+          <p class="publico-fala">“Que horas vocês fecham no sábado?”</p>
+          <p>Responde o horário e o que está no catálogo que você cadastrou.</p>
+        </li>
+        <li class="publico-item">
+          <h3>Salão</h3>
+          <p class="publico-fala">“Quanto está a escova?”</p>
+          <p>Informa o preço aprovado. Encaixe e remarcação ficam com você.</p>
+        </li>
+        <li class="publico-item">
+          <h3>Pet shop</h3>
+          <p class="publico-fala">“Banho para porte médio é quanto?”</p>
+          <p>Responde por porte e chama você quando o caso foge do comum.</p>
+        </li>
+        <li class="publico-item">
+          <h3>Lanchonete</h3>
+          <p class="publico-fala">“Quero dois x-salada para retirar.”</p>
+          <p>Recebe o pedido e chama você para confirmar e fechar.</p>
+        </li>
+      </ul>
+      <p class="publico-fora">Não é para quem precisa de atendimento em vários idiomas, funil de vendas, agenda ou cobrança pelo chat.</p>
+    </section>
+
+    <section class="faixa-sineta" id="chamado">
       <div class="l-container faixa-sineta-grid revelar">
         <div style="display:flex;flex-direction:column;gap:var(--sp-5);">
-          <button type="button" class="sineta-palco-btn" id="btn-palco-sineta" aria-label="Tocar a sineta de balcão">
+          <button type="button" class="sineta-palco-btn" id="btn-palco-sineta" aria-label="Ver o aviso de chamado">
             <span id="palco-sineta-ico"></span>
           </button>
-          <h2 style="font-size:clamp(2rem,3.6vw,3rem);line-height:1.06;letter-spacing:-0.025em;">A sineta é a honestidade do bot.</h2>
-          <p style="color:var(--ameixa-clara);font-size:var(--fs-md);max-width:48ch;">Quando o cliente pergunta algo que você nunca aprovou, pede uma pessoa ou traz uma reclamação, a assistente para na hora e chama a sua equipe com o resumo pronto.</p>
+          <h2 style="font-size:clamp(2rem,3.6vw,3rem);line-height:1.06;letter-spacing:-0.025em;">Ele sabe a hora de chamar você.</h2>
+          <p style="color: var(--tinta-2);font-size:var(--fs-md);max-width:48ch;">Quando o cliente pergunta algo que você nunca aprovou, pede uma pessoa ou traz uma reclamação, o Bazex para na hora e chama você ou sua equipe com o resumo pronto.</p>
           <div>
             <a class="btn btn-claro" href="comecar.html">Começar agora</a>
           </div>
@@ -83,16 +115,16 @@
     <section class="secao l-container revelar" id="lacunas">
       <div class="secao-head">
         <h2>Toda pergunta sem resposta entra no caderno de lacunas.</h2>
-        <p>Você não precisa reler centenas de conversas: a Sineta agrupa o que a assistente não soube e transforma em resposta aprovada com um clique.</p>
+        <p>Você não precisa reler centenas de conversas: o Bazex agrupa o que a assistente não soube e transforma em resposta aprovada com um clique.</p>
       </div>
       <div class="lacuna-demo-grid">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
             <span class="chip freq freq-3 num">3 clientes perguntaram</span>
-            <span style="font-size:var(--fs-xs);color:var(--ameixa-media);">Banho e tosa</span>
+            <span style="font-size:var(--fs-xs);color: var(--tinta-2);">Banho e tosa</span>
           </div>
           <h3 style="margin-bottom:8px;">“Vocês aceitam gato bravo no banho e tosa?”</h3>
-          <p style="font-size:var(--fs-sm);color:var(--ameixa-media);margin-bottom:16px;">Origem: 3 conversas diferentes, de clientes diferentes.</p>
+          <p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:16px;">Origem: 3 conversas diferentes, de clientes diferentes.</p>
           <span class="chip">Exemplo ilustrativo</span>
         </div>
 
@@ -101,10 +133,10 @@
         <div class="card card-destaque">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
             <span class="chip chip-sucesso">Aprovada por você</span>
-            <span style="font-size:var(--fs-xs);color:var(--ameixa-media);">Ativa na hora</span>
+            <span style="font-size:var(--fs-xs);color: var(--tinta-2);">Ativa na hora</span>
           </div>
           <h3 style="margin-bottom:8px;">Atendimento de gatos agitados</h3>
-          <p style="font-size:var(--fs-sm);color:var(--ameixa-media);margin-bottom:16px;">“Atendemos felinos com horário exclusivo às quartas de manhã com o Diego, sem outros cães no espaço.”</p>
+          <p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:16px;">“Atendemos felinos com horário exclusivo às quartas de manhã com o Diego, sem outros cães no espaço.”</p>
           <span class="chip">Exemplo ilustrativo</span>
         </div>
       </div>
@@ -121,7 +153,7 @@
             <strong>Preços de banho por porte</strong>
             <span class="chip chip-sucesso">Ativa</span>
           </div>
-          <pre style="margin:0;padding:14px;background:var(--giz);border-radius:var(--radius-sm);font-family:var(--font-ui);font-size:var(--fs-sm);white-space:pre-wrap;color:var(--ameixa);">### Banho completo
+          <pre style="margin:0;padding:14px;background: var(--ameixa);border-radius:var(--radius-sm);font-family:var(--font-ui);font-size:var(--fs-sm);white-space:pre-wrap;color: var(--tinta);">### Banho completo
 - Porte pequeno (até 10 kg): R$ 55
 - Porte médio (10 a 22 kg): R$ 75
 - Porte grande (acima de 22 kg): R$ 95</pre>
@@ -129,7 +161,7 @@
         <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-4);">
           <div>
             <h3 style="margin-bottom:8px;">Controle do dono em cada detalhe</h3>
-            <p style="color:var(--ameixa-media);font-size:var(--fs-sm);">Você escolhe o nome da assistente, o tom de voz (direta, calorosa ou formal), o horário de atendimento e as regras exatas para tocar a sineta.</p>
+            <p style="color: var(--tinta-2);font-size:var(--fs-sm);">Você escolhe o nome da assistente, o tom de voz (direta, calorosa ou formal), o horário de atendimento e as regras exatas para chamar você.</p>
           </div>
         </div>
       </div>
@@ -146,12 +178,16 @@
     <section class="secao l-container revelar" style="padding-top:0;">
       <div class="secao-head">
         <h2>Perguntas diretas</h2>
-        <p>Sem letras miúdas: o que a Sineta faz no dia a dia da loja.</p>
+        <p>Sem letras miúdas: o que o Bazex faz no dia a dia da loja.</p>
       </div>
       <div class="faq-lista">
         <details class="faq-item" open>
           <summary>A IA pode inventar preço ou desconto?</summary>
-          <p>Não. A assistente só informa preço que está nas respostas aprovadas. Se o cliente pede orçamento especial, a sineta toca.</p>
+          <p>Não. A assistente só informa preço que está nas respostas aprovadas. Se o cliente pede orçamento especial, ele chama você.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como funciona quando chega um pedido?</summary>
+          <p>A conversa fica no painel. Cadastre “pedido” ou “encomenda” nas palavras-chave e a assistente chama você, com o resumo, para confirmar e fechar. O Bazex não cobra o cliente nem controla estoque.</p>
         </details>
         <details class="faq-item">
           <summary>Preciso trocar o número do WhatsApp?</summary>
@@ -174,10 +210,10 @@
       <div class="l-footer-grid">
         <div style="display:flex;flex-direction:column;gap:10px;max-width:46ch;">
           <a class="marca" href="index.html">
-            <span class="marca-badge" id="footer-sineta"></span>
-            <span>Sineta</span>
+            <span class="marca-badge" id="footer-marca"></span>
+            <span>Bazex</span>
           </a>
-          <p style="font-size:var(--fs-sm);color:var(--ameixa-clara);">Projeto aberto feito por <a href="https://edsondev.com.br" target="_blank" rel="noopener noreferrer" style="color:var(--branco);text-decoration:underline;">Edson Cantuaria</a> · Licença MIT.</p>
+          <p style="font-size:var(--fs-sm);color: var(--tinta-2);">Projeto aberto feito por <a href="https://edsondev.com.br" target="_blank" rel="noopener noreferrer" style="color: var(--tinta);text-decoration:underline;">Edson Cantuaria</a> · Licença MIT.</p>
         </div>
         <div class="l-footer-links">
           <a href="entrar.html">Entrar</a>
