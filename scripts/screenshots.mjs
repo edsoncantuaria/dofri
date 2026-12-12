@@ -6,8 +6,8 @@ import { chromium } from '@playwright/test';
 const BASE = process.env.SINETA_URL ?? 'http://127.0.0.1:8789';
 const SENHA = process.env.SEED_DEMO_PASSWORD;
 if (!SENHA) throw new Error('Defina SEED_DEMO_PASSWORD com a senha usada no npm run seed:demo.');
-const DEMO = { email: 'demo@sineta.test', senha: SENHA };
-const PUBLICAS = [['index', 1440, 900], ['comecar', 1440, 900], ['entrar', 1440, 900]];
+const DEMO = { email: 'demo@bazex.test', senha: SENHA };
+const PUBLICAS = [['index', 1440, 900], ['index', 390, 844], ['comecar', 1440, 900], ['entrar', 1440, 900]];
 const PAINEL = [
   ['conversas', 1440, 900], ['conversas', 390, 844], ['conversa', 1440, 900], ['conversa', 390, 844],
   ['lacunas', 1440, 900], ['respostas', 1440, 900], ['testar', 1440, 900], ['assistente', 1440, 900],
