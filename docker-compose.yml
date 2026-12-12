@@ -1,5 +1,5 @@
 # Stack local do WhatsApp (provedor WAHA): WAHA (gateway) + n8n (fluxos).
-# A Sineta em si roda com `npm run dev` (Workers + D1). Variáveis: veja .env.example.
+# O Bazex em si roda com `npm run dev` (Workers + D1). Variáveis: veja .env.example.
 # A Cloud API da Meta não usa esta stack: o webhook dela chega direto no Worker.
 name: sineta
 

@@ -107,7 +107,7 @@ const csvCell = (value: string | number): string => `"${String(value).replaceAll
 
 export function reportCsv(report: Report): string {
   const lines = [
-    ['dia', 'semana', 'resolvidas_pela_assistente', 'sinetas', 'total'],
+    ['dia', 'semana', 'resolvidas_pela_assistente', 'chamados', 'total'],
     ...report.diario.map((d) => [d.dia, d.semana, d.bot, d.sineta, d.total]),
   ];
   return `${lines.map((l) => l.map(csvCell).join(',')).join('\n')}\n`;

@@ -24,7 +24,7 @@ export function buildSummary(
     ? `${botName} já respondeu com as respostas aprovadas: ${sources.join(', ')}.`
     : `${botName} ainda não respondeu nada nesta conversa.`;
   const suggestion = {
-    regra: 'Ler a mensagem com calma e responder pessoalmente: a regra da sineta exige uma pessoa.',
+    regra: 'Ler a mensagem com calma e responder pessoalmente: a regra de chamado exige uma pessoa.',
     sem_resposta: 'Responder o cliente e, depois, transformar a dúvida em resposta aprovada no caderno de lacunas.',
     ia_indisponivel: 'Responder manualmente; a IA estava indisponível quando a mensagem chegou.',
   }[trigger];

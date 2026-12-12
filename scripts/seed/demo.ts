@@ -13,7 +13,7 @@ const data = demoJson as unknown as DemoData;
 /** Hora do relógio da demonstração original (10:20): as demais mensagens são relativas a ela. */
 const REFERENCE_MINUTES = 10 * 60 + 20;
 
-export const DEMO_EMAIL = 'demo@sineta.test';
+export const DEMO_EMAIL = 'demo@bazex.test';
 
 interface Ctx {
   db: AppDb;
@@ -152,7 +152,7 @@ async function seedHistory(ctx: Ctx): Promise<void> {
       const msgs: DemoMessage[] = isSineta
         ? [
             { autor: 'cliente', hora: mk(base, 5), texto: SINETA_QUESTIONS[seq % SINETA_QUESTIONS.length] ?? '' },
-            { autor: 'bot', hora: mk(base, 5), texto: 'Essa eu não sei responder sem chutar. Já toquei a sineta para a equipe.', confianca: 'duvida', tocouSineta: true },
+            { autor: 'bot', hora: mk(base, 5), texto: 'Essa eu não sei responder sem chutar. Já chamei a equipe.', confianca: 'duvida', tocouSineta: true },
             { autor: 'humano', hora: mk(base, 9), texto: 'Oi! Já vi sua mensagem e te respondo agora.', responsavel: person },
           ]
         : [

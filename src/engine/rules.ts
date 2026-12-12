@@ -23,15 +23,15 @@ export function extractReais(text: string): number[] {
 export function checkSinetaRules(text: string, rules: SinetaRules): RuleHit {
   const norm = normalize(text);
   if (rules.humanRequest && HUMAN.test(norm)) {
-    return { reason: 'Regra da sineta: cliente pediu para falar com uma pessoa' };
+    return { reason: 'Regra de chamado: cliente pediu para falar com uma pessoa' };
   }
   if (rules.complaint && COMPLAINT.test(norm)) {
-    return { reason: 'Regra da sineta: reclamação identificada' };
+    return { reason: 'Regra de chamado: reclamação identificada' };
   }
   if (rules.valueAbove && extractReais(text).some((v) => v > rules.valueAboveReais)) {
-    return { reason: `Regra da sineta: valor acima de R$ ${rules.valueAboveReais}` };
+    return { reason: `Regra de chamado: valor acima de R$ ${rules.valueAboveReais}` };
   }
   const keyword = rules.keywords.map(normalize).find((k) => k.length >= 3 && norm.includes(k));
-  if (keyword) return { reason: `Regra da sineta: palavra-chave “${keyword}”` };
+  if (keyword) return { reason: `Regra de chamado: palavra-chave “${keyword}”` };
   return null;
 }

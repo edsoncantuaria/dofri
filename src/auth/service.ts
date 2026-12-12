@@ -139,7 +139,7 @@ export async function requestReset(db: AppDb, env: Env, email: string, now: numb
   await db.insert(passwordResets).values({ tokenHash, userId: user.id, expiresAt: now + RESET_TTL });
   const sent = await sendMail(env, {
     to: user.email,
-    subject: 'Redefinir sua senha da Sineta',
+    subject: 'Redefinir sua senha do Bazex',
     text: `Use este link para escolher uma nova senha (vale por 1 hora e só pode ser usado uma vez):\n${env.APP_URL}/entrar.html?redefinir=${token}`,
   });
   if (!sent) await db.delete(passwordResets).where(eq(passwordResets.tokenHash, tokenHash));

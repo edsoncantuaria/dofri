@@ -140,6 +140,6 @@ test('relatórios contam as conversas do período e exportam CSV', async ({ page
   await expect(page.locator('#rel-total')).toHaveText(/^[1-9]\d*$/);
   const download = page.waitForEvent('download');
   await page.click('#btn-exportar-csv');
-  expect((await download).suggestedFilename()).toBe('sineta-hoje.csv');
+  expect((await download).suggestedFilename()).toBe('bazex-hoje.csv');
 });
 

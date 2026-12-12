@@ -13,7 +13,7 @@ afterEach(async () => {
 });
 
 const mail = { to: 'dona@exemplo.test', subject: 'Redefinir sua senha', text: 'Olá!\n.linha com ponto' };
-const config = (port: number) => ({ host: '127.0.0.1', port, user: 'u@exemplo.test', pass: 'segredo', from: 'Sineta <avisos@exemplo.test>' });
+const config = (port: number) => ({ host: '127.0.0.1', port, user: 'u@exemplo.test', pass: 'segredo', from: 'Bazex <avisos@exemplo.test>' });
 
 describe('escolha do transporte', () => {
   const env = (vars: Partial<Env>) => vars as Env;
@@ -38,7 +38,7 @@ describe('cliente SMTP', () => {
     await sendSmtp(config(server.port), mail);
     const [got] = server.mails;
     expect(got).toMatchObject({ auth: '\0u@exemplo.test\0segredo', from: '<avisos@exemplo.test>', to: '<dona@exemplo.test>' });
-    expect(got?.data).toContain('From: Sineta <avisos@exemplo.test>');
+    expect(got?.data).toContain('From: Bazex <avisos@exemplo.test>');
     expect(mailBody(got?.data ?? '')).toBe(mail.text);
   });
 

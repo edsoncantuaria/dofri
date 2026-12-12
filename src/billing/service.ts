@@ -53,7 +53,7 @@ export async function createCharge(
   }
   const preference = await createPreference(env, {
     chargeId,
-    title: `Sineta — plano ${plan.nome}`,
+    title: `Bazex — plano ${plan.nome}`,
     amountCents: due.dueNowCents,
     installments: due.installments,
   });
@@ -113,7 +113,7 @@ export async function payBalance(db: AppDb, env: Env, businessId: string, charge
   if (!isConfigured(env)) {
     return { ok: true, chargeId, configured: false, checkoutUrl: null, dueNowCents: balanceCents, balanceCents: 0 };
   }
-  const preference = await createPreference(env, { chargeId, title: 'Sineta — saldo do plano', amountCents: balanceCents, installments: 1 });
+  const preference = await createPreference(env, { chargeId, title: 'Bazex — saldo do plano', amountCents: balanceCents, installments: 1 });
   if (!preference) return { ok: false, error: 'checkout_indisponivel' };
   await db.update(charges).set({ preferenceId: preference.id, checkoutUrl: preference.checkoutUrl }).where(eq(charges.id, chargeId));
   return { ok: true, chargeId, configured: true, checkoutUrl: preference.checkoutUrl, dueNowCents: balanceCents, balanceCents: 0 };

@@ -22,7 +22,7 @@ export const PLANS: Plan[] = [
     precoCentavos: 14900,
     descricao: 'Para equipe pequena dividir o balcão.',
     destaque: true,
-    itens: ['1 número de WhatsApp', 'Até 2.000 conversas/mês', 'Até 5 pessoas na equipe', 'Regras da sineta + aviso no WhatsApp da equipe'],
+    itens: ['1 número de WhatsApp', 'Até 2.000 conversas/mês', 'Até 5 pessoas na equipe', 'Regras de chamado + aviso no WhatsApp da equipe'],
   },
   {
     id: 'rede',

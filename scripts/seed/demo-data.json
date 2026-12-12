@@ -484,7 +484,7 @@
     {
      "autor": "bot",
      "hora": "16:20",
-     "texto": "Essa eu não sei te confirmar com segurança. Já toquei a sineta para o Diego falar com você.",
+     "texto": "Essa eu não sei te confirmar com segurança. Já chamei o Diego para falar com você.",
      "confianca": "duvida",
      "tocouSineta": true
     },
@@ -516,7 +516,7 @@
     {
      "autor": "bot",
      "hora": "10:58",
-     "texto": "Não tenho uma resposta aprovada sobre gatos agitados. Já toquei a sineta para a Carla.",
+     "texto": "Não tenho uma resposta aprovada sobre gatos agitados. Já chamei a Carla.",
      "confianca": "duvida",
      "tocouSineta": true
     },
@@ -548,7 +548,7 @@
     {
      "autor": "bot",
      "hora": "14:15",
-     "texto": "Esse cuidado de pós-operatório eu prefiro não arriscar. Já toquei a sineta para a Carla.",
+     "texto": "Esse cuidado de pós-operatório eu prefiro não arriscar. Já chamei a Carla.",
      "confianca": "duvida",
      "tocouSineta": true
     },
@@ -580,7 +580,7 @@
     {
      "autor": "bot",
      "hora": "09:51",
-     "texto": "Para agendar com o Diego eu preciso da agenda dele. Já toquei a sineta para ele continuar.",
+     "texto": "Para agendar com o Diego eu preciso da agenda dele. Já chamei ele para continuar.",
      "confianca": "duvida",
      "tocouSineta": true
     },
@@ -612,7 +612,7 @@
     {
      "autor": "bot",
      "hora": "17:01",
-     "texto": "Não prometo desconto fora do que está aprovado. Já toquei a sineta para a Carla montar uma proposta.",
+     "texto": "Não prometo desconto fora do que está aprovado. Já chamei a Carla para montar uma proposta.",
      "confianca": "duvida",
      "tocouSineta": true
     },
@@ -641,7 +641,7 @@
     {
      "autor": "bot",
      "hora": "15:08",
-     "texto": "Essa eu não sei confirmar com segurança. Já toquei a sineta para a Renata.",
+     "texto": "Essa eu não sei confirmar com segurança. Já chamei a Renata.",
      "confianca": "duvida",
      "tocouSineta": true
     },
@@ -668,7 +668,7 @@
    "motivoSineta": "Pergunta sem resposta aprovada na base",
    "resumoEquipe": {
     "oQueQuer": "Quer saber se o banho e tosa aceita o Mingau, gato de 5 kg que fica estressado na água.",
-    "jaRespondido": "Bia respondeu o horário do banho e tosa (resposta aprovada) e, sem resposta sobre gato bravo, tocou a sineta.",
+    "jaRespondido": "Bia respondeu o horário do banho e tosa (resposta aprovada) e, sem resposta sobre gato bravo, chamou a equipe.",
     "sugestao": "Confirmar com o Diego se há horário calmo exclusivo para felinos."
    },
    "mensagens": [
@@ -693,7 +693,7 @@
     {
      "autor": "bot",
      "hora": "10:14",
-     "texto": "Essa eu não sei te confirmar com segurança. Já toquei a sineta para a Carla falar com você aqui rapidinho.",
+     "texto": "Essa eu não sei te confirmar com segurança. Já chamei a Carla para falar com você aqui rapidinho.",
      "confianca": "duvida",
      "tocouSineta": true
     }
@@ -709,7 +709,7 @@
    "esperaMin": 9,
    "janela24h": "21h 45min restantes",
    "ultimaMsgHora": "10:09",
-   "motivoSineta": "Regra da sineta: reclamação identificada",
+   "motivoSineta": "Regra de chamado: reclamação identificada",
    "resumoEquipe": {
     "oQueQuer": "Recebeu uma coleira tamanho P no pedido de ontem, mas comprou tamanho G para Golden.",
     "jaRespondido": "Bia reconheceu o erro na entrega e avisou que a equipe vai resolver a troca hoje.",
@@ -740,7 +740,7 @@
    "esperaMin": 14,
    "janela24h": "22h 02min restantes",
    "ultimaMsgHora": "10:04",
-   "motivoSineta": "Regra da sineta: orçamento acima de R$ 300",
+   "motivoSineta": "Regra de chamado: orçamento acima de R$ 300",
    "resumoEquipe": {
     "oQueQuer": "Fechar um pacote mensal de R$ 900 para 3 labradores e saber se há desconto.",
     "jaRespondido": "Bia passou o valor unitário de porte grande (R$ 95) e não prometeu desconto fora da base.",
@@ -768,7 +768,7 @@
     {
      "autor": "bot",
      "hora": "10:04",
-     "texto": "Como é um pacote especial para 3 pets, não quero te passar valor errado. Já toquei a sineta para a Carla montar essa proposta para você.",
+     "texto": "Como é um pacote especial para 3 pets, não quero te passar valor errado. Já chamei a Carla para montar essa proposta para você.",
      "confianca": "duvida",
      "tocouSineta": true
     }
@@ -918,7 +918,7 @@
     {
      "autor": "bot",
      "hora": "08:41",
-     "texto": "Claro! Já toquei a sineta para o Diego continuar aqui com você.",
+     "texto": "Claro! Já chamei o Diego para continuar aqui com você.",
      "confianca": "duvida",
      "tocouSineta": true
     },
@@ -943,7 +943,7 @@
    "motivoSineta": "Pergunta sem resposta aprovada na base",
    "resumoEquipe": {
     "oQueQuer": "Quer saber se o Sebastião, que tem displasia, pode fazer tosa com mesa elevada.",
-    "jaRespondido": "Bia informou o horário da tosa e, sem resposta sobre cães com displasia, tocou a sineta.",
+    "jaRespondido": "Bia informou o horário da tosa e, sem resposta sobre cães com displasia, chamou a equipe.",
     "sugestao": "Confirmar com o Diego se a mesa elevada atende cães com problema de quadril."
    },
    "mensagens": [
@@ -968,7 +968,7 @@
     {
      "autor": "bot",
      "hora": "10:18",
-     "texto": "Essa eu não sei te confirmar com segurança. Já toquei a sineta para a Carla falar com você aqui rapidinho.",
+     "texto": "Essa eu não sei te confirmar com segurança. Já chamei a Carla para falar com você aqui rapidinho.",
      "confianca": "duvida",
      "tocouSineta": true
     }

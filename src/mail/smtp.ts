@@ -88,14 +88,14 @@ export async function sendSmtp(config: SmtpConfig, mail: Mail, connect: typeof w
   const session = async (): Promise<void> => {
     let smtp = channel(socket);
     if ((await smtp.read()).code !== 220) throw new Error('smtp: saudação inesperada');
-    let hello = await smtp.command('EHLO sineta', 250, 'EHLO');
+    let hello = await smtp.command('EHLO bazex', 250, 'EHLO');
     if (!implicitTls) {
       if (hello.lines.some((l) => l.toUpperCase() === 'STARTTLS')) {
         await smtp.command('STARTTLS', 220, 'STARTTLS');
         smtp.release();
         socket = socket.startTls();
         smtp = channel(socket);
-        hello = await smtp.command('EHLO sineta', 250, 'EHLO');
+        hello = await smtp.command('EHLO bazex', 250, 'EHLO');
       } else if (!LOOPBACK.has(config.host)) {
         throw new Error('smtp: o servidor não oferece STARTTLS');
       }

@@ -37,7 +37,7 @@ export function isOpenNow(hours: BusinessHours, now: number): boolean {
 
 function sinetaText(assistant: AssistantConfig, open: boolean, intro: string): string {
   const who = assistant.responsible || 'a equipe';
-  const base = `${intro} Já toquei a sineta para ${who} continuar essa conversa com você.`;
+  const base = `${intro} Já chamei ${who} para continuar essa conversa com você.`;
   return open || !assistant.afterHours ? base : `${base} ${assistant.afterHours}`;
 }
 

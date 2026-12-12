@@ -1,5 +1,5 @@
 {
-  "name": "Sineta · e-mail de redefinição de senha",
+  "name": "Bazex · e-mail de redefinição de senha",
   "nodes": [
     {
       "parameters": {
@@ -9,7 +9,7 @@
         "options": {}
       },
       "id": "c0",
-      "name": "Sineta: pedido de e-mail",
+      "name": "Bazex: pedido de e-mail",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -63,10 +63,10 @@
     {
       "parameters": {
         "fromEmail": "={{ $env.MAIL_FROM }}",
-        "toEmail": "={{ $('Sineta: pedido de e-mail').item.json.body.to }}",
-        "subject": "={{ $('Sineta: pedido de e-mail').item.json.body.subject }}",
+        "toEmail": "={{ $('Bazex: pedido de e-mail').item.json.body.to }}",
+        "subject": "={{ $('Bazex: pedido de e-mail').item.json.body.subject }}",
         "emailFormat": "text",
-        "text": "={{ $('Sineta: pedido de e-mail').item.json.body.text }}",
+        "text": "={{ $('Bazex: pedido de e-mail').item.json.body.text }}",
         "options": {}
       },
       "id": "c2",
@@ -80,7 +80,7 @@
       "credentials": {
         "smtp": {
           "id": "smtp-sineta",
-          "name": "SMTP Sineta"
+          "name": "SMTP Bazex"
         }
       }
     },
@@ -120,7 +120,7 @@
     }
   ],
   "connections": {
-    "Sineta: pedido de e-mail": {
+    "Bazex: pedido de e-mail": {
       "main": [
         [
           {

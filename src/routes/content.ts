@@ -64,6 +64,6 @@ contentRoutes.get('/relatorios.csv', async (c) => {
   const period = parsePeriod(c.req.query('periodo'));
   const report = await buildReport(getDb(c.env.DB), c.get('user').businessId, period, Date.now());
   return new Response(reportCsv(report), {
-    headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="sineta-${period}.csv"` },
+    headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="bazex-${period}.csv"` },
   });
 });
