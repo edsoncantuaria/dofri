@@ -42,7 +42,6 @@ No celular:
 
 <img src="prints/conversas-390.png" alt="Conversas no celular" width="280"> <img src="prints/conversa-390.png" alt="Conversa aberta no celular" width="280">
 
-Alguns nomes internos seguem com o nome anterior do projeto para não quebrar instalações existentes (banco `sineta-db`, Worker `sineta`, variáveis `SINETA_*`, fluxos `sineta-*` do n8n e o header `x-sineta-secret`).
 
 ## Como rodar localmente
 

@@ -44,7 +44,6 @@ On mobile:
 
 <img src="prints/conversas-390.png" alt="Conversations on mobile" width="280"> <img src="prints/conversa-390.png" alt="Open conversation on mobile" width="280">
 
-A few internal names keep the project's previous name so existing installs don't break (`sineta-db` database, `sineta` Worker, `SINETA_*` variables, the n8n `sineta-*` flows and the `x-sineta-secret` header).
 
 ## Running locally
 
