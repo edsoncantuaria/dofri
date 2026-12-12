@@ -1,4 +1,4 @@
-# Sineta
+# Bazex
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
@@ -6,22 +6,24 @@
 
 **English** · [Português](README.md)
 
-**An AI WhatsApp attendant for small businesses: it only answers what the owner approved, and rings the bell when it doesn't know.**
+**A WhatsApp bot for neighbourhood shops: it answers prices, opening hours and catalogue questions with what the owner approved, and calls the owner when needed.**
 
-Sineta ("little bell") reads the messages arriving on a business's WhatsApp and answers using only the **answers the owner approved**, always citing the source. When a question has no approved answer, when the customer asks for a person or complains, or when a quote goes above a set amount, the assistant stops, alerts the team with a **conversation summary**, and the chat moves to the bell queue. Unanswered questions become **gaps** grouped in a notebook, and each gap turns into an approved answer in one click.
+Made for corner shops, salons, pet shops and snack bars. It is not a multilingual tourism concierge, nor a multichannel sales agent with funnels, scheduling or in-chat billing.
+
+Bazex reads the messages arriving on a business's WhatsApp and answers using only the **answers the owner approved**, always citing the source. When a question has no approved answer, when the customer asks for a person or complains, or when a quote goes above a set amount, the assistant stops, alerts the team with a **conversation summary**, and the chat moves to the waiting queue. Unanswered questions become **gaps** grouped in a notebook, and each gap turns into an approved answer in one click.
 
 The UI copy is in Brazilian Portuguese (the target market); code, docs and tests are written to be readable in English too.
 
-![Conversations: bell queue and open conversation](prints/conversas-1440.png)
+![Conversations: waiting queue and open conversation](prints/conversas-1440.png)
 
 ## What works today
 
 - **Accounts and multi-tenancy:** sign-up, login (PBKDF2 + `HttpOnly`/`Secure`/`SameSite=Lax` cookie, session in D1), login rate limiting, password reset through a single-use link sent by direct SMTP or by n8n. Each account only ever sees its own business.
-- **Support flow:** bell queue, take over, reply, internal note, resolve (with confirmation), hand back to the assistant, reopen; server-side search by name, phone and pet; the WhatsApp 24-hour window is enforced in the panel **and** on the server (outside it only an approved template can be sent).
-- **Answer engine:** greeting → bell rules → approved answer → AI restricted to approved answers → no answer. A bell rule does **not** create a gap; only an unanswered question does.
+- **Support flow:** waiting queue, take over, reply, internal note, resolve (with confirmation), hand back to the assistant, reopen; server-side search by name, phone and pet; the WhatsApp 24-hour window is enforced in the panel **and** on the server (outside it only an approved template can be sent).
+- **Answer engine:** greeting → call rules → approved answer → AI restricted to approved answers → no answer. A call rule does **not** create a gap; only an unanswered question does.
 - **Gap notebook:** groups similar questions, counts distinct customers, turns into an approved answer or gets ignored.
 - **Test the assistant:** a test chat running through the same engine as WhatsApp, flagged as a test, sending nothing.
-- **The assistant:** name, tone, greeting, hours, bell rules and the team's WhatsApp number (gets a summary on every bell).
+- **The assistant:** name, tone, greeting, hours, call rules and the team's WhatsApp number (gets a summary on every call).
 - **Reports:** computed from period events (today, 7 and 30 days), with CSV export.
 - **Plan and payment:** pay in full, installments (2–12×), half now, or partial payment (the balance is recorded). Mercado Pago Checkout Pro with `installments`, signature-validated webhook, payment re-fetched from the provider's API and refunds reflected on the charge. Without `MERCADOPAGO_ACCESS_TOKEN` and `MERCADOPAGO_WEBHOOK_SECRET` the screen says payment isn't configured. Each charge is one-off: there is no automatic renewal.
 - **Delivery:** the state of every sent message (sent, delivered, read, failed) is updated by the WAHA and Meta webhooks.
@@ -41,6 +43,8 @@ The UI copy is in Brazilian Portuguese (the target market); code, docs and tests
 On mobile:
 
 <img src="prints/conversas-390.png" alt="Conversations on mobile" width="280"> <img src="prints/conversa-390.png" alt="Open conversation on mobile" width="280">
+
+A few internal names keep the project's previous name so existing installs don't break (`sineta-db` database, `sineta` Worker, `SINETA_*` variables, the n8n `sineta-*` flows and the `x-sineta-secret` header).
 
 ## Running locally
 
@@ -147,9 +151,9 @@ Each business picks its provider under **A assistente → Conexão do WhatsApp**
 | What it is | [WAHA](https://waha.devlike.pro/docs/), a self-hosted gateway on top of WhatsApp Web | the official WhatsApp API |
 | To connect | scan a QR code | verified Meta business account and a registered number |
 | Risk | **unofficial** connection: the number can be blocked | no unofficial-connection risk |
-| Outside 24h | Sineta only allows a template, sent as text | only a **Meta-approved** template (`type: template`) |
-| Inbound | `WAHA → Sineta` | `Meta → Sineta` |
-| Outbound | `Sineta → n8n → WAHA` | `Sineta → Meta` |
+| Outside 24h | Bazex only allows a template, sent as text | only a **Meta-approved** template (`type: template`) |
+| Inbound | `WAHA → Bazex` | `Meta → Bazex` |
+| Outbound | `Bazex → n8n → WAHA` | `Bazex → Meta` |
 
 ![Choosing the WhatsApp provider in the panel](prints/conexao-1440.png)
 
@@ -163,7 +167,7 @@ Run on an always-on VPS or machine, after deploying and creating the account:
 4. Publish the n8n webhook over HTTPS (reverse proxy or Cloudflare Tunnel to port 5678, exposing only `/webhook/`) and use that URL in `N8N_OUTBOUND_URL`: the Worker can't reach `localhost`.
 5. In the WAHA dashboard (`/dashboard`), start the `default` session and scan the QR code.
 
-To send e-mail through n8n instead of direct SMTP: also import `sineta-email.json`, create the `SMTP Sineta` credential, fill `MAIL_FROM` and set `N8N_EMAIL_URL`.
+To send e-mail through n8n instead of direct SMTP: also import `sineta-email.json`, create the `SMTP Bazex` credential, fill `MAIL_FROM` and set `N8N_EMAIL_URL`.
 
 In development, use `SINETA_URL=http://host.docker.internal:8789`, run `npm run dev -- --ip 0.0.0.0` and point `N8N_OUTBOUND_URL` at `http://localhost:5678/webhook/sineta-outbound`.
 
@@ -173,12 +177,12 @@ Images are pinned in `docker-compose.yml` (WAHA NOWEB engine, no browser); upgra
 
 1. Create a Meta app with the WhatsApp product and store `META_ACCESS_TOKEN`, `META_APP_SECRET` and `META_VERIFY_TOKEN`.
 2. Point the webhook at `<APP_URL>/api/webhooks/meta`, with the same verify token, and subscribe to the `messages` field.
-3. In Sineta, choose **Meta Cloud API** and enter the `phone_number_id`.
-4. Get templates approved in Meta and register each name and language on the same screen. `{{nome}}` in Sineta's text maps to the template's `{{1}}` variable.
+3. In Bazex, choose **Meta Cloud API** and enter the `phone_number_id`.
+4. Get templates approved in Meta and register each name and language on the same screen. `{{nome}}` in Bazex's text maps to the template's `{{1}}` variable.
 
 D1 only stores non-secrets. Access token, app secret and verify token are Worker secrets, so **one installation serves one Meta app**; each `phone_number_id` belongs to a single business.
 
-Current limits: text messages only; the bell notice to the team number is free text, so through Meta it only arrives if that number wrote in the last 24 hours. The providers are tested against stand-ins: validate with your own number before opening to customers.
+Current limits: text messages only; the call notice to the team number is free text, so through Meta it only arrives if that number wrote in the last 24 hours. The providers are tested against stand-ins: validate with your own number before opening to customers.
 
 ## Architecture
 
@@ -200,10 +204,10 @@ Decisions worth knowing:
 
 - **Database-free engine.** `decide()` takes text, settings and answers and returns a decision. That's why the test chat and WhatsApp share exactly the same path.
 - **The AI never invents.** The model only sees approved answers and must return the `answerId` it used; an unknown id becomes "no answer".
-- **Gap ≠ bell by rule.** Complaints, requests for a human and amounts over the limit ring the bell without polluting the notebook.
+- **Gap ≠ call by rule.** Complaints, requests for a human and amounts over the limit call the team without polluting the notebook.
 - **Panel and server enforce the same rules.** The 24-hour window and the "resolve" confirmation are checked in the API, not just in the browser.
 - **Payments never trust the webhook body.** The signature is validated and the payment is re-fetched from Mercado Pago before any credit; replaying the webhook doesn't add twice.
-- **No dead controls.** Non-configurable rules (an unanswered question always rings the bell; prices only come from approved answers) are shown as notes, not toggles. `/estados.html` became the **System status** page, read from the real environment.
+- **No dead controls.** Non-configurable rules (an unanswered question always calls the team; prices only come from approved answers) are shown as notes, not toggles. `/estados.html` became the **System status** page, read from the real environment.
 
 ## Tests
 
@@ -214,8 +218,8 @@ npm run test:e2e    # Playwright: boots wrangler dev --local with migrated + see
 npm run screenshots # regenerates prints/ (npm run dev + seed:demo, same SEED_DEMO_PASSWORD in both)
 ```
 
-- **Vitest (100 tests):** WAHA and Meta providers (fixtures, verification, signature, ignored statuses, text vs. template), answer engine, bell × gap, 24-hour window, suggestions, search, authentication (sign-up, expiry, rate limiting, password reset via SMTP and n8n), SMTP client, WAHA HMAC, delivery states, refunds, installments and partial payment, webhook signature, idempotent credit, tenant isolation.
-- **Playwright (75 tests):** full flows (provider choice, inbound through both webhooks, reply inside the window, approved template outside it, onboarding, login, password reset through n8n, incoming message → sourced answer → bell → take over → reply → note → resolve with confirmation, search, gap → answer, test chat, installment and partial plans with webhook) and **quality at 1440, 1366, 768 and 390 px** across the 13 screens: no console errors, no horizontal scroll, no external requests, AA contrast (axe) and touch targets ≥ 44 px on phone/tablet. Run captures go to `capturas/` (git-ignored).
+- **Vitest (100 tests):** WAHA and Meta providers (fixtures, verification, signature, ignored statuses, text vs. template), answer engine, call × gap, 24-hour window, suggestions, search, authentication (sign-up, expiry, rate limiting, password reset via SMTP and n8n), SMTP client, WAHA HMAC, delivery states, refunds, installments and partial payment, webhook signature, idempotent credit, tenant isolation.
+- **Playwright (75 tests):** full flows (provider choice, inbound through both webhooks, reply inside the window, approved template outside it, onboarding, login, password reset through n8n, incoming message → sourced answer → call → take over → reply → note → resolve with confirmation, search, gap → answer, test chat, installment and partial plans with webhook) and **quality at 1440, 1366, 768 and 390 px** across the 13 screens: no console errors, no horizontal scroll, no external requests, AA contrast (axe) and touch targets ≥ 44 px on phone/tablet. Run captures go to `capturas/` (git-ignored).
 - No test calls an external service: providers, AI and SMTP are local stand-ins.
 
 ## License

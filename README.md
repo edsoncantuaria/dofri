@@ -1,4 +1,4 @@
-# Sineta
+# Bazex
 
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-estrito-3178c6)
@@ -6,20 +6,22 @@
 
 [English](README.en.md) · **Português**
 
-**Atendente de WhatsApp com IA para pequeno negócio: responde só o que o dono aprovou e toca a sineta quando não sabe.**
+**Bot de WhatsApp para o comércio do bairro: responde preço, horário e catálogo com o que o dono aprovou e chama o dono quando precisa.**
 
-A Sineta lê as mensagens que chegam no WhatsApp do negócio e responde usando apenas as **respostas aprovadas** pelo dono, sempre citando a fonte. Quando a pergunta não tem resposta aprovada, quando o cliente pede uma pessoa ou reclama, ou quando o orçamento passa de um valor definido, a assistente para, avisa a equipe com um **resumo da conversa** e a conversa sobe para a fila da sineta. Perguntas sem resposta viram **lacunas** agrupadas no caderno, e cada lacuna vira uma resposta aprovada com um clique.
+Para lojinha, salão, pet shop e lanchonete. Não é atendente multilíngue de turismo nem vendedor multicanal com funil, agenda ou cobrança pelo chat.
 
-![Conversas: fila da sineta e conversa aberta](prints/conversas-1440.png)
+O Bazex lê as mensagens que chegam no WhatsApp do negócio e responde usando apenas as **respostas aprovadas** pelo dono, sempre citando a fonte. Quando a pergunta não tem resposta aprovada, quando o cliente pede uma pessoa ou reclama, ou quando o orçamento passa de um valor definido, a assistente para, avisa a equipe com um **resumo da conversa** e a conversa sobe para a fila de espera. Perguntas sem resposta viram **lacunas** agrupadas no caderno, e cada lacuna vira uma resposta aprovada com um clique.
+
+![Conversas: fila de espera e conversa aberta](prints/conversas-1440.png)
 
 ## O que já funciona
 
 - **Conta e multi-negócio:** cadastro, login (PBKDF2 + cookie `HttpOnly`/`Secure`/`SameSite=Lax`, sessão no D1), limite de tentativas de login, recuperação de senha com link de uso único enviado por SMTP direto ou pelo n8n. Cada conta enxerga só o próprio negócio.
-- **Atendimento:** fila da sineta, assumir, responder, nota interna, resolver (com confirmação), devolver para a assistente, reabrir; busca no servidor por nome, telefone e pet; janela de 24 horas do WhatsApp aplicada no painel **e** no servidor (fora dela só modelo aprovado).
-- **Motor de resposta:** saudação → regras da sineta → resposta aprovada → IA restrita às respostas aprovadas → sem resposta. Regra da sineta **não** gera lacuna; só pergunta sem resposta gera.
+- **Atendimento:** fila de espera, assumir, responder, nota interna, resolver (com confirmação), devolver para a assistente, reabrir; busca no servidor por nome, telefone e pet; janela de 24 horas do WhatsApp aplicada no painel **e** no servidor (fora dela só modelo aprovado).
+- **Motor de resposta:** saudação → regras de chamado → resposta aprovada → IA restrita às respostas aprovadas → sem resposta. Regra de chamado **não** gera lacuna; só pergunta sem resposta gera.
 - **Caderno de lacunas:** agrupa perguntas parecidas, conta clientes distintos, vira resposta aprovada ou é ignorada.
 - **Testar a assistente:** chat de teste pelo mesmo motor do WhatsApp, marcado como teste, que não envia nada.
-- **A assistente:** nome, tom, saudação, horário, regras da sineta e WhatsApp da equipe (recebe um resumo a cada sineta).
+- **A assistente:** nome, tom, saudação, horário, regras de chamado e WhatsApp da equipe (recebe um resumo a cada chamado).
 - **Relatórios:** calculados dos eventos do período (hoje, 7 e 30 dias), com exportação em CSV.
 - **Plano e pagamento:** à vista, parcelado em 2–12×, metade agora e pagamento parcial (o saldo fica registrado). Checkout Pro do Mercado Pago com `installments`, webhook com assinatura validada, pagamento relido na API do provedor e estorno refletido na cobrança. Sem `MERCADOPAGO_ACCESS_TOKEN` e `MERCADOPAGO_WEBHOOK_SECRET` a tela diz que o pagamento não está configurado. Cada cobrança é avulsa: não há renovação automática.
 - **Entrega:** o estado de cada mensagem enviada (enviada, entregue, lida, falhou) é atualizado pelos webhooks do WAHA e da Meta.
@@ -39,6 +41,8 @@ A Sineta lê as mensagens que chegam no WhatsApp do negócio e responde usando a
 No celular:
 
 <img src="prints/conversas-390.png" alt="Conversas no celular" width="280"> <img src="prints/conversa-390.png" alt="Conversa aberta no celular" width="280">
+
+Alguns nomes internos seguem com o nome anterior do projeto para não quebrar instalações existentes (banco `sineta-db`, Worker `sineta`, variáveis `SINETA_*`, fluxos `sineta-*` do n8n e o header `x-sineta-secret`).
 
 ## Como rodar localmente
 
@@ -145,9 +149,9 @@ Cada negócio escolhe o provedor em **A assistente → Conexão do WhatsApp** (o
 | O que é | [WAHA](https://waha.devlike.pro/docs/), gateway self-hosted que usa o WhatsApp Web | API oficial do WhatsApp |
 | Para conectar | ler um QR code | conta business verificada na Meta e número cadastrado |
 | Risco | conexão **não oficial**: o número pode ser bloqueado | sem risco por conexão não oficial |
-| Fora das 24h | a Sineta só deixa enviar um modelo, que sai como texto | só modelo **aprovado pela Meta** (`type: template`) |
-| Entrada | `WAHA → Sineta` | `Meta → Sineta` |
-| Saída | `Sineta → n8n → WAHA` | `Sineta → Meta` |
+| Fora das 24h | o Bazex só deixa enviar um modelo, que sai como texto | só modelo **aprovado pela Meta** (`type: template`) |
+| Entrada | `WAHA → Bazex` | `Meta → Bazex` |
+| Saída | `Bazex → n8n → WAHA` | `Bazex → Meta` |
 
 ![Escolha do provedor de WhatsApp no painel](prints/conexao-1440.png)
 
@@ -161,7 +165,7 @@ Rode numa VPS ou máquina sempre ligada, depois do deploy e de criar a conta:
 4. Publique o webhook do n8n em HTTPS (proxy reverso ou Cloudflare Tunnel para a porta 5678, expondo só `/webhook/`) e use essa URL em `N8N_OUTBOUND_URL`: o Worker não alcança `localhost`.
 5. No painel do WAHA (`/dashboard`), inicie a sessão `default` e leia o QR code.
 
-Para o e-mail sair pelo n8n em vez do SMTP direto: importe também `sineta-email.json`, crie a credencial `SMTP Sineta`, preencha `MAIL_FROM` e defina `N8N_EMAIL_URL`.
+Para o e-mail sair pelo n8n em vez do SMTP direto: importe também `sineta-email.json`, crie a credencial `SMTP Bazex`, preencha `MAIL_FROM` e defina `N8N_EMAIL_URL`.
 
 Em desenvolvimento, use `SINETA_URL=http://host.docker.internal:8789`, rode `npm run dev -- --ip 0.0.0.0` e aponte `N8N_OUTBOUND_URL` para `http://localhost:5678/webhook/sineta-outbound`.
 
@@ -171,12 +175,12 @@ As imagens estão fixadas no `docker-compose.yml` (engine NOWEB do WAHA, sem nav
 
 1. Crie o app na Meta com o produto WhatsApp e cadastre `META_ACCESS_TOKEN`, `META_APP_SECRET` e `META_VERIFY_TOKEN`.
 2. Aponte o webhook para `<APP_URL>/api/webhooks/meta`, com o mesmo token de verificação, e assine o campo `messages`.
-3. Na Sineta, escolha **Meta Cloud API** e informe o `phone_number_id`.
-4. Aprove os modelos no painel da Meta e registre o nome e o idioma de cada um na mesma tela. `{{nome}}` no texto da Sineta corresponde à variável `{{1}}` do modelo.
+3. No Bazex, escolha **Meta Cloud API** e informe o `phone_number_id`.
+4. Aprove os modelos no painel da Meta e registre o nome e o idioma de cada um na mesma tela. `{{nome}}` no texto do Bazex corresponde à variável `{{1}}` do modelo.
 
 O D1 guarda só o que não é segredo. Token, app secret e token de verificação são secrets do Worker, então **uma instalação atende um app da Meta**; cada `phone_number_id` pertence a um único negócio.
 
-Limites atuais: só mensagens de texto; o aviso da sineta para o número da equipe é texto livre, então pela Meta só chega se esse número escreveu nas últimas 24 horas. Os provedores são testados com dublês: valide com o seu número antes de abrir para clientes.
+Limites atuais: só mensagens de texto; o aviso de chamado para o número da equipe é texto livre, então pela Meta só chega se esse número escreveu nas últimas 24 horas. Os provedores são testados com dublês: valide com o seu número antes de abrir para clientes.
 
 ## Arquitetura
 
@@ -198,10 +202,10 @@ Decisões que valem saber:
 
 - **Motor sem banco.** `decide()` recebe texto, configuração e respostas e devolve uma decisão. É por isso que o chat de teste e o WhatsApp usam exatamente o mesmo caminho.
 - **A IA nunca inventa.** O modelo recebe só as respostas aprovadas e precisa devolver o `answerId` que usou; id desconhecido vira "sem resposta".
-- **Lacuna ≠ sineta por regra.** Reclamação, pedido de humano e valor acima do limite tocam a sineta sem poluir o caderno.
+- **Lacuna ≠ chamado por regra.** Reclamação, pedido de humano e valor acima do limite chamam a equipe sem poluir o caderno.
 - **Painel e servidor aplicam as mesmas regras.** A janela de 24 horas e a confirmação de "resolver" são checadas na API, não só no navegador.
 - **Pagamento sem confiar no corpo do webhook.** A assinatura é validada e o pagamento é relido na API do Mercado Pago antes de qualquer baixa; repetir o webhook não soma duas vezes.
-- **Telas sem controle morto.** Regras que não são configuráveis (pergunta sem resposta sempre toca a sineta; preço só do que está aprovado) aparecem como aviso, não como interruptor. `/estados.html` virou o **Status do sistema**, lido do ambiente real.
+- **Telas sem controle morto.** Regras que não são configuráveis (pergunta sem resposta sempre chama a equipe; preço só do que está aprovado) aparecem como aviso, não como interruptor. `/estados.html` virou o **Status do sistema**, lido do ambiente real.
 
 ## Testes
 
@@ -212,8 +216,8 @@ npm run test:e2e    # Playwright: sobe wrangler dev --local com D1 migrado + see
 npm run screenshots # regenera prints/ (npm run dev + seed:demo, com SEED_DEMO_PASSWORD igual nos dois)
 ```
 
-- **Vitest (100 testes):** provedores WAHA e Meta (fixtures, verificação, assinatura, status ignorado, texto × modelo), motor de resposta, sineta × lacuna, janela de 24 horas, sugestões, busca, autenticação (cadastro, expiração, limite de tentativas, redefinição de senha por SMTP e n8n), cliente SMTP, HMAC do WAHA, estados de entrega, estorno, parcelas e pagamento parcial, assinatura do webhook, idempotência da baixa, isolamento entre negócios.
-- **Playwright (75 testes):** fluxos completos (escolha do provedor, entrada pelos dois webhooks, resposta na janela, modelo aprovado fora dela, onboarding, login, recuperação de senha pelo n8n, mensagem recebida → resposta com fonte → sineta → assumir → responder → nota → resolver com confirmação, busca, lacuna → resposta, chat de teste, plano parcelado e parcial com webhook) e **qualidade em 1440, 1366, 768 e 390 px** nas 13 telas: sem erro de console, sem rolagem horizontal, sem requisição externa, contraste AA (axe) e alvos de toque ≥ 44 px no celular/tablet. As capturas da execução ficam em `capturas/` (ignorada pelo git).
+- **Vitest (100 testes):** provedores WAHA e Meta (fixtures, verificação, assinatura, status ignorado, texto × modelo), motor de resposta, chamado × lacuna, janela de 24 horas, sugestões, busca, autenticação (cadastro, expiração, limite de tentativas, redefinição de senha por SMTP e n8n), cliente SMTP, HMAC do WAHA, estados de entrega, estorno, parcelas e pagamento parcial, assinatura do webhook, idempotência da baixa, isolamento entre negócios.
+- **Playwright (75 testes):** fluxos completos (escolha do provedor, entrada pelos dois webhooks, resposta na janela, modelo aprovado fora dela, onboarding, login, recuperação de senha pelo n8n, mensagem recebida → resposta com fonte → chamado → assumir → responder → nota → resolver com confirmação, busca, lacuna → resposta, chat de teste, plano parcelado e parcial com webhook) e **qualidade em 1440, 1366, 768 e 390 px** nas 13 telas: sem erro de console, sem rolagem horizontal, sem requisição externa, contraste AA (axe) e alvos de toque ≥ 44 px no celular/tablet. As capturas da execução ficam em `capturas/` (ignorada pelo git).
 - Nenhum teste chama serviços externos: provedores, IA e SMTP são servidores de mentira locais.
 
 ## Licença

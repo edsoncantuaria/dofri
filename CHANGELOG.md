@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0
+
+### Alterado
+- O produto passa a se chamar **Bazex**: marca, ícone, telas, e-mails, cobranças, CSV (`bazex-<período>.csv`, coluna `sinetas` agora `chamados`) e documentação.
+- A "sineta" vira chamado: o estado da fila é "Aguardando" e a assistente avisa que chamou a equipe.
+- Fundo ameixa em todas as telas, forma de balão (raio 16/4) e estados em três cores com ícone e rótulo: respondido (lima), aguardando (lilás) e falha (coral).
+- Landing voltada ao comércio do bairro (lojinha, salão, pet shop, lanchonete).
+- Identificadores internos (`sineta-db`, Worker, `SINETA_*`, fluxos do n8n, cabeçalho e cookie) não mudam: atualizar não pede migração.
+
+### Corrigido
+- No celular, o degradê da barra inferior não cobre mais as páginas que não têm a barra.
+
 ## 1.1.0
 
 ### Alterado (exige ação em instalações existentes)
