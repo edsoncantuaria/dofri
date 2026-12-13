@@ -50,7 +50,6 @@
     $('tabela-equipe').innerHTML = r.equipe.length
       ? r.equipe.map(p => `<tr><td>${esc(p.nome)}</td><td class="num">${p.resolvidas}</td></tr>`).join('')
       : linhasVazias(2, 'Nenhuma conversa foi resolvida por uma pessoa neste período.');
-    $('nota-equipe').innerHTML = `Equipe: <strong class="num">${r.resolvidasHumano}</strong> ${r.resolvidasHumano === 1 ? 'resolvida' : 'resolvidas'} no período.`;
   }
 
   async function carregar() {

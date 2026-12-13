@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { STUB, criarConta, importarRespostas, receber, type Conta } from './helpers';
+import { APP_URL, STUB, criarConta, importarRespostas, receber, type Conta } from './helpers';
 
 const RESPOSTAS = [
   '### Preços de banho',
@@ -12,7 +12,7 @@ const RESPOSTAS = [
 let conta: Conta;
 
 test.beforeAll(async ({ browser }) => {
-  const contexto = await browser.newContext({ baseURL: 'http://127.0.0.1:18790' });
+  const contexto = await browser.newContext({ baseURL: APP_URL });
   conta = await criarConta(contexto.request, 'Pet Shop E2E');
   await importarRespostas(contexto.request, RESPOSTAS);
   await contexto.close();
@@ -24,7 +24,7 @@ test.beforeEach(async ({ page, request }) => {
   expect(entrada.ok()).toBe(true);
   const cookie = (entrada.headers()['set-cookie'] ?? '').split(';')[0] ?? '';
   const [nome, valor] = cookie.split('=');
-  await page.context().addCookies([{ name: nome ?? '', value: valor ?? '', url: 'http://127.0.0.1:18790' }]);
+  await page.context().addCookies([{ name: nome ?? '', value: valor ?? '', url: APP_URL }]);
 });
 
 const abrirConversa = async (page: Page, id: string) => {

@@ -3,6 +3,7 @@
 import { createServer } from 'node:http';
 import { URL } from 'node:url';
 
+const STUB_PORT = Number(process.env.E2E_STUB_PORT || 28791);
 const SECRET = 'e2e-n8n-secret';
 const WAHA_KEY = 'e2e-waha-key';
 const META_TOKEN = 'e2e-meta-token';
@@ -57,7 +58,7 @@ createServer(async (req, res) => {
     // Faz o papel do fluxo do n8n: repassa ao WAHA com a API key, como em n8n/sineta-outbound.json.
     const body = await readJson(req);
     state.outbound.push(body);
-    const enviado = await fetch('http://127.0.0.1:28791/waha/api/sendText', {
+    const enviado = await fetch(`http://127.0.0.1:${STUB_PORT}/waha/api/sendText`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': WAHA_KEY },
       body: JSON.stringify({ session: 'default', chatId: body.chatId, text: body.text }),
@@ -83,7 +84,7 @@ createServer(async (req, res) => {
   }
   if (req.method === 'POST' && url.pathname === '/mp/checkout/preferences') {
     const body = await readJson(req);
-    return send(res, 201, { id: `pref-${body.external_reference}`, init_point: `http://127.0.0.1:28791/checkout/${body.external_reference}` });
+    return send(res, 201, { id: `pref-${body.external_reference}`, init_point: `http://127.0.0.1:${STUB_PORT}/checkout/${body.external_reference}` });
   }
   if (url.pathname.startsWith('/checkout/')) {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -92,4 +93,4 @@ createServer(async (req, res) => {
   const pagamento = /^\/mp\/v1\/payments\/(.+)$/.exec(url.pathname);
   if (pagamento && state.payments.has(pagamento[1])) return send(res, 200, state.payments.get(pagamento[1]));
   return send(res, 404, { erro: 'nao_encontrado' });
-}).listen(28791, '127.0.0.1');
+}).listen(STUB_PORT, '127.0.0.1');

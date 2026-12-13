@@ -6,7 +6,7 @@
   const ERROS = {
     janela_fechada: 'Fora da janela de 24 horas só um modelo aprovado pode ser enviado.',
     conversa_resolvida: 'Esta conversa já foi resolvida.',
-    nao_encontrada: 'Esta conversa não foi encontrada.',
+    nao_encontrada: 'Conversa não encontrada.',
     confirmacao_necessaria: 'Confirme a ação para continuar.',
     modelo_invalido: 'Esse modelo não está disponível.',
     modelo_nao_aprovado: 'Esse modelo ainda não tem aprovação da Meta registrada. Informe o nome aprovado antes de usar fora das 24 horas.',

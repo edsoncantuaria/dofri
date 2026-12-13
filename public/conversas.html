@@ -21,7 +21,6 @@
               data-info-titulo="Como funciona a fila de espera"
               data-info="Quando a assistente não encontra resposta aprovada, identifica reclamação ou recebe um valor acima do limite que você definiu, ela chama a equipe. A conversa sobe para a fila em destaque com tempo de espera e resumo pronto.">i</button>
           </div>
-          <p class="pagina-apoio so-desktop">Acompanhe o que a <span data-assistente-nome>Bia</span> está respondendo e assuma rápido quando ela chamar.</p>
           <p class="pagina-apoio so-mobile" style="font-size:var(--fs-sm);" id="neg-linha"></p>
         </div>
         <div class="pagina-acoes periodo-seletor">
@@ -34,12 +33,14 @@
         </div>
       </div>
 
-      <p class="linha-resumo" aria-label="Resumo do período">
-        <strong id="kpi-periodo">Período</strong><span aria-hidden="true">·</span>
-        <span><strong class="num" id="kpi-total">0</strong> <span id="kpi-bot-detalhe">conversas</span></span><span aria-hidden="true">·</span>
-        <span><strong class="num" id="kpi-taxa">0%</strong> resolvidas pela <span data-assistente-nome>Bia</span></span><span aria-hidden="true">·</span>
-        <a class="linha-resumo-acao" href="lacunas.html"><strong class="num" id="kpi-lacunas">0</strong> <span id="kpi-lacunas-rot">lacunas abertas</span> <span aria-hidden="true">→</span></a>
-      </p>
+      <div class="linha-resumo" aria-label="Resumo do período">
+        <span class="linha-resumo-texto">
+          <span id="kpi-periodo">Período</span><span aria-hidden="true"> · </span>
+          <span><span class="num" id="kpi-total">0</span> <span id="kpi-bot-detalhe">conversas</span></span><span aria-hidden="true"> · </span>
+          <span><span class="num" id="kpi-taxa">0%</span> resolvidas pela <span data-assistente-nome>Bia</span></span>
+        </span>
+        <a class="chip linha-resumo-badge" href="lacunas.html"><span class="num" id="kpi-lacunas">0</span> <span id="kpi-lacunas-rot">lacunas abertas</span> <span aria-hidden="true">→</span></a>
+      </div>
 
       <div class="fila-controles">
         <div class="busca-conversas" id="busca-wrap">
@@ -51,14 +52,13 @@
         <button type="button" class="btn-resolvidas" id="btn-resolvidas" aria-pressed="false">Resolvidas <span class="num" id="num-resolvidas">0</span></button>
       </div>
 
-      <div class="filtros-rotulo">Fila ativa agora</div>
       <div class="filtros-linha">
         <div class="filtros-bar" id="filtros-bar" role="tablist" aria-label="Filtrar a fila ativa"></div>
       </div>
 
-      <div class="inbox-grid">
-        <section class="conv-lista" id="conv-lista" aria-label="Lista de conversas"></section>
-        <section class="painel-lateral" id="painel-lateral" aria-label="Conversa selecionada"></section>
+      <section class="conv-lista" id="conv-lista" aria-label="Lista de conversas"></section>
+      <div class="drawer-fundo" id="conv-drawer-fundo" hidden>
+        <section class="drawer-painel painel-lateral" id="painel-lateral" role="dialog" aria-modal="true" aria-label="Conversa selecionada"></section>
       </div>
     </main>
   </div>

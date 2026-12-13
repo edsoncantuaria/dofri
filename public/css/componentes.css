@@ -305,7 +305,7 @@
 .seletor{position:relative;display:block;width:100%}
 .seletor-botao{width:100%;min-height:36px;padding:6px 32px 6px 10px;position:relative;border:1px solid var(--linha-forte);border-radius:6px;background:var(--superficie);color:var(--tinta);font:inherit;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
 .seletor-seta{position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg)}
-.seletor-caixa,.calendario-caixa{position:fixed;z-index:120;max-height:min(320px,calc(100dvh - 24px));overflow:auto;padding:4px;border:1px solid var(--linha);border-radius:6px;background:var(--superficie);color:var(--tinta);box-shadow:0 4px 16px rgba(16,24,40,.12)}
+.seletor-caixa,.calendario-caixa{position:fixed;z-index:1050;max-height:min(320px,calc(100dvh - 24px));overflow:auto;padding:4px;border:1px solid var(--linha);border-radius:6px;background:var(--superficie);color:var(--tinta);box-shadow:0 4px 16px rgba(16,24,40,.12)}
 .seletor-opcao{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
 .seletor-opcao.ativa{background:var(--realce)}
 .seletor-opcao[aria-selected="true"]{font-weight: 600}

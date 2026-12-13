@@ -29,27 +29,15 @@
         </div>
       </div>
 
-      <section class="grid-4 kpi-grid-mobile" style="margin-bottom:var(--sp-6);" aria-label="Indicadores do período">
-        <div class="kpi-card">
-          <span class="kpi-rotulo">Total de conversas</span>
-          <span class="kpi-valor num" id="rel-total">—</span>
-          <span class="kpi-detalhe" id="rel-sub">&nbsp;</span>
+      <section class="rel-resumo" style="margin-bottom:var(--sp-5);" aria-label="Indicadores do período">
+        <div class="rel-resumo-linha">
+          <a class="rel-resumo-item" href="conversas.html"><span>Conversas</span> <strong class="num" id="rel-total">—</strong> <span class="rel-resumo-det" id="rel-sub"></span></a>
+          <span class="rel-sep" aria-hidden="true">·</span>
+          <span class="rel-resumo-item"><span>Resolvidas pela <span data-assistente-nome>Bia</span></span> <strong class="num" id="rel-bot">—</strong> <span class="rel-resumo-det num" id="rel-taxa"></span></span>
+          <span class="rel-sep" aria-hidden="true">·</span>
+          <span class="rel-resumo-item"><span>Tempo médio até assumir</span> <strong class="num" id="rel-espera">—</strong></span>
         </div>
-        <div class="kpi-card">
-          <span class="kpi-rotulo">Resolvidas pela <span data-assistente-nome>Bia</span></span>
-          <span class="kpi-valor num" id="rel-bot">—</span>
-          <span class="kpi-detalhe num" id="rel-taxa">&nbsp;</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-rotulo">Tempo médio até assumir</span>
-          <span class="kpi-valor num" id="rel-espera">—</span>
-          <span class="kpi-detalhe">Do chamado ao 1º humano</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-rotulo">Lacunas (abertas / fechadas)</span>
-          <span class="kpi-valor num" id="rel-lacunas">—</span>
-          <span class="kpi-detalhe">Fechadas viraram resposta</span>
-        </div>
+        <a class="chip rel-lacunas-chip" href="lacunas.html"><span>Lacunas abertas / fechadas</span> <strong class="num" id="rel-lacunas">—</strong> <span aria-hidden="true">→</span></a>
       </section>
 
       <section class="card" style="margin-bottom:var(--sp-6);">
@@ -78,7 +66,6 @@
             <thead><tr><th>Pessoa</th><th class="num">Resolvidas</th></tr></thead>
             <tbody id="tabela-equipe"></tbody>
           </table>
-          <p class="kpi-detalhe" id="nota-equipe" style="margin-top:var(--sp-3);"></p>
         </section>
       </div>
     </main>

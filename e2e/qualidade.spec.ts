@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { DEMO } from './helpers';
+import { APP_URL, DEMO } from './helpers';
 
 const VIEWPORTS = [
   { largura: 1440, altura: 900 },
@@ -54,14 +54,14 @@ for (const viewport of VIEWPORTS) {
           if (m.type() === 'error' && !proprio404) erros.push(m.text());
         });
         page.on('pageerror', (e) => erros.push(e.message));
-        page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1:18790') && !r.url().startsWith('data:')) externas.push(r.url()); });
+        page.on('request', (r) => { if (!r.url().startsWith(APP_URL) && !r.url().startsWith('data:')) externas.push(r.url()); });
 
         if (DO_PAINEL.includes(tela)) {
           const login = await request.post('/api/auth/entrar', { data: DEMO });
           expect(login.ok()).toBe(true);
           const cookie = (login.headers()['set-cookie'] ?? '').split(';')[0] ?? '';
           const [nome, valor] = cookie.split('=');
-          await page.context().addCookies([{ name: nome ?? '', value: valor ?? '', url: 'http://127.0.0.1:18790' }]);
+          await page.context().addCookies([{ name: nome ?? '', value: valor ?? '', url: APP_URL }]);
         }
         const resposta = await page.goto(await urlDaTela(page, tela));
         expect(resposta?.status()).toBe(tela === '404' ? 404 : 200);

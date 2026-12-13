@@ -1,12 +1,12 @@
-/* Bazex — Conversas: fila ativa, busca no servidor, período, resolvidas e painel lateral */
+/* Bazex — Conversas: fila ativa plana por espera, busca no servidor, período, resolvidas e drawer sob demanda */
 (function () {
   const S = window.SINETA;
   const { esc, api } = S;
   const A = S.conversaAcoes;
-  const desktop = () => window.innerWidth > 860;
   const POLL_MS = 15000;
 
   const estado = { filtro: 'ativas', resolvidas: false, q: '', periodo: 'hoje', itens: [], contagem: {}, selecionadaId: null, trocaId: null, bot: 'Bia' };
+  let focoAnterior = null;
 
   const filtroServidor = () => (estado.resolvidas ? 'resolvida' : estado.filtro);
   const conta = st => estado.contagem[st] || 0;
@@ -53,11 +53,9 @@
     document.getElementById('num-resolvidas').textContent = conta('resolvida');
   }
 
-  const nomeGrupo = st => ({ sineta: 'Aguardando equipe', comigo: 'Atribuídas', bot: `Em atendimento com a ${estado.bot}`, resolvida: 'Resolvidas' }[st]);
-
   function itemHtml(c, i, entrada, maiorEspera) {
     const pulsa = c.status === 'sineta' && c.esperaMin === maiorEspera && c.esperaMin > S.SLA_MIN;
-    const ativo = desktop() && c.id === estado.selecionadaId;
+    const ativo = c.id === estado.selecionadaId;
     return `
       <button type="button" class="conv-item ${ativo ? 'ativo' : ''} ${entrada ? 'entra' : ''}" style="--i:${Math.min(i, 7)}" data-conv-id="${esc(c.id)}" ${ativo ? 'aria-current="true"' : ''}>
         <div class="conv-item-topo">
@@ -77,53 +75,70 @@
     return `<div class="card"><h3 style="margin-bottom:6px;">Fila vazia</h3><p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:14px;">Nenhuma conversa ativa agora. Quando um cliente escrever no WhatsApp, ela aparece aqui. Para ver o fluxo funcionando, faça um teste.</p><a class="btn btn-secundario btn-sm" href="testar.html">Testar a ${esc(estado.bot)}</a></div>`;
   }
 
+  function ordenarPorEspera(itens) {
+    return [...itens].sort((a, b) => {
+      const aEspera = a.status === 'sineta' ? (a.esperaMin || 0) + 1 : 0;
+      const bEspera = b.status === 'sineta' ? (b.esperaMin || 0) + 1 : 0;
+      return bEspera - aEspera;
+    });
+  }
+
+  function atualizarSelecaoLista() {
+    document.querySelectorAll('#conv-lista [data-conv-id]').forEach(b => {
+      const ativo = b.dataset.convId === estado.selecionadaId;
+      b.classList.toggle('ativo', ativo);
+      if (ativo) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+
+  function fecharDrawer() {
+    const fundo = document.getElementById('conv-drawer-fundo');
+    if (!fundo || fundo.hidden) return;
+    fundo.hidden = true;
+    estado.selecionadaId = null;
+    atualizarSelecaoLista();
+    if (focoAnterior && typeof focoAnterior.focus === 'function') focoAnterior.focus();
+    focoAnterior = null;
+  }
+
   function renderLista(entrada) {
     const lista = document.getElementById('conv-lista');
     if (!estado.itens.length) { lista.innerHTML = vazioHtml(); return; }
-    if (!estado.itens.some(c => c.id === estado.selecionadaId)) estado.selecionadaId = estado.itens[0].id;
-    const maiorEspera = Math.max(0, ...estado.itens.filter(c => c.status === 'sineta').map(c => c.esperaMin));
-    let grupo = null;
-    lista.innerHTML = estado.itens.map((c, i) => {
-      let cabecalho = '';
-      if (c.status !== grupo) {
-        grupo = c.status;
-        const n = estado.itens.filter(x => x.status === grupo).length;
-        cabecalho = `<h2 class="fila-grupo" data-grupo="${grupo}">${esc(nomeGrupo(grupo))}<span class="num">${n}</span></h2>`;
-      }
-      return cabecalho + itemHtml(c, i, entrada, maiorEspera);
-    }).join('');
+    const ordenados = ordenarPorEspera(estado.itens);
+    const maiorEspera = Math.max(0, ...ordenados.filter(c => c.status === 'sineta').map(c => c.esperaMin));
+    lista.innerHTML = ordenados.map((c, i) => itemHtml(c, i, entrada, maiorEspera)).join('');
     lista.querySelectorAll('[data-conv-id]').forEach(btn => btn.addEventListener('click', () => {
-      const id = btn.dataset.convId;
-      if (!desktop()) { location.href = `conversa.html?id=${encodeURIComponent(id)}`; return; }
-      estado.selecionadaId = id;
-      lista.querySelectorAll('[data-conv-id]').forEach(b => {
-        const ativo = b.dataset.convId === id;
-        b.classList.toggle('ativo', ativo);
-        if (ativo) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-      });
+      focoAnterior = btn;
+      estado.selecionadaId = btn.dataset.convId;
+      atualizarSelecaoLista();
       renderPainel();
     }));
   }
 
   async function renderPainel() {
+    const fundo = document.getElementById('conv-drawer-fundo');
     const painel = document.getElementById('painel-lateral');
-    if (!desktop()) return;
-    if (!estado.selecionadaId) { painel.innerHTML = '<div style="padding:24px;color: var(--tinta-2);">Selecione uma conversa para ver o histórico.</div>'; return; }
+    if (!estado.selecionadaId) { fundo.hidden = true; return; }
     const id = estado.selecionadaId;
     const { conversa: c } = await api.get(`/conversas/${encodeURIComponent(id)}`);
     if (id !== estado.selecionadaId) return;
+    fundo.hidden = false;
     painel.innerHTML = `
       <div class="painel-topo">
         <div class="painel-topo-info">
           <div class="painel-topo-nome"><h3>${esc(c.cliente)}</h3>${S.chipStatus(c, estado.bot, estado.trocaId === c.id)}</div>
           <div style="font-size:var(--fs-xs);color: var(--tinta-2);margin-top:2px;">${esc(c.pet || c.telefone)}</div>
         </div>
-        <div class="painel-topo-acoes">${A.acoesTopoHtml(c, `conversa.html?id=${encodeURIComponent(c.id)}`)}</div>
+        <div class="painel-topo-acoes">
+          ${A.acoesTopoHtml(c, null)}
+          <button type="button" class="btn btn-fantasma btn-icone" data-fechar-drawer aria-label="Fechar conversa">${S.ico('close')}</button>
+        </div>
       </div>
       ${c.status === 'sineta' ? `<div class="painel-resumo">${S.resumoEquipeHtml(c, false, { colapsavel: true, linha: true })}</div>` : ''}
       <div class="painel-corpo"><div class="chat-lista">${S.mensagensHtml(c, estado.bot, false)}</div></div>
       <div class="painel-compositor" id="p-compositor"></div>`;
     const corpo = painel.querySelector('.painel-corpo');
+    painel.querySelector('[data-fechar-drawer]').addEventListener('click', fecharDrawer);
     S.ligarResumo(painel);
     A.ligarFontes(painel);
     A.ligarAcoesTopo(painel, c, aoMudar(c));
@@ -148,7 +163,7 @@
     await carregarLista();
     renderFiltros();
     renderLista(entrada);
-    await renderPainel();
+    if (estado.selecionadaId) await renderPainel();
   }
 
   function ligarControles() {
@@ -161,15 +176,24 @@
       if (aberta) document.getElementById('busca').focus();
     });
     let espera = null;
-    document.getElementById('busca').addEventListener('input', e => {
+    const campoBusca = document.getElementById('busca');
+    estado.q = campoBusca.value.trim();
+    campoBusca.addEventListener('input', e => {
       clearTimeout(espera);
       espera = setTimeout(() => { estado.q = e.target.value.trim(); recarregar(true); }, 250);
     });
     document.getElementById('sel-periodo').addEventListener('change', e => { estado.periodo = e.target.value; renderKPIs(); recarregar(true); });
     document.getElementById('btn-resolvidas').addEventListener('click', () => { estado.resolvidas = !estado.resolvidas; recarregar(true); });
+    const fundo = document.getElementById('conv-drawer-fundo');
+    fundo.addEventListener('click', e => { if (e.target === fundo) fecharDrawer(); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || fundo.hidden) return;
+      if (document.getElementById('sineta-modal-fundo') || document.querySelector('.popover-caixa')) return;
+      fecharDrawer();
+    });
   }
 
-  /* Atualiza a fila sem tocar no painel aberto (quem digita não perde o texto) */
+  /* Atualiza a fila sem tocar no drawer aberto (quem digita não perde o texto) */
   async function atualizarSilencioso() {
     if (document.hidden) return;
     await carregarLista();
@@ -179,10 +203,10 @@
   }
 
   async function iniciar() {
+    ligarControles();
     const sessao = await S.montarShell('conversas');
     estado.bot = sessao.assistente.nome;
     document.getElementById('neg-linha').textContent = `${sessao.negocio.nome} · ${estado.bot} ativa`;
-    ligarControles();
     await Promise.all([renderKPIs(), recarregar(true)]);
     setInterval(atualizarSilencioso, POLL_MS);
   }

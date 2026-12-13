@@ -76,7 +76,13 @@
     if (estado.modo === 'metade') alvo.innerHTML = `<p>Agora: <strong class="num">${brl(agora())}</strong>. Saldo de <strong class="num">${brl(total - agora())}</strong> fica registrado para pagar depois.</p>`;
     if (estado.modo === 'parcelado') {
       alvo.innerHTML = detalheParcelado(total);
-      $('sel-parcelas').addEventListener('change', e => { estado.parcelas = Number(e.target.value); renderDetalhe(); $('sel-parcelas').focus(); });
+      S.melhorarControles(alvo);
+      $('sel-parcelas').addEventListener('change', e => {
+        estado.parcelas = Number(e.target.value);
+        renderDetalhe();
+        const sel = $('sel-parcelas');
+        if (sel && sel._focar) sel._focar();
+      });
     }
     if (estado.modo === 'parcial') {
       alvo.innerHTML = detalheParcial(total);

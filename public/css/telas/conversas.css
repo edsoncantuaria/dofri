@@ -1,23 +1,10 @@
-.inbox-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
-  gap: var(--sp-5);
-  align-items: start;
-}
-.conv-lista { display: flex; flex-direction: column; gap: var(--sp-3); }
-.fila-grupo {
-  display: flex; align-items: center; gap: 8px;
-  margin: var(--sp-2) 0 0; font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: 600;
-  letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2);
-}
-.fila-grupo:first-child { margin-top: 0; }
-.fila-grupo .num { padding: 0 8px; border-radius: 8px; background: var(--realce); color: var(--tinta); letter-spacing: 0; }
+.conv-lista { display: flex; flex-direction: column; gap: var(--sp-3); max-width: 920px; }
 .conv-item {
   width: 100%;
   text-align: left;
   background: var(--superficie);
-  border: 2px solid var(--linha);
-  border-radius: var(--radius-card);
+  border: 1px solid var(--linha);
+  border-radius: 6px 6px 6px 2px;
   padding: var(--sp-4);
   cursor: pointer;
   display: flex;
@@ -27,7 +14,6 @@
 }
 .conv-item:hover { border-color: var(--tinta-2); transform: translateY(-1px); }
 .conv-item:active { transform: scale(.98); }
-/* Selecionado (só desktop): UM indicador só (borda ameixa 2px + tinta clara). */
 .conv-item.ativo { border-color: var(--linha-forte); box-shadow: inset 2px 0 0 var(--acento); background: var(--superficie); }
 .conv-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .conv-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
@@ -44,15 +30,8 @@
 .conv-item-preview .prev-autor { font-weight: 600; color: var(--tinta); }
 .painel-lateral {
   background: var(--superficie);
-  border: 1px solid var(--linha);
-  border-radius: var(--radius-card);
-  position: sticky;
-  top: var(--sp-4);
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 296px);
-  min-height: 470px;
-  max-height: 780px;
   overflow: hidden;
 }
 .painel-topo {
@@ -83,17 +62,9 @@
   flex-direction: column;
   gap: var(--sp-2);
 }
-@media (max-width: 1080px) {
-  .inbox-grid { grid-template-columns: 1fr; }
-  .painel-lateral { position: static; height: auto; max-height: none; }
-}
 @media (max-width: 860px) {
-  .painel-lateral { display: none; }
   .conv-item { padding: var(--sp-3) var(--sp-4); gap: 6px; }
-  /* Lista mobile sem "selecionado": todos com a mesma borda neutra; o destaque é só o badge Sineta */
   .conv-item.ativo { border-color: var(--linha); background: var(--superficie); }
-  .filtros-rotulo { margin-bottom: 6px; }
-  /* Cartão compacto: nome + badge inline + espera na 1ª linha, pet na 2ª, pergunta na 3ª (3+ cartões na 1ª dobra) */
   .conv-lista { gap: var(--sp-2); }
   .conv-item {
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; row-gap: 3px; align-items: center;
@@ -105,7 +76,6 @@
   .conv-item [data-status-badge] { grid-column: 1; grid-row: 2; justify-self: start; }
   .conv-item-pet { grid-column: 2 / -1; grid-row: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .conv-item-preview { grid-column: 1 / -1; grid-row: 3; font-size: var(--fs-xs); line-height: 1.45; }
-  .fila-grupo { margin-top: var(--sp-1); }
 }
 
 @media (max-width: 860px) {
@@ -116,8 +86,8 @@
   .periodo-seletor .select { width: 122px; }
 }
 
-.linha-resumo { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:baseline; margin:0 0 var(--sp-4); font-size:var(--fs-sm); color:var(--tinta-2); }
-.linha-resumo strong { color:var(--tinta); font-weight:600; }
-.linha-resumo-acao { color:var(--acento); text-decoration:none; font-weight:600; }
-.linha-resumo-acao:hover { text-decoration:underline; }
-@media (max-width:860px){ .linha-resumo-acao{ display:inline-flex; align-items:center; min-height:44px; } }
+.linha-resumo { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin:0 0 var(--sp-4); font-size:var(--fs-xs); color:var(--tinta-2); }
+.linha-resumo-texto { display:inline-flex; flex-wrap:wrap; gap:4px 6px; align-items:baseline; }
+.linha-resumo-badge { text-decoration:none; color:var(--acento); background:var(--superficie); border:1px solid var(--linha-forte); font-weight:600; padding:3px 10px; border-radius:4px; transition:border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+.linha-resumo-badge:hover { border-color:var(--acento); background:var(--realce); }
+@media (max-width:860px){ .linha-resumo-badge{ display:inline-flex; align-items:center; min-height:44px; padding:0 12px; } }
