@@ -22,13 +22,14 @@
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .btn-primario {
-  background: #1F2328;
-  color: #FFFFFF;
-  border-color: #1F2328;
+  background: var(--campo);
+  color: var(--lima-bazex);
+  border-color: var(--campo);
+  font-weight: 600;
 }
 .btn-primario:hover:not(:disabled) {
-  background: #000000;
-  border-color: #000000;
+  background: var(--campo-fundo);
+  border-color: var(--campo-fundo);
 }
 
 .btn-secundario {

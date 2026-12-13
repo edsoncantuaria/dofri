@@ -4,22 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ninguém atendeu esta página — Bazex</title>
+  <meta name="theme-color" content="#2A1530">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/sineta.css">
   <link rel="stylesheet" href="/css/telas/404.css">
 </head>
-<body>
+<body class="pagina-404">
   <main class="p404">
-    <section class="card p404-card">
+    <section class="p404-card" aria-labelledby="titulo-404">
       <button type="button" class="p404-sineta" id="btn-404-sineta" aria-label="Chamar atendimento">
         <span id="ico-404"></span>
       </button>
-      <span class="chip num">Erro 404</span>
-      <h1>Ninguém atendeu esta página.</h1>
-      <p style="color: var(--tinta-2);max-width:42ch;">O endereço que você procurou não existe por aqui — nem a assistente achou nas respostas aprovadas.</p>
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-3);width:100%;">
-        <a class="btn btn-primario" href="conversas.html">Ir para o painel</a>
-        <a class="btn btn-secundario" href="index.html">Ir para o início</a>
+      <span class="p404-badge num">◐ Erro 404 · Lacuna</span>
+      <h1 id="titulo-404">Ninguém atendeu esta página.</h1>
+      <p class="p404-texto">O endereço procurado não existe por aqui — nem a assistente achou nas respostas aprovadas.</p>
+      <div class="p404-acoes">
+        <a class="p404-cta" href="conversas.html">Ir para o painel</a>
+        <a class="p404-sec" href="index.html">Ir para o início</a>
       </div>
     </section>
   </main>

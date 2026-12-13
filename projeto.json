@@ -1,0 +1,36 @@
+{
+  "nome": "Bazex",
+  "slug": "bazex",
+  "descricao": "Bot de WhatsApp para comércio de bairro: responde preço, horário e catálogo com respostas aprovadas, registra lacunas e chama o atendimento humano com histórico.",
+  "campo": "ameixa escura (#2A1530) como campo dominante na landing, 404 e navegação do painel; área de trabalho interna clara (#F7F8FA / #FFFFFF) sob sidebar ameixa",
+  "paleta": {
+    "campo": "#2A1530",
+    "campo_fundo": "#1E0E24",
+    "superficie_ameixa": "#41244D",
+    "lima": "#D7F25C",
+    "tinta_lima": "#24102B",
+    "creme": "#FFF6E8",
+    "secundaria": "#DECDE6",
+    "papel_catalogo": "#FFF3D6",
+    "linha_ameixa": "rgba(255, 246, 232, 0.20)",
+    "painel_fundo": "#F7F8FA",
+    "painel_superficie": "#FFFFFF",
+    "painel_tinta": "#1A1D21"
+  },
+  "fontes": {
+    "display": "Familjen Grotesk",
+    "ui": "Figtree",
+    "origem": "local (@font-face em public/css/fonts.css, arquivos .woff2 em public/fonts/, zero CDN)"
+  },
+  "forma": "balão de conversa com raio assimétrico 18/4 (canto vivo inferior) e rabicho triangular; chips de resposta rápida em pílula com borda",
+  "navegacao": "respostas rápidas (chips) no topo e dentro da conversa de demonstração; CTA primário único em lima (verbo+objeto: Testar conversa); sidebar ameixa com marcador lima no app logado",
+  "layout": "rio de conversa em zigue-zague assimétrico sobre campo ameixa no desktop e coluna única desenhada no mobile 390px (manchete → CTA largura total → rio de balões)",
+  "anti_padrao": [
+    "celular centralizado no hero",
+    "inbox de 3 colunas na landing",
+    "grade de cards iguais de features",
+    "hero genérico 2 colunas com screenshot",
+    "preço, cliente, métrica ou depoimento inventado",
+    "primeira pessoa na copy de UI"
+  ]
+}

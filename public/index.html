@@ -4,233 +4,242 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bazex — bot de WhatsApp para o comércio do bairro</title>
-  <meta name="description" content="Bot de WhatsApp simples para lojinha, salão, pet shop e lanchonete: responde preço, horário e catálogo, recebe o pedido e chama você quando precisa.">
-  <meta property="og:title" content="Bazex — bot de WhatsApp para o comércio do bairro">
-  <meta property="og:description" content="Responde preço, horário e catálogo com o que você aprovou e chama o dono, com o resumo da conversa, quando precisa.">
+  <meta name="description" content="Conversa, catálogo e pedido no WhatsApp para comércio de bairro, com respostas aprovadas, caderno de lacunas e passagem para atendimento humano.">
+  <meta property="og:title" content="Bazex — a conversa responde, o pedido anda">
+  <meta property="og:description" content="Bot de WhatsApp para comércio de bairro: conversa, catálogo e pedido com respostas aprovadas e passagem para atendimento humano.">
+  <meta property="og:type" content="website">
   <meta property="og:image" content="/assets/og.png">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#2A1530">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/telas/index.css">
 </head>
 <body>
-  <header class="l-header">
-    <div class="l-container l-header-in">
-      <a class="marca" href="index.html">
-        <span class="marca-badge" id="logo-marca"></span>
-        <span>Bazex</span>
-      </a>
-      <nav class="l-nav" aria-label="Navegação da página">
-        <a href="#para-quem">Para quem é</a>
-        <a href="#chamado">Quando chama você</a>
-        <a href="#lacunas">Caderno de lacunas</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#planos">Planos</a>
-      </nav>
-      <div class="l-header-acoes">
-        <a class="btn btn-fantasma" href="entrar.html">Entrar</a>
-        <a class="btn btn-secundario" href="comecar.html">Criar conta</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Bazex — início">
+    <span class="marca-balao" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span>Bazex</span>
+  </a>
+  <nav class="respostas-nav" aria-label="Respostas rápidas de navegação">
+    <a class="chip" href="#responde">Como responde</a>
+    <a class="chip" href="#catalogo">Catálogo e pedido</a>
+    <a class="chip" href="#humano">Atendimento humano</a>
+    <a class="chip" href="#planos">Planos</a>
+    <a class="chip chip-entrar" href="entrar.html">Entrar</a>
+  </nav>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO: manchete à esquerda + rio de conversa assimétrico à direita -->
+  <section class="hero" aria-labelledby="titulo">
+    <div class="hero-texto">
+      <p class="selo">Bot de WhatsApp para comércio de bairro</p>
+      <h1 id="titulo">A conversa responde.<br>O pedido anda.</h1>
+      <p class="apoio">Pergunta, catálogo e pedido no mesmo chat — com resposta aprovada e gente assumindo quando precisa.
+        <button class="info" type="button" aria-label="Como funciona a resposta aprovada" aria-expanded="false" aria-controls="pop-resposta">ⓘ</button>
+      </p>
+      <div class="popover" id="pop-resposta" role="note" hidden>
+        <strong>Resposta aprovada</strong>
+        <p>Só entra na conversa o conteúdo revisado pela loja em markdown simples: horário, catálogo, entrega e regras. Pergunta sem resposta vira lacuna registrada — nunca chute.</p>
+      </div>
+      <div class="hero-acao">
+        <a class="cta" href="comecar.html">Testar conversa <span aria-hidden="true">→</span></a>
       </div>
     </div>
-  </header>
 
-  <main>
-    <section class="l-container hero">
-      <div>
-        <h1 class="hero-titulo">O WhatsApp da sua loja responde preço e horário, e chama você quando precisa.</h1>
-        <p class="hero-apoio">Bot simples para o comércio do bairro: lojinha, salão, pet shop e lanchonete. Ele responde preço, horário e catálogo com o que você escreveu, recebe o pedido e passa para você o que precisa de gente, com o resumo da conversa.</p>
-        <div class="hero-bloco">
-        <div class="hero-cta-wrap">
-          <a class="btn btn-primario btn-lg" href="comecar.html">Criar conta e configurar</a>
-          <a class="btn btn-suave btn-lg" href="#como-funciona">Ver como funciona</a>
-        </div>
-        <p class="hero-nota">Código aberto (MIT) · roda com n8n e Docker Compose · a IA só enxerga as respostas que você aprovou.</p>
-        </div>
-      </div>
-      <div class="palco-chat" aria-label="Demonstração de conversa">
-        <div class="palco-topo">
-          <div>
-            <strong>Cliente</strong>
-            <div style="font-size:var(--fs-xs);color: var(--tinta-2);" id="hero-sub"></div>
-            <span class="palco-status" id="hero-status"></span>
-          </div>
-          <span class="selo-demo">EXEMPLO</span>
-        </div>
-        <div class="palco-corpo chat-lista" id="hero-chat" aria-live="polite"></div>
-        <div class="palco-rodape">
-          <span style="font-size:var(--fs-xs);color: var(--tinta-2);" id="hero-rodape"></span>
-          <button type="button" class="btn btn-secundario btn-sm" id="btn-hero-tocar">Ver o chamado de novo</button>
-        </div>
-      </div>
-    </section>
+    <div class="rio rio-hero" aria-label="Conversa de exemplo">
+      <div class="rotulo-demo">Exemplo de conversa · WhatsApp</div>
 
-    <section class="secao l-container revelar" id="para-quem">
-      <div class="secao-head">
-        <h2>Feito para quem atende o bairro entre um cliente e outro.</h2>
-        <p>Você está no balcão, na cadeira do salão ou na chapa. O Bazex cuida das perguntas repetidas e avisa quando a conversa é com você.</p>
+      <div class="balao cliente reveal" style="--d:0">
+        <p class="quem">Cliente</p>
+        <p>Oi! Vocês entregam hoje no bairro?</p>
       </div>
-      <ul class="publico-grid">
-        <li class="publico-item">
-          <h3>Lojinha</h3>
-          <p class="publico-fala">“Que horas vocês fecham no sábado?”</p>
-          <p>Responde o horário e o que está no catálogo que você cadastrou.</p>
-        </li>
-        <li class="publico-item">
-          <h3>Salão</h3>
-          <p class="publico-fala">“Quanto está a escova?”</p>
-          <p>Informa o preço aprovado. Encaixe e remarcação ficam com você.</p>
-        </li>
-        <li class="publico-item">
-          <h3>Pet shop</h3>
-          <p class="publico-fala">“Banho para porte médio é quanto?”</p>
-          <p>Responde por porte e chama você quando o caso foge do comum.</p>
-        </li>
-        <li class="publico-item">
-          <h3>Lanchonete</h3>
-          <p class="publico-fala">“Quero dois x-salada para retirar.”</p>
-          <p>Recebe o pedido e chama você para confirmar e fechar.</p>
-        </li>
-      </ul>
-      <p class="publico-fora">Não é para quem precisa de atendimento em vários idiomas, funil de vendas, agenda ou cobrança pelo chat.</p>
-    </section>
 
-    <section class="faixa-sineta" id="chamado">
-      <div class="l-container faixa-sineta-grid revelar">
-        <div style="display:flex;flex-direction:column;gap:var(--sp-5);">
-          <button type="button" class="sineta-palco-btn" id="btn-palco-sineta" aria-label="Ver o aviso de chamado">
-            <span id="palco-sineta-ico"></span>
-          </button>
-          <h2 style="font-size:clamp(2rem,3.6vw,3rem);line-height:1.06;letter-spacing:-0.025em;">Ele sabe a hora de chamar você.</h2>
-          <p style="color: var(--tinta-2);font-size:var(--fs-md);max-width:48ch;">Quando o cliente pergunta algo que você nunca aprovou, pede uma pessoa ou traz uma reclamação, o Bazex para na hora e chama você ou sua equipe com o resumo pronto.</p>
-          <div>
-            <a class="btn btn-claro" href="comecar.html">Começar agora</a>
-          </div>
-        </div>
-
-        <div id="landing-resumo"></div>
+      <div class="balao digitando reveal" id="hero-digitando" style="--d:1" aria-hidden="true">
+        <span class="pontos"><span></span><span></span><span></span></span>
+        <span class="rotulo-estado">Digitando</span>
       </div>
-    </section>
 
-    <section class="secao l-container revelar" id="lacunas">
-      <div class="secao-head">
-        <h2>Toda pergunta sem resposta entra no caderno de lacunas.</h2>
-        <p>Você não precisa reler centenas de conversas: o Bazex agrupa o que a assistente não soube e transforma em resposta aprovada com um clique.</p>
+      <div class="balao bazex reveal" id="balao-demo" style="--d:2">
+        <p class="quem">Bazex <span class="estado estado-ok" id="estado-demo"><span aria-hidden="true">✓✓</span> Resposta aprovada</span></p>
+        <p id="resposta-demo" aria-live="polite">Entrega hoje, sim. Pedido fechado até às 17h sai na rota da tarde.</p>
       </div>
-      <div class="lacuna-demo-grid">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-            <span class="chip freq freq-3 num">3 clientes perguntaram</span>
-            <span style="font-size:var(--fs-xs);color: var(--tinta-2);">Banho e tosa</span>
-          </div>
-          <h3 style="margin-bottom:8px;">“Vocês aceitam gato bravo no banho e tosa?”</h3>
-          <p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:16px;">Origem: 3 conversas diferentes, de clientes diferentes.</p>
-          <span class="chip">Exemplo ilustrativo</span>
-        </div>
 
-        <div class="seta-fluxo" aria-hidden="true" id="seta-lacuna"></div>
+      <div class="chips reveal" style="--d:3" role="group" aria-label="Respostas rápidas da demonstração">
+        <button class="chip chip-demo aceso" type="button" aria-pressed="true"
+          data-estado="✓✓ Resposta aprovada"
+          data-resposta="Entrega hoje, sim. Pedido fechado até às 17h sai na rota da tarde.">Entrega hoje?</button>
+        <button class="chip chip-demo" type="button" aria-pressed="false"
+          data-estado="✓✓ Catálogo no chat"
+          data-resposta="Catálogo aberto aqui no chat: escolha o item e o pedido monta na conversa.">Ver catálogo</button>
+        <button class="chip chip-demo" type="button" aria-pressed="false"
+          data-estado="⇢ Atendimento humano"
+          data-resposta="Atendimento humano chamado, com o histórico da conversa junto.">Falar com gente</button>
+      </div>
 
-        <div class="card card-destaque">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-            <span class="chip chip-sucesso">Aprovada por você</span>
-            <span style="font-size:var(--fs-xs);color: var(--tinta-2);">Ativa na hora</span>
-          </div>
-          <h3 style="margin-bottom:8px;">Atendimento de gatos agitados</h3>
-          <p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:16px;">“Atendemos felinos com horário exclusivo às quartas de manhã com o Diego, sem outros cães no espaço.”</p>
-          <span class="chip">Exemplo ilustrativo</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="secao l-container revelar" id="como-funciona" style="padding-top:0;">
-      <div class="secao-head">
-        <h2>Você aprova, ela responde.</h2>
-        <p>As respostas ficam em markdown simples, organizadas por tema. A assistente só usa o que está ativo e mostra a fonte em cada balão.</p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <strong>Preços de banho por porte</strong>
-            <span class="chip chip-sucesso">Ativa</span>
-          </div>
-          <pre style="margin:0;padding:14px;background: var(--ameixa);border-radius:var(--radius-sm);font-family:var(--font-ui);font-size:var(--fs-sm);white-space:pre-wrap;color: var(--tinta);">### Banho completo
-- Porte pequeno (até 10 kg): R$ 55
-- Porte médio (10 a 22 kg): R$ 75
-- Porte grande (acima de 22 kg): R$ 95</pre>
-        </div>
-        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-4);">
-          <div>
-            <h3 style="margin-bottom:8px;">Controle do dono em cada detalhe</h3>
-            <p style="color: var(--tinta-2);font-size:var(--fs-sm);">Você escolhe o nome da assistente, o tom de voz (direta, calorosa ou formal), o horário de atendimento e as regras exatas para chamar você.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="secao l-container revelar" id="planos" style="padding-top:0;">
-      <div class="secao-head">
-        <h2>Planos simples, com parcelamento claro.</h2>
-        <p>Pague à vista, em 2 a 12×, metade agora e o resto depois, ou com pagamento parcial. O pagamento é feito no Checkout Pro do Mercado Pago.</p>
-      </div>
-      <div class="grid-3" id="landing-planos"></div>
-    </section>
-
-    <section class="secao l-container revelar" style="padding-top:0;">
-      <div class="secao-head">
-        <h2>Perguntas diretas</h2>
-        <p>Sem letras miúdas: o que o Bazex faz no dia a dia da loja.</p>
-      </div>
-      <div class="faq-lista">
-        <details class="faq-item" open>
-          <summary>A IA pode inventar preço ou desconto?</summary>
-          <p>Não. A assistente só informa preço que está nas respostas aprovadas. Se o cliente pede orçamento especial, ele chama você.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Como funciona quando chega um pedido?</summary>
-          <p>A conversa fica no painel. Cadastre “pedido” ou “encomenda” nas palavras-chave e a assistente chama você, com o resumo, para confirmar e fechar. O Bazex não cobra o cliente nem controla estoque.</p>
-        </details>
-        <details class="faq-item">
-          <summary>É preciso trocar o número do WhatsApp?</summary>
-          <p>Não necessariamente. Você escolhe como conectar: pelo WAHA, um gateway self-hosted que lê o número por QR code (rápido, mas não oficial, com risco de bloqueio do número), ou pela Cloud API oficial da Meta (exige conta business verificada e modelos aprovados fora das 24 horas). O README explica os dois caminhos.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Dá para assumir a conversa no meio?</summary>
-          <p>Sim. Com um clique em “Assumir”, a assistente pausa naquela conversa. Quando você terminar, pode devolvê-la ou marcar como resolvida.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Dá para rodar na própria infraestrutura?</summary>
-          <p>Sim. O projeto tem licença MIT: a API roda em Cloudflare Workers com D1, e o n8n e o WAHA sobem com Docker Compose (a Cloud API da Meta entra direto no Worker). A IA usa o OpenRouter.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <footer class="l-footer tema-escuro">
-    <div class="l-container">
-      <div class="l-footer-grid">
-        <div style="display:flex;flex-direction:column;gap:10px;max-width:46ch;">
-          <a class="marca" href="index.html">
-            <span class="marca-badge" id="footer-marca"></span>
-            <span>Bazex</span>
-          </a>
-          <p style="font-size:var(--fs-sm);color: var(--tinta-2);">Projeto aberto feito por <a href="https://edsondev.com.br" target="_blank" rel="noopener noreferrer" style="color: var(--tinta);text-decoration:underline;">Edson Cantuaria</a> · Licença MIT.</p>
-        </div>
-        <div class="l-footer-links">
-          <a href="entrar.html">Entrar</a>
-          <a href="comecar.html">Criar conta</a>
-          <a href="#planos">Planos</a>
-        </div>
+      <div class="balao cliente curto reveal" style="--d:4">
+        <p class="quem">Cliente</p>
+        <p>Perfeito. Dá para montar um pedido agora?</p>
       </div>
     </div>
-  </footer>
-  <script src="/js/ui.js"></script>
-  <script src="/js/overlay.js"></script>
-  <script src="/js/motion.js"></script>
-  <script src="/js/api.js"></script>
-  <script src="/js/chat.js"></script>
-  <script src="/js/compositor.js"></script>
-  <script src="/js/effects.js"></script>
-  <script src="/js/shell.js"></script>
-  <script src="/js/telas/index.js"></script>
+  </section>
+
+  <!-- COMO RESPONDE + CADERNO DE LACUNAS -->
+  <section class="secao" id="responde" aria-labelledby="titulo-responde">
+    <div class="secao-texto reveal">
+      <h2 id="titulo-responde">Responde o aprovado.<br>Registra o resto.</h2>
+      <p class="secao-apoio">Cada pergunta fora da base vai direto para o caderno de lacunas virar resposta aprovada.</p>
+    </div>
+    <div class="rio rio-zig" aria-label="Exemplo de resposta aprovada e lacuna registrada">
+      <div class="balao cliente reveal">
+        <p class="quem">Cliente</p>
+        <p>Qual o horário no sábado?</p>
+      </div>
+      <div class="balao bazex reveal">
+        <p class="quem">Bazex <span class="estado estado-ok"><span aria-hidden="true">✓✓</span> Resposta aprovada</span></p>
+        <p>Sábado, das 8h às 14h.</p>
+      </div>
+      <div class="balao cliente reveal">
+        <p class="quem">Cliente</p>
+        <p>Vocês fazem encomenda para festa?</p>
+      </div>
+      <div class="balao lacuna reveal">
+        <p class="quem">Bazex <span class="estado estado-lacuna"><span aria-hidden="true">◐</span> Lacuna registrada</span></p>
+        <p>Sem resposta aprovada para encomenda. Pergunta guardada no caderno de lacunas — sem inventar prazo nem preço.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO E PEDIDO NA CONVERSA -->
+  <section class="secao" id="catalogo" aria-labelledby="titulo-catalogo">
+    <div class="secao-texto reveal">
+      <h2 id="titulo-catalogo">Catálogo dentro do chat.<br>Pedido sem sair da conversa.</h2>
+      <p class="secao-apoio">Lojinha, salão, pet shop ou lanchonete: o cliente escolhe na conversa e a loja confirma.</p>
+    </div>
+    <div class="rio rio-catalogo" aria-label="Exemplo de catálogo e pedido na conversa">
+      <div class="balao catalogo reveal">
+        <p class="quem quem-papel">Catálogo da loja <span class="papel-tag">Exemplo</span></p>
+        <ul class="itens">
+          <li>
+            <span>Ração premium 10 kg</span>
+            <button type="button" class="item-acao ativo" data-item="Ração premium 10 kg" aria-pressed="true">Adicionado ✓</button>
+          </li>
+          <li>
+            <span>Banho com tosa higiênica</span>
+            <button type="button" class="item-acao ativo" data-item="banho no sábado" aria-pressed="true">Agendado ✓</button>
+          </li>
+          <li>
+            <span>Petisco natural</span>
+            <button type="button" class="item-acao" data-item="petisco natural" aria-pressed="false">Adicionar</button>
+          </li>
+        </ul>
+      </div>
+      <div class="balao cliente curto reveal">
+        <p class="quem">Cliente</p>
+        <p>Adiciona a ração e agenda o banho para sábado.</p>
+      </div>
+      <div class="balao bazex reveal">
+        <p class="quem">Bazex <span class="estado estado-ok"><span aria-hidden="true">✓✓</span> Pedido montado</span></p>
+        <p id="pedido-demo" aria-live="polite">Ração premium 10 kg + banho no sábado. Confirmação e entrega combinadas aqui mesmo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSAGEM PARA ATENDIMENTO HUMANO -->
+  <section class="secao" id="humano" aria-labelledby="titulo-humano">
+    <div class="secao-texto reveal">
+      <h2 id="titulo-humano">Quando precisa de gente,<br>gente entra com o histórico.</h2>
+      <p class="secao-apoio">Reclamação, pedido fora do padrão ou solicitação direta: a assistente pausa e chama com resumo.</p>
+    </div>
+    <div class="rio rio-humano" aria-label="Exemplo de passagem para atendimento humano">
+      <div class="balao cliente reveal">
+        <p class="quem">Cliente</p>
+        <p>O pedido chegou trocado. Como resolve?</p>
+      </div>
+      <div class="balao passagem reveal">
+        <p class="quem">Bazex <span class="estado estado-humano"><span aria-hidden="true">⇢</span> Atendimento humano</span></p>
+        <p>Passando para a equipe da loja, com a conversa inteira junto. Nada para repetir.</p>
+        <ul class="passagem-lista">
+          <li><span aria-hidden="true">✓</span> Histórico e resumo acompanham a passagem</li>
+          <li><span aria-hidden="true">✓</span> Bot para de responder ao assumir</li>
+          <li><span aria-hidden="true">✓</span> Lacunas viram revisão de resposta</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS REAIS (CARREGADOS DA API) -->
+  <section class="secao-bloco" id="planos" aria-labelledby="titulo-planos">
+    <div class="bloco-topo reveal">
+      <h2 id="titulo-planos">Planos simples, sem surpresa.</h2>
+      <p class="secao-apoio">Parcelamento no Checkout Pro do Mercado Pago ou código aberto (MIT) na própria infraestrutura.</p>
+    </div>
+    <div class="planos-rio" id="landing-planos" aria-live="polite">
+      <p class="planos-estado">Carregando planos…</p>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS DIRETAS (FAQ EM DETAILS SOBRE AMEIXA) -->
+  <section class="secao-bloco" id="perguntas" aria-labelledby="titulo-faq">
+    <div class="bloco-topo reveal">
+      <h2 id="titulo-faq">Perguntas diretas.</h2>
+      <p class="secao-apoio">Sem letras miúdas sobre o que o Bazex faz no dia a dia da loja.</p>
+    </div>
+    <div class="faq-rio">
+      <details class="faq-balao reveal" open>
+        <summary>A IA pode inventar preço ou desconto?</summary>
+        <p>Não. A assistente só informa preço que está nas respostas aprovadas. Se o cliente pede orçamento especial, o Bazex chama você.</p>
+      </details>
+      <details class="faq-balao reveal">
+        <summary>Como funciona quando chega um pedido?</summary>
+        <p>A conversa fica no painel. Cadastre “pedido” ou “encomenda” nas palavras-chave e a assistente chama você, com o resumo, para confirmar e fechar. O Bazex não cobra o cliente nem controla estoque.</p>
+      </details>
+      <details class="faq-balao reveal">
+        <summary>É preciso trocar o número do WhatsApp?</summary>
+        <p>Não necessariamente. Escolha como conectar: pelo WAHA, um gateway self-hosted que lê o número por QR code (rápido, mas não oficial, com risco de bloqueio do número), ou pela Cloud API oficial da Meta (exige conta business verificada e modelos aprovados fora das 24 horas). O README explica os dois caminhos.</p>
+      </details>
+      <details class="faq-balao reveal">
+        <summary>Dá para assumir a conversa no meio?</summary>
+        <p>Sim. Com um clique em “Assumir”, a assistente pausa naquela conversa. Ao terminar, devolva para a assistente ou marque como resolvida.</p>
+      </details>
+      <details class="faq-balao reveal">
+        <summary>Dá para rodar na própria infraestrutura?</summary>
+        <p>Sim. O projeto tem licença MIT: a API roda em Cloudflare Workers com D1, e o n8n e o WAHA sobem com Docker Compose (a Cloud API da Meta entra direto no Worker). A IA usa o OpenRouter.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FECHO: BALÃO LIMA GIGANTE -->
+  <section class="fecho" id="testar" aria-labelledby="titulo-fecho">
+    <div class="balao fecho-balao reveal">
+      <h2 id="titulo-fecho">Testa a conversa<br>antes de ligar na loja.</h2>
+      <div class="fecho-acoes">
+        <a class="cta cta-escuro" href="comecar.html">Testar conversa <span aria-hidden="true">→</span></a>
+        <a class="fecho-link" href="entrar.html">Já tem conta? Entrar</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape-marca">
+    <a class="marca marca-rodape" href="#inicio">
+      <span class="marca-balao" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>Bazex</span>
+    </a>
+    <p>Conversa, catálogo e pedido no WhatsApp do comércio de bairro · Projeto aberto por <a href="https://edsondev.com.br" target="_blank" rel="noopener noreferrer">Edson Cantuaria</a> · Licença MIT.</p>
+  </div>
+  <nav class="rodape-links" aria-label="Links do rodapé">
+    <a href="entrar.html">Entrar</a>
+    <a href="comecar.html">Criar conta</a>
+    <a href="#planos">Planos</a>
+  </nav>
+</footer>
+
+<script src="/js/telas/index.js"></script>
 </body>
 </html>

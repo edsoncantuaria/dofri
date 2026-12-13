@@ -19,50 +19,56 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-3);
-    background: var(--superficie);
-    color: var(--tinta);
+    background: var(--campo);
+    color: var(--creme);
+    border-bottom: 1px solid rgba(255, 246, 232, .12);
     padding: 12px 16px;
     position: sticky;
     top: 0;
     z-index: 600;
   }
+  .mobile-topo :focus-visible { outline: 2px solid var(--lima-bazex); outline-offset: 2px; }
+  .mobile-topo .selo-demo { background: var(--campo-fundo); color: var(--lima-bazex); }
   .mobile-topo-dir { display: flex; align-items: center; gap: 8px; }
   .btn-menu-mobile {
     min-height: 44px;
+    min-width: 44px;
     padding: 6px 12px;
-    border-radius: var(--radius-btn);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: transparent;
-    color: var(--tinta);
+    border-radius: 10px 10px 4px 10px;
+    border: 1px solid rgba(255, 246, 232, 0.28);
+    background: var(--superficie-ameixa);
+    color: var(--creme);
     font-size: var(--fs-xs);
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
   }
 
-  /* Barra inferior própria da Sineta: cápsula ameixa flutuante com rabicho */
+  /* Barra inferior em campo ameixa com acento lima */
   .mobile-nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 4px;
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 700;
-    background: var(--superficie);
-    border-top: 1px solid var(--linha);
+    background: var(--campo);
+    border-top: 1px solid rgba(255, 246, 232, .16);
     padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
-    box-shadow: 0 4px 16px rgba(16,24,40,.12); border: 1px solid var(--linha);
+    box-shadow: 0 -4px 16px rgba(30, 14, 36, .28);
   }
+  .mobile-nav :focus-visible { outline: 2px solid var(--lima-bazex); outline-offset: 2px; }
   .mobile-nav a {
     min-height: 52px;
-    border-radius: var(--radius-btn);
+    border-radius: 10px 10px 4px 10px;
     text-decoration: none;
-    color: var(--tinta-2);
-    font-size: 0.72rem;
+    color: var(--secundaria-ameixa);
+    font-size: 0.75rem;
     font-weight: 600;
     display: flex;
     flex-direction: column;
@@ -80,8 +86,9 @@
   .mobile-nav a { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
   .mobile-nav a:active { transform: scale(.96); }
   .mobile-nav a.ativo {
-    color: var(--acento);
-    box-shadow: inset 0 2px 0 var(--acento);
+    color: var(--lima-bazex);
+    background: var(--superficie-ameixa);
+    box-shadow: inset 0 2px 0 var(--lima-bazex);
   }
   .mobile-nav .m-badge {
     position: absolute;
@@ -90,17 +97,17 @@
     min-width: 18px;
     height: 18px;
     padding: 0 5px;
-    border-radius: 8px;
-    background: var(--selecao);
-    color: var(--tinta);
+    border-radius: 999px;
+    background: var(--superficie-ameixa);
+    color: var(--creme);
     font-size: 0.68rem;
-    font-weight: 600;
+    font-weight: 700;
     display: grid;
     place-items: center;
   }
   .mobile-nav a.ativo .m-badge {
-    background: var(--realce);
-    color: var(--acento);
+    background: var(--lima-bazex);
+    color: var(--tinta-lima);
   }
 
   .mobile-sheet {
@@ -108,7 +115,7 @@
     position: fixed;
     inset: 0;
     z-index: 850;
-    background: rgba(16, 24, 40, .45);
+    background: rgba(30, 14, 36, .62);
   }
   .mobile-sheet[hidden] { display: none; }
   .mobile-sheet-painel {
@@ -116,15 +123,16 @@
     left: 12px;
     right: 12px;
     bottom: 84px;
-    background: var(--superficie);
-    color: var(--tinta);
-    border-radius: var(--radius-card);
+    background: var(--campo);
+    color: var(--creme);
+    border-radius: 18px 18px 4px 18px;
     padding: var(--sp-5);
     display: flex;
     flex-direction: column;
     gap: var(--sp-2);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid var(--linha-ameixa);
   }
+  .mobile-sheet-painel :focus-visible { outline: 2px solid var(--lima-bazex); outline-offset: 2px; }
 
   .app-main { padding: var(--sp-5) var(--sp-4) calc(var(--nav-h) + var(--sp-16) + env(safe-area-inset-bottom)); }
   .resumo-dia-toggle {

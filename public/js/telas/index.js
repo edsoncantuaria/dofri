@@ -1,136 +1,157 @@
-/* Bazex — landing: conversa de exemplo animada, resumo para a equipe e planos reais da API */
+/* Bazex — landing: reveal reversível, chips de resposta rápida, catálogo interativo, popover ⓘ e planos reais da API */
 (function () {
-  const S = window.SINETA;
-  const $ = id => document.getElementById(id);
-  const BOT = 'Assistente';
-  const MSG_CHAMADO = 'Essa pergunta não tem resposta aprovada. A conversa foi passada para a equipe continuar com você.';
-  const EXEMPLO = {
-    cliente: 'Cliente',
-    mensagens: [
-      { autor: 'cliente', hora: '10:02', texto: 'Oi! Quanto custa o banho para um cachorro médio?' },
-      { autor: 'bot', hora: '10:02', texto: 'O banho completo para porte médio (10 a 22 kg) sai por R$ 75, com limpeza de ouvido e corte de unhas.', fonteId: 'exemplo', fonteTitulo: 'Preços de banho por porte', confianca: 'certeza' },
-      { autor: 'cliente', hora: '10:03', texto: 'E vocês aceitam gato bravo no banho e tosa?' },
-      { autor: 'bot', hora: '10:03', texto: MSG_CHAMADO, tocouSineta: true, motivo: 'Pergunta sem resposta aprovada' },
-    ],
-    resumo: {
-      id: 'exemplo',
-      motivoSineta: 'Pergunta sem resposta aprovada',
-      resumoEquipe: {
-        oQueQuer: 'Saber se o banho e tosa atende gato agitado.',
-        jaRespondido: 'O preço do banho para porte médio, com a fonte citada.',
-        sugestao: 'Responder pelo painel e transformar a dúvida em resposta aprovada.',
-      },
-    },
-  };
-  const esperar = ms => new Promise(r => setTimeout(r, S.reduzMovimento() ? 0 : ms));
-  const reais = centavos => (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  const hero = $('hero-chat');
-  const status = $('hero-status');
-  const botao = $('btn-hero-tocar');
-  let rodando = false;
+  var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function estadoHero(final) {
-    status.innerHTML = final
-      ? `<span class="chip chip-alerta badge-sineta tocou troca-estado">${S.ico('sinetaOndas')}<span>Aguardando · equipe chamada</span></span>`
-      : `<span class="chip troca-estado">${BOT} atendendo</span>`;
-    if (final) S.tocarSinetaAnimacao(status.querySelector('.sineta-ico'));
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  function mostrar(passo) {
-    passo.hidden = false;
-    S.animarClasse(passo, 'anim-balao');
-    hero.scrollTop = hero.scrollHeight;
+  function reais(centavos) {
+    return (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   }
 
-  async function digitar() {
-    const el = S.digitando(hero, BOT);
-    await esperar(1000);
-    el.remove();
+  // Reveal reversível no scroll (transform + opacity)
+  var alvos = document.querySelectorAll('.reveal');
+  if (reduzido || !('IntersectionObserver' in window)) {
+    alvos.forEach(function (el) { el.classList.add('visivel'); });
+  } else {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        entrada.target.classList.toggle('visivel', entrada.isIntersecting);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -4% 0px' });
+    alvos.forEach(function (el) { io.observe(el); });
   }
 
-  /* pergunta → digita → responde com fonte → pergunta sem resposta → digita → chama a equipe */
-  async function ciclo(passos) {
-    if (rodando) return;
-    rodando = true;
-    botao.disabled = true;
-    hero.removeAttribute('data-pronto');
-    passos.forEach(p => { p.hidden = true; });
-    estadoHero(false);
-    await esperar(350);
-    mostrar(passos[0]);
-    await esperar(500);
-    await digitar();
-    mostrar(passos[1]);
-    await esperar(1300);
-    mostrar(passos[2]);
-    await esperar(500);
-    await digitar();
-    mostrar(passos[3]);
-    estadoHero(true);
-    hero.setAttribute('data-pronto', 'true');
-    botao.disabled = false;
-    rodando = false;
-  }
+  // Respostas rápidas da demo: digitação (3 pontos) -> balão lima entra com rabicho
+  var resposta = document.getElementById('resposta-demo');
+  var estado = document.getElementById('estado-demo');
+  var balao = document.getElementById('balao-demo');
+  var digitando = document.getElementById('hero-digitando');
+  var chips = document.querySelectorAll('.chip-demo');
+  var timerTroca = null;
 
-  function montarHero() {
-    hero.innerHTML = EXEMPLO.mensagens
-      .map((m, i) => S.msgHtml(m, { bot: BOT, cliente: EXEMPLO.cliente }).replace('<div class="msg ', `<div data-passo="${i + 1}" class="msg `))
-      .join('');
-    $('hero-sub').textContent = 'Conversa de exemplo · WhatsApp';
-    $('hero-rodape').textContent = 'Exemplo ilustrativo, sem dados reais';
-    hero.querySelectorAll('[data-fonte-id]').forEach(btn => btn.addEventListener('click', () => S.abrirModal({
-      titulo: 'Preços de banho por porte',
-      corpoHtml: `<div class="md-previa">${S.mdHtml('### Banho completo\n- Porte pequeno (até 10 kg): R$ 55\n- Porte médio (10 a 22 kg): R$ 75\n- Porte grande (acima de 22 kg): R$ 95')}</div>`,
-      acoesHtml: '<button type="button" class="btn btn-secundario btn-sm" data-modal-fechar>Fechar</button>',
-    })));
-    const passos = [...hero.querySelectorAll('[data-passo]')];
-    botao.addEventListener('click', () => {
-      S.toast('Chamado enviado: a equipe recebeu o resumo da conversa.');
-      if (S.reduzMovimento()) S.tocarSinetaAnimacao(status.querySelector('.sineta-ico'));
-      else ciclo(passos);
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) {
+        c.classList.remove('aceso');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      chip.classList.add('aceso');
+      chip.setAttribute('aria-pressed', 'true');
+
+      var texto = chip.getAttribute('data-resposta') || '';
+      var rotuloEstado = chip.getAttribute('data-estado') || '✓✓ Resposta aprovada';
+
+      if (timerTroca) window.clearTimeout(timerTroca);
+      if (reduzido || !balao || !resposta) {
+        if (resposta) resposta.textContent = texto;
+        if (estado) estado.textContent = rotuloEstado;
+        return;
+      }
+
+      if (digitando) digitando.classList.add('digitando-ativo');
+      balao.classList.add('trocando');
+      timerTroca = window.setTimeout(function () {
+        resposta.textContent = texto;
+        if (estado) estado.textContent = rotuloEstado;
+        balao.classList.remove('trocando');
+        if (digitando) digitando.classList.remove('digitando-ativo');
+      }, 340);
     });
-    if (S.reduzMovimento()) { hero.setAttribute('data-pronto', 'true'); estadoHero(true); } else ciclo(passos);
+  });
+
+  // Catálogo interativo de exemplo: alternar itens atualiza o balão de pedido em lima
+  var botoesItem = document.querySelectorAll('.item-acao');
+  var pedidoDemo = document.getElementById('pedido-demo');
+  if (botoesItem.length && pedidoDemo) {
+    function atualizarPedido() {
+      var escolhidos = [];
+      botoesItem.forEach(function (btn) {
+        if (btn.classList.contains('ativo')) {
+          escolhidos.push(btn.getAttribute('data-item'));
+        }
+      });
+      pedidoDemo.textContent = escolhidos.length
+        ? escolhidos.join(' + ') + '. Confirmação e entrega combinadas aqui mesmo.'
+        : 'Escolha um item no catálogo acima para montar o pedido direto na conversa.';
+    }
+    botoesItem.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var ativo = !btn.classList.contains('ativo');
+        btn.classList.toggle('ativo', ativo);
+        btn.setAttribute('aria-pressed', String(ativo));
+        var ehBanho = (btn.getAttribute('data-item') || '').indexOf('banho') !== -1;
+        btn.textContent = ativo ? (ehBanho ? 'Agendado ✓' : 'Adicionado ✓') : (ehBanho ? 'Agendar' : 'Adicionar');
+        atualizarPedido();
+      });
+    });
   }
 
-  function montarResumo() {
-    const caixa = $('landing-resumo');
-    caixa.innerHTML = S.resumoEquipeHtml(EXEMPLO.resumo, true, { titulo: 'Resumo para a equipe' });
+  // Popover ⓘ: abre/fecha, Esc fecha e devolve o foco, clique fora fecha
+  var info = document.querySelector('.info');
+  var pop = document.getElementById('pop-resposta');
+  if (info && pop) {
+    function fechar(devolverFoco) {
+      pop.hidden = true;
+      info.setAttribute('aria-expanded', 'false');
+      if (devolverFoco) info.focus();
+    }
+    info.addEventListener('click', function () {
+      var abrir = pop.hidden;
+      pop.hidden = !abrir;
+      info.setAttribute('aria-expanded', String(abrir));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !pop.hidden) fechar(true);
+    });
+    document.addEventListener('click', function (e) {
+      if (!pop.hidden && !pop.contains(e.target) && e.target !== info) fechar(false);
+    });
   }
 
+  // Planos reais carregados da API (/api/planos) — nunca inventar preço
   function planoHtml(p) {
-    return `
-      <article class="plano-card ${p.destaque ? 'destaque' : ''}">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <h3>Plano ${S.esc(p.nome)}</h3>
-          ${p.destaque ? '<span class="chip">Recomendado</span>' : ''}
-        </div>
-        <div>
-          <div class="plano-preco">${reais(p.precoCentavos)}<span style="font-size:var(--fs-sm);font-weight:500;">/mês</span></div>
-          <div style="font-size:var(--fs-xs);margin-top:4px;opacity:0.85;">ou em até 12× no cartão</div>
-        </div>
-        <p style="font-size:var(--fs-sm);opacity:0.88;">${S.esc(p.descricao)}</p>
-        <ul class="plano-lista">${p.itens.map(i => `<li>${S.ico('check')}<span>${S.esc(i)}</span></li>`).join('')}</ul>
-        <a class="btn ${p.destaque ? 'btn-claro' : 'btn-secundario'} btn-bloco plano-cta" href="comecar.html">Escolher plano ${S.esc(p.nome)}</a>
-      </article>`;
+    var itens = Array.isArray(p.itens) ? p.itens : [];
+    return (
+      '<article class="plano-card ' + (p.destaque ? 'destaque' : '') + '">' +
+        '<div class="plano-topo">' +
+          '<h3>Plano ' + esc(p.nome) + '</h3>' +
+          (p.destaque ? '<span class="plano-badge">Recomendado</span>' : '') +
+        '</div>' +
+        '<div>' +
+          '<div class="plano-preco">' + reais(p.precoCentavos) + '<span>/mês</span></div>' +
+          '<div class="plano-sub">à vista ou em até 12× no cartão</div>' +
+        '</div>' +
+        '<p class="plano-desc">' + esc(p.descricao) + '</p>' +
+        '<ul class="plano-lista">' +
+          itens.map(function (i) {
+            return '<li><span class="plano-check" aria-hidden="true">✓</span><span>' + esc(i) + '</span></li>';
+          }).join('') +
+        '</ul>' +
+        '<a class="plano-cta" href="comecar.html">Escolher plano ' + esc(p.nome) + '</a>' +
+      '</article>'
+    );
   }
 
   async function montarPlanos() {
+    var container = document.getElementById('landing-planos');
+    if (!container) return;
     try {
-      const { planos } = await S.api.get('/planos');
-      $('landing-planos').innerHTML = planos.map(planoHtml).join('');
+      var resp = await fetch('/api/planos', { credentials: 'same-origin' });
+      if (!resp.ok) throw new Error('status_' + resp.status);
+      var dados = await resp.json();
+      var planos = dados && Array.isArray(dados.planos) ? dados.planos : [];
+      if (!planos.length) throw new Error('vazio');
+      container.innerHTML = planos.map(planoHtml).join('');
     } catch {
-      $('landing-planos').innerHTML = '<p class="pagina-apoio">Não foi possível carregar os planos agora. Recarregue a página em instantes.</p>';
+      container.innerHTML = '<p class="planos-estado">Planos disponíveis ao conectar com a API do Bazex. Também é possível rodar com licença MIT na própria infraestrutura.</p>';
     }
   }
 
-  ['logo-marca', 'footer-marca'].forEach(id => { $(id).innerHTML = S.ico('marca'); });
-  $('palco-sineta-ico').innerHTML = S.ico('sineta');
-  $('seta-lacuna').innerHTML = S.ico('arrow');
-  $('btn-palco-sineta').addEventListener('click', () => {
-    S.tocarSinetaAnimacao($('palco-sineta-ico'));
-    S.toast('Chamado enviado: a equipe recebeu o resumo da conversa.');
-  });
-  montarHero();
-  montarResumo();
   montarPlanos();
 })();

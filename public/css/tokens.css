@@ -9,7 +9,19 @@
 :root {
   color-scheme: light;
 
-  /* enterprise: fundo neutro claro; ameixa escura so como acento fino */
+  /* identidade Bazex: campo ameixa escura + resposta aprovada em lima + tinta creme */
+  --campo: #2A1530;
+  --campo-fundo: #1E0E24;
+  --superficie-ameixa: #41244D;
+  --lima-bazex: #D7F25C;
+  --tinta-lima: #24102B;
+  --creme: #FFF6E8;
+  --secundaria-ameixa: #DECDE6;
+  --papel: #FFF3D6;
+  --tinta-papel: #2A1530;
+  --linha-ameixa: rgba(255, 246, 232, .20);
+
+  /* área de trabalho do painel: fundo claro e calmo sob navegação ameixa */
   --ameixa: #F7F8FA;
   --superficie: #FFFFFF;
   --realce: #EEF0F3;
@@ -26,8 +38,8 @@
   --aguardando: #B54708;
   --falha: #B42318;
 
-  --font-display: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-ui: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Familjen Grotesk', system-ui, sans-serif;
+  --font-ui: 'Figtree', system-ui, sans-serif;
   --ratio: 1.25;
   --fs-xs: 0.75rem;
   --fs-sm: 0.8125rem;
@@ -54,8 +66,8 @@
 
   --radius-card: 6px;
   --radius-btn: 6px;
-  --radius-balao: 6px;
-  --radius-balao-dir: 6px;
+  --radius-balao: 18px 18px 18px 4px;
+  --radius-balao-dir: 18px 18px 4px 18px;
   --radius-chip: 4px;
   --radius-input: 6px;
   --radius-sm: 6px;
@@ -65,7 +77,7 @@
   --dur-base: 180ms;
   --dur-slow: 240ms;
   --dur-sig: 240ms;
-  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --stagger: 0ms;
 
@@ -94,13 +106,12 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: #E9D5FF; color: var(--tinta); }
+::selection { background: var(--lima-bazex); color: var(--tinta-lima); }
 
-:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
 h1, h2, h3, h4, .popover-titulo, .marca, .resumo-sineta-topo, .kpi-valor, .faixa-kpi-item strong {
-  /* O espaço da Familjen Grotesk é estreito (~0,18em); com tracking negativo as palavras coladas ("estecaso") */
-  word-spacing: 0.14em;
+  word-spacing: 0.04em;
 }
 
 h1, h2, h3, h4 {
