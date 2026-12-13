@@ -6,7 +6,7 @@
 }
 .sim-box {
   background: var(--superficie);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-card);
   overflow: hidden;
 }
@@ -28,7 +28,7 @@
 }
 .sim-form {
   padding: var(--sp-4) var(--sp-5);
-  border-top: 1.5px solid var(--linha);
+  border-top: 1px solid var(--linha);
   display: flex;
   gap: var(--sp-2);
 }
@@ -38,7 +38,7 @@
   padding: 10px 14px;
   min-height: 44px;
   border-radius: var(--radius-card);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   background: var(--ameixa);
   font-size: var(--fs-sm);
   cursor: pointer;
@@ -47,7 +47,7 @@
 .btn-pronta:active { transform: scale(.98); }
 .btn-pronta:hover { border-color: var(--tinta-2); background: var(--realce); }
 .fila-cartao {
-  padding: var(--sp-3) var(--sp-4); border: 1.5px solid var(--linha); border-radius: var(--radius-card);
+  padding: var(--sp-3) var(--sp-4); border: 1px solid var(--linha); border-radius: var(--radius-card);
   display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-sm);
 }
 .fila-motivo { font-size: var(--fs-xs); color: var(--tinta-2); }

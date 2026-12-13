@@ -19,7 +19,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-3);
-    background: var(--ameixa);
+    background: var(--superficie);
     color: var(--tinta);
     padding: 12px 16px;
     position: sticky;
@@ -31,7 +31,7 @@
     min-height: 44px;
     padding: 6px 12px;
     border-radius: var(--radius-btn);
-    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     background: transparent;
     color: var(--tinta);
     font-size: var(--fs-xs);
@@ -48,14 +48,14 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
     position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 700;
-    background: var(--ameixa);
-    padding: 6px;
-    border-radius: var(--radius-card);
-    box-shadow: 0 0 0 1px var(--superficie), 0 12px 28px rgba(10, 4, 12, .45);
+    background: var(--superficie);
+    border-top: 1px solid var(--linha);
+    padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+    box-shadow: 0 4px 16px rgba(16,24,40,.12); border: 1px solid var(--linha);
   }
   .mobile-nav a {
     min-height: 52px;
@@ -75,13 +75,13 @@
   body:has(.mobile-nav)::after {
     content: ''; position: fixed; left: 0; right: 0; bottom: 0; z-index: 699; pointer-events: none;
     height: calc(var(--nav-h) + 36px + env(safe-area-inset-bottom));
-    background: linear-gradient(to top, var(--ameixa) 58%, rgba(42, 21, 48, 0));
+    background: linear-gradient(to top, var(--ameixa) 58%, transparent);
   }
   .mobile-nav a { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
   .mobile-nav a:active { transform: scale(.96); }
   .mobile-nav a.ativo {
-    background: var(--superficie);
-    color: var(--tinta);
+    color: var(--acento);
+    box-shadow: inset 0 2px 0 var(--acento);
   }
   .mobile-nav .m-badge {
     position: absolute;
@@ -92,15 +92,15 @@
     padding: 0 5px;
     border-radius: 8px;
     background: var(--selecao);
-    color: var(--ameixa);
+    color: var(--tinta);
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: 600;
     display: grid;
     place-items: center;
   }
   .mobile-nav a.ativo .m-badge {
-    background: var(--lima);
-    color: var(--ameixa);
+    background: var(--realce);
+    color: var(--acento);
   }
 
   .mobile-sheet {
@@ -108,7 +108,7 @@
     position: fixed;
     inset: 0;
     z-index: 850;
-    background: rgba(14, 6, 17, .65);
+    background: rgba(16, 24, 40, .45);
   }
   .mobile-sheet[hidden] { display: none; }
   .mobile-sheet-painel {
@@ -116,14 +116,14 @@
     left: 12px;
     right: 12px;
     bottom: 84px;
-    background: var(--ameixa);
+    background: var(--superficie);
     color: var(--tinta);
     border-radius: var(--radius-card);
     padding: var(--sp-5);
     display: flex;
     flex-direction: column;
     gap: var(--sp-2);
-    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   .app-main { padding: var(--sp-5) var(--sp-4) calc(var(--nav-h) + var(--sp-16) + env(safe-area-inset-bottom)); }
@@ -131,7 +131,7 @@
     color: var(--tinta);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     width: 100%; min-height: 48px; padding: 0 var(--sp-4);
-    background: var(--superficie); border: 1.5px solid var(--linha); border-radius: var(--radius-card);
+    background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--radius-card);
     font-weight: 600; font-size: var(--fs-sm); cursor: pointer; text-align: left;
   }
   .resumo-dia-toggle .ico { transition: transform var(--dur-base) var(--ease-out); }
@@ -143,7 +143,7 @@
   .resumo-dia-corpo.aberto { grid-template-rows: 1fr; opacity: 1; transform: none; margin-top: var(--sp-2); }
   .faixa-kpi { flex-direction: column; }
   .faixa-kpi-item { min-height: 48px; padding: 6px var(--sp-4); }
-  .faixa-kpi-item + .faixa-kpi-item { border-left: 0; border-top: 1.5px solid var(--linha); }
+  .faixa-kpi-item + .faixa-kpi-item { border-left: 0; border-top: 1px solid var(--linha); }
   .faixa-kpi-periodo { border-radius: 16px 16px 0 0; }
   .modal-fundo { align-items: end; padding: 0; }
   .modal-caixa { width: 100%; border-radius: 16px 16px 0 0; }
@@ -202,3 +202,10 @@
   mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-topo), #000 calc(100% - var(--fade-base)), transparent 100%);
 }
 
+
+/* Alvos de toque no mobile: minimo 44px */
+@media (max-width: 768px) {
+  .marca, .btn, .input, .seletor-botao, .numero button, .numero input { min-height: 44px; }
+  .btn-icone { width: 44px; min-width: 44px; }
+}
+@media (max-width: 768px) { .numero { grid-template-columns: 44px 1fr 44px; } }

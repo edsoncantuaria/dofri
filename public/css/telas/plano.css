@@ -8,7 +8,7 @@
 .plano-opt {
   text-align: left;
   background: var(--superficie);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-card);
   padding: var(--sp-5);
   cursor: pointer;
@@ -17,13 +17,13 @@
 }
 .plano-opt:hover { transform: translateY(-1px); }
 .plano-opt:active { transform: scale(.98); }
-.plano-opt.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--ameixa); }
-.plano-opt.ativo .kpi-detalhe { color: var(--ameixa); }
+.plano-opt.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--tinta); }
+.plano-opt.ativo .kpi-detalhe { color: var(--tinta); }
 .mod-grupo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
 .mod-btn {
   padding: 12px 14px;
   border-radius: var(--radius-card);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   background: var(--ameixa);
   text-align: left;
   cursor: pointer;
@@ -33,12 +33,12 @@
   transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); color: var(--tinta);
 }
 .mod-btn:active { transform: scale(.98); }
-.mod-btn.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--ameixa); }
+.mod-btn.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--tinta); }
 .tabela-parcelas { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); margin-top: 10px; }
 .tabela-parcelas th, .tabela-parcelas td { padding: 8px; border-bottom: 1px solid var(--linha); text-align: left; }
 .tabela-parcelas td.num, .tabela-parcelas th.num { text-align: right; }
 .comprovante-box {
-  border: 1.5px solid var(--respondido);
+  border: 1px solid var(--respondido);
   background: var(--realce);
   border-radius: var(--radius-card);
   padding: var(--sp-5);
@@ -49,8 +49,8 @@
 }
 .aviso-config {
   display: flex; gap: 10px; padding: var(--sp-4);
-  border: 1.5px solid var(--aguardando); background: var(--realce);
+  border: 1px solid var(--aguardando); background: var(--realce);
   border-radius: var(--radius-card); font-size: var(--fs-sm);
 }
-.cobranca { display: flex; flex-direction: column; gap: 6px; padding-bottom: var(--sp-3); border-bottom: 1.5px solid var(--linha); }
+.cobranca { display: flex; flex-direction: column; gap: 6px; padding-bottom: var(--sp-3); border-bottom: 1px solid var(--linha); }
 .cobranca:last-child { border-bottom: 0; }

@@ -2,8 +2,8 @@
    Ícones SVG (linha 1.75px) & Animação-Assinatura da Sineta
    ========================================================================== */
 .ico {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
   stroke: currentColor;
   stroke-width: 1.75;
@@ -13,7 +13,7 @@
 }
 .ico-sm { width: 16px; height: 16px; }
 .ico-marca { stroke-width: 2.8; }
-.ico-lg { width: 28px; height: 28px; }
+.ico-lg { width: 20px; height: 20px; }
 
 .sineta-ico {
   transform-origin: 50% 72%;
@@ -37,10 +37,10 @@
   background: var(--realce); color: var(--tinta);
   font-size: var(--fs-xs); font-weight: 600; line-height: 1.3; white-space: nowrap;
 }
-.espera-alta { background: var(--aguardando); color: var(--ameixa); }
-.sla-ponto { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--ameixa); display: inline-block; flex-shrink: 0; }
+.espera-alta { background: var(--realce); color: var(--tinta); }
+.sla-ponto { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--aguardando); display: inline-block; flex-shrink: 0; }
 .sla-ponto::after {
-  content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--ameixa); opacity: 0;
+  content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--aguardando); opacity: 0;
 }
 .sla-pulsa::after { animation: sla-pulso 1.1s var(--ease-out) 3; }
 .sineta-ico .sineta-botao {

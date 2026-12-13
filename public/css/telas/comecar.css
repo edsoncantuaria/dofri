@@ -1,7 +1,7 @@
 .onb-topo {
   background: var(--ameixa);
   color: var(--tinta);
-  padding: var(--sp-5) var(--sp-6); border-bottom: 1px solid var(--superficie);
+  padding: var(--sp-5) var(--sp-6); border-bottom: 1px solid var(--linha);
 }
 .onb-topo-in {
   max-width: 860px; margin-inline: auto;
@@ -17,7 +17,7 @@
 .passo-pill {
   padding: 10px 12px;
   border-radius: var(--radius-card);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   background: var(--superficie);
   font-size: var(--fs-xs);
   font-weight: 600;
@@ -26,7 +26,7 @@
   cursor: pointer;
   text-align: left;
 }
-.passo-pill.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--ameixa); }
+.passo-pill.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--tinta); }
 .passo-pill.feito { border-color: var(--respondido); color: var(--tinta); }
 .passo-num {
   width: 24px; height: 24px; border-radius: 50%;
@@ -34,11 +34,11 @@
   display: grid; place-items: center; flex-shrink: 0; font-variant-numeric: tabular-nums;
 }
 .passo-pill.ativo .passo-num { background: var(--ameixa); color: var(--tinta); }
-.passo-pill.feito .passo-num { background: var(--respondido); color: var(--ameixa); }
+.passo-pill.feito .passo-num { background: var(--respondido); color: var(--tinta); }
 
 .onb-rodape {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3);
-  margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1.5px solid var(--linha);
+  margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--linha);
 }
 @media (max-width: 720px) {
   .passos-barra { grid-template-columns: repeat(2, 1fr); }

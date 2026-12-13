@@ -6,47 +6,50 @@
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   /* A sidebar é sticky (100vh): o fundo da coluna inteira vem do shell, para páginas longas e capturas full-page */
-  background: linear-gradient(to right, var(--ameixa) var(--sidebar-w), transparent var(--sidebar-w));
+  background: linear-gradient(to right, var(--superficie) var(--sidebar-w), transparent var(--sidebar-w));
 }
 
 .sidebar {
-  background: var(--ameixa);
+  background: var(--superficie);
   color: var(--tinta);
-  padding: var(--sp-6) var(--sp-4);
+  padding: var(--sp-4) var(--sp-3);
   display: flex;
   flex-direction: column;
-  gap: var(--sp-6);
+  gap: var(--sp-5);
   position: sticky;
   top: 0;
   height: 100vh;
-  overflow-y: auto; border-right: 1px solid var(--superficie);
+  overflow-y: auto; border-right: 1px solid var(--linha);
 }
 
 .marca {
-  min-height: 44px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 .marca-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px 11px 11px 3px;
-  background: var(--lima);
-  color: var(--ameixa);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #1F2328;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
 .sidebar-negocio {
-  padding: var(--sp-3) var(--sp-4);
-  background: var(--realce);
+  padding: var(--sp-3);
+  background: var(--ameixa);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-card);
   display: flex;
   flex-direction: column;
@@ -68,8 +71,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 44px;
-  padding: 10px 14px;
+  min-height: 36px;
+  padding: 6px 10px;
+  position: relative;
   border-radius: var(--radius-btn);
   text-decoration: none;
   color: var(--tinta-2);
@@ -80,39 +84,40 @@
 .nav-link-esq { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .nav-link:hover { background: var(--realce); color: var(--tinta); }
 .nav-link.ativo {
-  background: var(--superficie);
+  background: var(--realce);
   color: var(--tinta);
-  font-weight: 700;
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--acento);
 }
 .nav-contador {
-  min-width: 24px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: 8px;
-  background: var(--selecao);
-  color: var(--ameixa);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--realce);
+  color: var(--tinta-2);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   display: inline-grid;
   place-items: center;
   font-variant-numeric: tabular-nums;
 }
 .nav-link.ativo .nav-contador {
-  background: var(--lima);
-  color: var(--ameixa);
+  background: var(--superficie);
+  color: var(--acento);
 }
 
 .sidebar-rodape {
   margin-top: auto;
   padding-top: var(--sp-4);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--linha);
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 .modo-demo-rotulo {
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--tinta-2);
   opacity: .8;
@@ -123,7 +128,7 @@
 
 .app-main {
   min-width: 0;
-  padding: var(--sp-8) var(--sp-8) var(--sp-12);
+  padding: 20px 24px 48px;
   max-width: 1240px;
   width: 100%;
   margin-inline: auto;
@@ -135,7 +140,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--sp-4);
-  margin-bottom: var(--sp-6);
+  margin-bottom: var(--sp-4);
 }
 .pagina-topo-esq { display: flex; flex-direction: column; gap: 6px; max-width: 65ch; }
 .pagina-apoio { color: var(--tinta-2); font-size: var(--fs-base); }
@@ -168,31 +173,33 @@
 @media (max-width: 860px) { .so-mobile { display: block; } }
 
 .balao {
-  padding: 12px 16px;
+  padding: 8px 12px;
   font-size: var(--fs-sm);
   line-height: 1.5;
   white-space: pre-line;
 }
 .msg-cliente .balao {
   background: var(--superficie);
-  border: 1.5px solid var(--superficie);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-balao);
   color: var(--tinta);
 }
 .msg-bot .balao {
-  background: var(--selecao);
-  color: var(--ameixa);
+  background: var(--realce);
+  color: var(--tinta);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-balao-dir);
 }
 /* Equipe: tom um degrau acima da Bia (ameixa-média), nunca a ameixa escura */
 .msg-humano .balao {
-  background: var(--tinta-2);
-  color: var(--ameixa);
+  background: var(--realce);
+  color: var(--tinta);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-balao-dir);
 }
 .msg-nota .balao {
   background: var(--realce);
-  border: 1.5px dashed var(--aguardando);
+  border: 1px solid var(--linha); border-left: 2px solid var(--aguardando);
   color: var(--tinta);
   border-radius: var(--radius-card);
   font-size: var(--fs-xs);
@@ -215,9 +222,9 @@
   gap: 5px;
   padding: 2px 0;
   border: 0;
-  border-bottom: 1.5px solid transparent;
+  border-bottom: 1px solid transparent;
   background: none;
-  color: var(--respondido);
+  color: var(--acento);
   font-size: var(--fs-xs);
   font-weight: 600;
   cursor: pointer;
@@ -231,11 +238,11 @@
 .balao-anexo { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(42, 21, 48, .3); font-size: var(--fs-xs); font-weight: 600; }
 
 .resumo-sineta {
-  background: var(--realce);
+  background: var(--superficie);
   color: var(--tinta);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-card);
-  padding: var(--sp-5);
+  padding: var(--sp-4);
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
@@ -246,12 +253,12 @@
   justify-content: space-between;
   gap: var(--sp-3);
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
 }
 .resumo-sineta-topo > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
 .resumo-toggle {
   display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0; margin: 0;
-  background: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; color: inherit; text-align: left;
+  background: none; border: 0; cursor: pointer; font: inherit; font-weight: 600; color: inherit; text-align: left;
 }
 .resumo-toggle .ico:last-child { transition: transform var(--dur-base) var(--ease-out); color: var(--tinta-2); }
 .resumo-toggle[aria-expanded="false"] .ico:last-child { transform: rotate(-90deg); }

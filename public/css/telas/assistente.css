@@ -2,15 +2,15 @@
 .tom-btn {
   padding: var(--sp-4);
   border-radius: var(--radius-card);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   background: var(--ameixa);
   text-align: left;
   cursor: pointer;
   display: flex; flex-direction: column; gap: 4px; color: var(--tinta);
 }
-.tom-btn.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--ameixa); }
+.tom-btn.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--tinta); }
 @media (max-width: 640px) { .tom-grupo { grid-template-columns: 1fr; } }
 .regra-fixa { display: flex; gap: 10px; font-size: var(--fs-sm); color: var(--tinta-2); line-height: 1.5; }
 .regra-ponto { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--superficie); }
 .tom-desc { font-size: var(--fs-xs); color: var(--tinta-2); }
-.tom-btn.ativo .tom-desc { color: var(--ameixa); }
+.tom-btn.ativo .tom-desc { color: var(--tinta); }

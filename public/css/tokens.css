@@ -7,40 +7,38 @@
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Paleta — o ameixa é o campo de todas as telas; a lima é a ação sobre ele, com tinta escura */
-  --ameixa: #2A1530;          /* campo dominante e tinta sobre preenchimentos claros */
-  --superficie: #5A3F5E;      /* cartões, barras, balão do cliente */
-  --realce: #3B2042;          /* hover, chips neutros, blocos internos */
-  --lima: #D7F25C;
-  --lima-hover: #C8E642;
-  --tinta: #F8F4FA;           /* texto principal */
-  --tinta-2: #D4C5D8;         /* texto secundário (AA sobre campo e superfície) */
-  --selecao: #E9DDEE;         /* estado selecionado e ação neutra cheia, com tinta ameixa */
-  --linha: #755878;           /* divisórias e bordas de cartão */
-  --linha-forte: #B59BB9;     /* borda de campo e de botão secundário (3:1) */
+  /* enterprise: fundo neutro claro; ameixa escura so como acento fino */
+  --ameixa: #F7F8FA;
+  --superficie: #FFFFFF;
+  --realce: #EEF0F3;
+  --acento: #6B21A8;
+  --lima: #6B21A8;
+  --lima-hover: #581C87;
+  --tinta: #1A1D21;
+  --tinta-2: #5F6B7A;
+  --selecao: #EEF0F3;
+  --linha: #E3E6EA;
+  --linha-forte: #C9D1D9;
 
-  /* Trio semântico (sempre ícone + rótulo). Como preenchimento, leva tinta ameixa */
-  --respondido: #D7F25C;
-  --aguardando: #B79FD1;
-  --falha: #FF7A66;
+  --respondido: #1A7F37;
+  --aguardando: #B54708;
+  --falha: #B42318;
 
-  /* Tipografia — 2 famílias fixas, escala modular ratio 1.25 */
-  --font-display: 'Familjen Grotesk', system-ui, -apple-system, sans-serif;
-  --font-ui: 'Figtree', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ui: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
   --ratio: 1.25;
-  --fs-xs: 0.8125rem;   /* 13px */
-  --fs-sm: 0.875rem;    /* 14px */
-  --fs-base: 1rem;      /* 16px */
-  --fs-md: 1.25rem;     /* 20px */
-  --fs-lg: 1.5625rem;   /* 25px */
-  --fs-xl: 1.953rem;    /* 31px */
-  --fs-2xl: 2.441rem;   /* 39px */
-  --fs-3xl: 3.052rem;   /* 49px */
-  --fs-hero: clamp(2.5rem, 5.2vw, 4.25rem);
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-lg: 1rem;
+  --fs-xl: 1.0625rem;
+  --fs-2xl: 1.25rem;
+  --fs-3xl: 1.5rem;
+  --fs-hero: clamp(1.75rem, 3.4vw, 2.25rem);
 
-  /* Espaçamento — grid 4/8pt */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -54,28 +52,25 @@
   --sp-24: 96px;
   --sp-32: 128px;
 
-  /* Forma — balão com rabicho: raio 16, canto de origem 4 (canto inferior de quem fala) */
-  --radius-card: 12px;
-  --radius-btn: 8px;
-  --radius-balao: 12px 12px 12px 4px;      /* cliente: rabicho inferior-esquerdo */
-  --radius-balao-dir: 12px 12px 4px 12px;  /* assistente/equipe: rabicho inferior-direito */
-  --radius-chip: 6px;
-  --radius-input: 8px;
-  --radius-sm: 8px;         /* blocos internos (citações, prévias, código) */
+  --radius-card: 6px;
+  --radius-btn: 6px;
+  --radius-balao: 6px;
+  --radius-balao-dir: 6px;
+  --radius-chip: 4px;
+  --radius-input: 6px;
+  --radius-sm: 6px;
 
-  /* Movimento — só transform e opacity */
-  --dur-press: 80ms;     /* hover/press de botões e cartões (< 100 ms) */
-  --dur-fast: 160ms;     /* feedback */
-  --dur-base: 280ms;     /* transições, entradas, trocas de estado */
-  --dur-slow: 440ms;     /* reveals de seção, voo do chip */
-  --dur-sig: 620ms;      /* assinatura: a sineta balança */
+  --dur-press: 80ms;
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+  --dur-sig: 240ms;
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);
-  --stagger: 40ms;       /* atraso por item nas listas (limitado a 8 itens) */
+  --stagger: 0ms;
 
-  /* Layout */
-  --nav-h: 76px;        /* barra inferior mobile: 64px + 12px de respiro */
-  --sidebar-w: 264px;
+  --nav-h: 64px;
+  --sidebar-w: 232px;
   --max-w: 1200px;
 }
 
@@ -99,15 +94,9 @@ body {
   overflow-x: clip;
 }
 
-::selection {
-  background: var(--lima);
-  color: var(--ameixa);
-}
+::selection { background: #E9D5FF; color: var(--tinta); }
 
-:focus-visible {
-  outline: 2.5px solid var(--lima);
-  outline-offset: 2px;
-}
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
 
 h1, h2, h3, h4, .popover-titulo, .marca, .resumo-sineta-topo, .kpi-valor, .faixa-kpi-item strong {
   /* O espaço da Familjen Grotesk é estreito (~0,18em); com tracking negativo as palavras coladas ("estecaso") */
@@ -121,17 +110,17 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-h1 { font-size: var(--fs-xl); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
-h2 { font-size: var(--fs-lg); line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; }
-h3 { font-size: var(--fs-md); line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; }
+h1 { font-size: var(--fs-xl); line-height: 1.25; letter-spacing: -0.01em; font-weight: 600; }
+h2 { font-size: var(--fs-lg); line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; }
+h3 { font-size: var(--fs-md); line-height: 1.35; letter-spacing: 0; font-weight: 600; }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 img, svg { display: block; max-width: 100%; }
 /* Barras de rolagem no tom do produto (nada de cinza nativo) */
-* { scrollbar-width: thin; scrollbar-color: var(--superficie) transparent; }
+* { scrollbar-width: thin; scrollbar-color: var(--linha-forte) transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: var(--superficie); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb { background: var(--linha-forte); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-thumb:hover { background: var(--linha); background-clip: content-box; }
 [hidden] { display: none !important; }
 
@@ -142,15 +131,3 @@ img, svg { display: block; max-width: 100%; }
 }
 
 
-/* App: neutro profundo e quieto; ameixa e lima ficam como acento. Landing mantem o campo ameixa. */
-body:has(.app-shell) {
-  --ameixa: #17141C;
-  --superficie: #23202B;
-  --realce: #2C2836;
-  --linha: #403A4D;
-  --linha-forte: #948CA6;
-  --tinta-2: #C9C2D4;
-  --selecao: #E8E2F0;
-  background: #17141C;
-}
-.num, .kpi-valor, td, .preco { font-variant-numeric: tabular-nums; }

@@ -5,11 +5,11 @@
 .conexao-opcao {
   flex: 1; padding: var(--sp-4); text-align: left; cursor: pointer;
   display: flex; flex-direction: column; gap: 4px;
-  border-radius: var(--radius-card); border: 1.5px solid var(--linha); background: var(--ameixa); color: var(--tinta);
+  border-radius: var(--radius-card); border: 1px solid var(--linha); background: var(--ameixa); color: var(--tinta);
 }
 .conexao-opcao-desc { font-size: var(--fs-xs); color: var(--tinta-2); }
-.conexao-opcao.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--ameixa); }
-.conexao-opcao.ativo .conexao-opcao-desc { color: var(--ameixa); }
+.conexao-opcao.ativo { border-color: var(--selecao); background: var(--selecao); color: var(--tinta); }
+.conexao-opcao.ativo .conexao-opcao-desc { color: var(--tinta); }
 .conexao-painel { display: flex; flex-direction: column; gap: var(--sp-4); }
 .conexao-estado { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .conexao-painel > .conexao-estado { justify-content: flex-start; }
@@ -19,10 +19,10 @@
 .conexao-modelos { display: flex; flex-direction: column; gap: var(--sp-3); }
 .conexao-modelo {
   display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); min-width: 0;
-  padding: var(--sp-4); border-radius: var(--radius-card); border: 1.5px solid var(--linha);
+  padding: var(--sp-4); border-radius: var(--radius-card); border: 1px solid var(--linha);
 }
 .conexao-modelo > .grid-2, .conexao-modelo > .campo { align-self: stretch; }
 .status-wa {
   padding: var(--sp-5); border-radius: var(--radius-card); background: var(--ameixa);
-  border: 1.5px solid var(--linha); display: flex; flex-direction: column; gap: var(--sp-3);
+  border: 1px solid var(--linha); display: flex; flex-direction: column; gap: var(--sp-3);
 }

@@ -7,7 +7,7 @@
 .conv-lista { display: flex; flex-direction: column; gap: var(--sp-3); }
 .fila-grupo {
   display: flex; align-items: center; gap: 8px;
-  margin: var(--sp-2) 0 0; font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: 700;
+  margin: var(--sp-2) 0 0; font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: 600;
   letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2);
 }
 .fila-grupo:first-child { margin-top: 0; }
@@ -28,7 +28,7 @@
 .conv-item:hover { border-color: var(--tinta-2); transform: translateY(-1px); }
 .conv-item:active { transform: scale(.98); }
 /* Selecionado (só desktop): UM indicador só (borda ameixa 2px + tinta clara). */
-.conv-item.ativo { border-color: var(--lima); background: var(--superficie); }
+.conv-item.ativo { border-color: var(--linha-forte); box-shadow: inset 2px 0 0 var(--acento); background: var(--superficie); }
 .conv-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .conv-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .conv-item-pet { font-size: var(--fs-xs); color: var(--tinta-2); }
@@ -41,10 +41,10 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.conv-item-preview .prev-autor { font-weight: 700; color: var(--tinta); }
+.conv-item-preview .prev-autor { font-weight: 600; color: var(--tinta); }
 .painel-lateral {
   background: var(--superficie);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-card);
   position: sticky;
   top: var(--sp-4);
@@ -57,14 +57,14 @@
 }
 .painel-topo {
   padding: var(--sp-4) var(--sp-5);
-  border-bottom: 1.5px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3);
 }
 .painel-topo-info { min-width: 0; }
 .painel-topo-nome { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .painel-topo-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
 .painel-topo, .painel-compositor { flex: 0 0 auto; }
-.painel-resumo { flex: 0 0 auto; padding: var(--sp-2) var(--sp-5); background: var(--ameixa); border-bottom: 1.5px solid var(--linha); max-height: 45%; overflow-y: auto; }
+.painel-resumo { flex: 0 0 auto; padding: var(--sp-2) var(--sp-5); background: var(--ameixa); border-bottom: 1px solid var(--linha); max-height: 45%; overflow-y: auto; }
 .painel-corpo > .chat-lista { margin-top: auto; }
 .painel-corpo {
   padding: var(--sp-5);
@@ -78,7 +78,7 @@
 }
 .painel-compositor {
   padding: var(--sp-2) var(--sp-5) var(--sp-3);
-  border-top: 1.5px solid var(--linha);
+  border-top: 1px solid var(--linha);
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);

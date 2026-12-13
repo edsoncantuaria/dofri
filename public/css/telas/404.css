@@ -16,8 +16,8 @@
 .p404-sineta {
   width: 84px; height: 84px;
   border-radius: var(--radius-card);
-  background: var(--lima);
-  color: var(--ameixa);
+  background: #1F2328; color: #FFFFFF;
+  color: var(--tinta);
   border: 0;
   display: grid; place-items: center;
   cursor: pointer;

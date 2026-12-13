@@ -11,7 +11,7 @@
 .lac-busca .input { padding-left: 40px; }
 .lacuna-card {
   background: var(--superficie);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-card);
   padding: var(--sp-4) var(--sp-5);
   display: flex;

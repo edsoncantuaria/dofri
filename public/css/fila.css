@@ -8,7 +8,7 @@
 .periodo-seletor .select { min-width: 160px; }
 
 /* Aba ativa é seleção (borda + tinta), nunca um botão cheio: o botão cheio é só a ação primária da tela */
-.filtro-pill.ativo { background: var(--selecao); color: var(--ameixa); border-color: var(--selecao); }
+.filtro-pill.ativo { background: var(--selecao); color: var(--tinta); border-color: var(--selecao); }
 .filtro-pill.ativo .num { background: var(--ameixa); color: var(--tinta); }
 .filtros-linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
 .filtros-linha .filtros-bar { margin-bottom: 0; flex: 1 1 auto; min-width: 0; }
@@ -17,7 +17,7 @@
   background: transparent; color: var(--tinta-2); font: inherit; font-size: var(--fs-sm); font-weight: 600;
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
 }
-.btn-resolvidas[aria-pressed="true"] { border-style: solid; border-color: var(--selecao); background: var(--selecao); color: var(--ameixa); }
+.btn-resolvidas[aria-pressed="true"] { border-style: solid; border-color: var(--selecao); background: var(--selecao); color: var(--tinta); }
 .btn-resolvidas { margin-left: auto; min-height: 44px; }
 .btn-resolvidas .num { padding: 1px 7px; border-radius: 8px; background: var(--realce); color: var(--tinta); }
 
@@ -25,7 +25,7 @@
 .acoes-menu { position: relative; display: inline-flex; }
 .menu-acoes {
   position: absolute; right: 0; top: calc(100% + 6px); z-index: 70; min-width: 220px; padding: var(--sp-2);
-  background: var(--ameixa); border: 1.5px solid var(--tinta-2); border-radius: var(--radius-card);
+  background: var(--ameixa); border: 1px solid var(--tinta-2); border-radius: var(--radius-card);
   box-shadow: 0 14px 32px rgba(10, 4, 12, .5);
 }
 .menu-acoes-item {

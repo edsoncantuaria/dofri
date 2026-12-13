@@ -7,7 +7,7 @@
 
 .kpi-card {
   background: var(--superficie);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-card);
   padding: var(--sp-5);
   display: flex;
@@ -18,7 +18,7 @@
 .kpi-valor {
   font-family: var(--font-display);
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
@@ -33,7 +33,7 @@
 .filtros-rotulo {
   display: flex; align-items: center; gap: 8px;
   margin-bottom: 8px;
-  font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
   color: var(--tinta-2);
 }
 
@@ -46,7 +46,7 @@
   display: flex; align-items: stretch; flex-wrap: wrap;
   min-height: 52px;
   background: var(--superficie);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   border-radius: var(--radius-card);
 }
 .faixa-kpi-item {
@@ -55,17 +55,17 @@
   min-height: 52px; align-content: center; flex-wrap: wrap;
   font-size: var(--fs-sm); color: var(--tinta-2);
 }
-.faixa-kpi-item + .faixa-kpi-item { border-left: 1.5px solid var(--linha); }
+.faixa-kpi-item + .faixa-kpi-item { border-left: 1px solid var(--linha); }
 .faixa-kpi-item strong {
   font-family: var(--font-display); font-size: var(--fs-md); color: var(--tinta);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.faixa-kpi-periodo { font-weight: 700; color: var(--tinta); background: var(--realce); border-radius: 16px 0 0 4px; }
+.faixa-kpi-periodo { font-weight: 600; color: var(--tinta); background: var(--realce); border-radius: 4px; }
 .filtro-pill {
   min-height: 40px;
   padding: 7px 15px;
   border-radius: var(--radius-btn);
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   background: var(--ameixa);
   color: var(--tinta);
   font-size: var(--fs-sm);
@@ -79,7 +79,7 @@
 .filtro-pill:hover { border-color: var(--tinta-2); }
 .filtro-pill.ativo {
   background: var(--selecao);
-  color: var(--ameixa);
+  color: var(--tinta);
   border-color: var(--selecao);
 }
 .filtro-pill:active { transform: scale(.98); }
@@ -126,7 +126,7 @@
 /* Markdown renderizado dentro do balão (prévia da resposta) */
 .balao p + p, .balao p + ul, .balao ul + p { margin-top: 8px; }
 .balao ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
-.balao .md-titulo { font-family: var(--font-display); font-weight: 700; }
+.balao .md-titulo { font-family: var(--font-display); font-weight: 600; }
 
 /* Expansão por grid-template-rows 0fr→1fr + opacity/transform (sem animar height) */
 .expande {
@@ -142,15 +142,15 @@
 .btn-ferr {
   min-width: 36px; height: 36px; padding: 0 8px; border-radius: var(--radius-btn);
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  background: transparent; border: 1.5px solid transparent; color: var(--tinta-2); cursor: pointer;
+  background: transparent; border: 1px solid transparent; color: var(--tinta-2); cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
 }
 .btn-ferr:hover, .btn-ferr[aria-expanded="true"] { background: var(--realce); color: var(--tinta); }
 .btn-ferr:active { transform: scale(.96); }
-.btn-ferr-tecla { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sm); }
+.btn-ferr-tecla { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); }
 .ferr-dica { margin-left: auto; font-size: var(--fs-xs); color: var(--tinta-2); }
 .ferr-dica kbd {
-  font: inherit; font-weight: 700; padding: 0 6px; border-radius: 6px;
+  font: inherit; font-weight: 600; padding: 0 6px; border-radius: 6px;
   background: var(--realce); border: 1px solid var(--linha); color: var(--tinta);
 }
 .ferr-anexo {
@@ -164,11 +164,11 @@
 .menu-flutuante {
   position: absolute; left: var(--sp-4); right: var(--sp-4); bottom: calc(100% + 6px); z-index: 60;
   max-width: 460px; max-height: 300px; overflow-y: auto;
-  background: var(--ameixa); border: 1.5px solid var(--tinta-2); border-radius: var(--radius-card);
+  background: var(--ameixa); border: 1px solid var(--tinta-2); border-radius: var(--radius-card);
   box-shadow: 0 14px 32px rgba(10, 4, 12, .5); padding: var(--sp-2);
   animation: balao-entrar var(--dur-fast) var(--ease-out);
 }
-.menu-titulo { padding: 6px 10px 8px; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sm); }
+.menu-titulo { padding: 6px 10px 8px; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); }
 .menu-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .menu-item {
   width: 100%; text-align: left; display: flex; flex-direction: column; gap: 2px;
