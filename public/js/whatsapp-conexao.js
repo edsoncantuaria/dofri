@@ -5,7 +5,7 @@
 
   const INFO = {
     escolha: ['Qual provedor escolher', 'WAHA conecta o seu número como o WhatsApp Web: é rápido, mas é uma conexão não oficial. A Meta Cloud API é a via oficial: exige mais preparo, mas não depende de uma conexão que o WhatsApp pode barrar.'],
-    waha: ['WAHA: conexão não oficial', 'Eu me conecto ao seu número pelo mesmo caminho do WhatsApp Web, lendo um QR code. Funciona em minutos e sem aprovação da Meta. O risco: não é uma conexão oficial, então o WhatsApp pode bloquear o número se detectar uso automatizado. Prefira um número que você aceite arriscar e evite mensagens em massa.'],
+    waha: ['WAHA: conexão não oficial', 'A conexão com o seu número usa o mesmo caminho do WhatsApp Web, com leitura de QR code. Funciona em minutos e sem aprovação da Meta. O risco: não é uma conexão oficial, então o WhatsApp pode bloquear o número se detectar uso automatizado. Prefira um número que você aceite arriscar e evite mensagens em massa.'],
     meta: ['Meta Cloud API: conexão oficial', 'É a API oficial do WhatsApp. Exige uma conta business verificada na Meta e um número cadastrado nela. Depois de 24 horas sem mensagem do cliente, só vai um modelo de mensagem aprovado pela Meta. Em troca, não há risco de bloqueio por conexão não oficial.'],
     segredos: ['Onde ficam as chaves da Meta', 'O token de acesso, o app secret e o token de verificação ficam como secrets do servidor (wrangler secret put), nunca no banco de dados nem nesta tela. Aqui você só informa o identificador do número, que não é segredo.'],
   };
@@ -95,7 +95,7 @@
     } catch (e) {
       toast(e.codigo === 'numero_em_uso'
         ? 'Esse identificador já está em uso por outro negócio.'
-        : 'Não consegui salvar. Confira o identificador do número e tente de novo.', 'erro');
+        : 'Não foi possível salvar. Confira o identificador do número e tente de novo.', 'erro');
     }
   }
 

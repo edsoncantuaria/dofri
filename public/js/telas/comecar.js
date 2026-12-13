@@ -53,7 +53,7 @@
       S.aplicarNomeAssistente();
       return true;
     } catch (erro) {
-      erroPasso1(ERROS[erro.codigo] || 'Não consegui salvar agora. Tente de novo.');
+      erroPasso1(ERROS[erro.codigo] || 'Não foi possível salvar agora. Tente de novo.');
       return false;
     }
   }
@@ -69,8 +69,8 @@
       resumo.className = 'chip chip-sucesso';
     } catch (erro) {
       resumo.textContent = erro.codigo === 'nada_para_importar'
-        ? 'Não encontrei títulos (#, ## ou ###) com texto abaixo. Cada título vira uma resposta.'
-        : 'Não consegui importar agora. Tente de novo.';
+        ? 'Nenhum título (#, ## ou ###) com texto abaixo foi encontrado. Cada título vira uma resposta.'
+        : 'Não foi possível importar agora. Tente de novo.';
       resumo.className = 'chip chip-atencao';
     }
     resumo.hidden = false;
@@ -109,7 +109,7 @@
       await api.put('/negocio', { nome: $('onb-negocio').value, cidade: estado.cidade, concluirOnboarding: true });
       location.assign('/conversas.html');
     } catch {
-      S.toast('Não consegui concluir agora. Tente de novo.', 'erro');
+      S.toast('Não foi possível concluir agora. Tente de novo.', 'erro');
       botao.disabled = false;
     }
   }

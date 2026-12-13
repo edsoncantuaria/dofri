@@ -36,7 +36,7 @@
       toast(sucesso);
       await montarModelosMeta(host);
     } catch (e) {
-      toast((e.detalhes && e.detalhes[0] && e.detalhes[0].mensagem) || 'Não consegui salvar o modelo. Confira os campos.', 'erro');
+      toast((e.detalhes && e.detalhes[0] && e.detalhes[0].mensagem) || 'Não foi possível salvar o modelo. Confira os campos.', 'erro');
     }
   }
 

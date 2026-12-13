@@ -110,7 +110,7 @@
       const r = await api.post('/plano/cobrancas', corpo);
       window.location.assign(r.checkoutUrl);
     } catch {
-      S.toast('Não consegui abrir o checkout agora. Confira os dados e tente de novo.', 'erro');
+      S.toast('Não foi possível abrir o checkout agora. Confira os dados e tente de novo.', 'erro');
       atualizarBotao();
     }
   }
@@ -121,7 +121,7 @@
       const r = await api.post(`/plano/cobrancas/${id}/saldo`, {});
       window.location.assign(r.checkoutUrl);
     } catch {
-      S.toast('Não consegui abrir o checkout do saldo.', 'erro');
+      S.toast('Não foi possível abrir o checkout do saldo.', 'erro');
       botao.disabled = false;
     }
   }

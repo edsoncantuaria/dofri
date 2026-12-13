@@ -104,7 +104,7 @@
         S.toast('Nova resposta aprovada e salva!');
       }
     } catch {
-      S.toast('Não consegui salvar. Confira título, tema e conteúdo.', 'erro');
+      S.toast('Não foi possível salvar. Confira título, tema e conteúdo.', 'erro');
       return;
     }
     await recarregar();

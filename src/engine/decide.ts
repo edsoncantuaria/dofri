@@ -37,7 +37,7 @@ export function isOpenNow(hours: BusinessHours, now: number): boolean {
 
 function sinetaText(assistant: AssistantConfig, open: boolean, intro: string): string {
   const who = assistant.responsible || 'a equipe';
-  const base = `${intro} Já chamei ${who} para continuar essa conversa com você.`;
+  const base = `${intro} A conversa foi passada para ${who} continuar com você.`;
   return open || !assistant.afterHours ? base : `${base} ${assistant.afterHours}`;
 }
 
@@ -52,7 +52,7 @@ function answerText(assistant: AssistantConfig, answer: AnswerLite): string {
 export async function decide(input: DecideInput): Promise<Decision> {
   const { text, assistant, answers, now, ai } = input;
   if (GREETING.test(normalize(text).trim())) {
-    return { kind: 'greeting', text: assistant.greeting || `Oi! Aqui é ${assistant.name}. Como posso ajudar?` };
+    return { kind: 'greeting', text: assistant.greeting || `Oi! Aqui é ${assistant.name}. Pergunte por aqui sobre serviços e horários.` };
   }
   const open = isOpenNow(assistant.hours, now);
   const rule = checkSinetaRules(text, assistant.rules);
@@ -61,7 +61,7 @@ export async function decide(input: DecideInput): Promise<Decision> {
       kind: 'sineta',
       trigger: 'regra',
       reason: rule.reason,
-      text: sinetaText(assistant, open, 'Entendi.'),
+      text: sinetaText(assistant, open, 'Certo.'),
     };
   }
   const direct = confidentAnswer(text, answers);
@@ -77,7 +77,7 @@ export async function decide(input: DecideInput): Promise<Decision> {
         kind: 'sineta',
         trigger: 'ia_indisponivel',
         reason: `IA indisponível: ${result.message}`,
-        text: sinetaText(assistant, open, 'Não consegui consultar as respostas agora.'),
+        text: sinetaText(assistant, open, 'Não foi possível consultar as respostas agora.'),
       };
     }
   }
@@ -85,6 +85,6 @@ export async function decide(input: DecideInput): Promise<Decision> {
     kind: 'sineta',
     trigger: 'sem_resposta',
     reason: 'Pergunta sem resposta aprovada na base',
-    text: sinetaText(assistant, open, 'Essa eu não sei responder sem chutar.'),
+    text: sinetaText(assistant, open, 'Essa pergunta não tem resposta aprovada.'),
   };
 }

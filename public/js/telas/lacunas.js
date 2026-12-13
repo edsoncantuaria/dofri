@@ -175,7 +175,7 @@
         await api.post(`/lacunas/${l.id}/virar-resposta`, { titulo, tema, status: 'ativa', palavras: [], markdown });
       } catch {
         const alvo = document.getElementById('vr-erro');
-        alvo.textContent = 'Não consegui salvar a resposta. Confira os campos e tente de novo.';
+        alvo.textContent = 'Não foi possível salvar a resposta. Confira os campos e tente de novo.';
         alvo.hidden = false;
         return;
       }

@@ -66,7 +66,7 @@
         navegador(navigator.onLine),
       ].join('');
     } catch {
-      grade.innerHTML = carta({ titulo: 'Não consegui ler o status', chip: 'Erro', tom: 'chip-erro', borda: 'falha', texto: 'O servidor não respondeu. Suas conversas no WhatsApp continuam salvas.', acoes: '<button type="button" class="btn btn-escuro btn-sm" id="btn-tentar-status">Tentar de novo</button>' });
+      grade.innerHTML = carta({ titulo: 'Não foi possível ler o status', chip: 'Erro', tom: 'chip-erro', borda: 'falha', texto: 'O servidor não respondeu. Suas conversas no WhatsApp continuam salvas.', acoes: '<button type="button" class="btn btn-escuro btn-sm" id="btn-tentar-status">Tentar de novo</button>' });
       $('btn-tentar-status').addEventListener('click', carregar);
     }
     grade.setAttribute('aria-busy', 'false');

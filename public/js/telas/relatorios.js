@@ -57,13 +57,13 @@
     try {
       render(await api.get(`/relatorios?periodo=${periodo}`));
     } catch {
-      S.toast('Não consegui carregar os relatórios. Tente de novo.', 'erro');
+      S.toast('Não foi possível carregar os relatórios. Tente de novo.', 'erro');
     }
   }
 
   async function exportar() {
     const resposta = await fetch(`/api/relatorios.csv?periodo=${periodo}`, { credentials: 'same-origin' });
-    if (!resposta.ok) { S.toast('Não consegui gerar o CSV agora.', 'erro'); return; }
+    if (!resposta.ok) { S.toast('Não foi possível gerar o CSV agora.', 'erro'); return; }
     const url = URL.createObjectURL(await resposta.blob());
     const link = Object.assign(document.createElement('a'), { href: url, download: `bazex-${periodo}.csv` });
     link.click();

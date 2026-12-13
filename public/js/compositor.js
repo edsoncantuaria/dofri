@@ -33,7 +33,7 @@
       <div class="compositor-janela" data-linha-modelo hidden>
         <p class="compositor-janela-aviso">
           <span>Fora da janela de 24 horas: só dá para enviar um modelo aprovado.</span>
-          <button type="button" class="btn-info" aria-expanded="false" aria-label="Por que não posso escrever texto livre" data-info-titulo="Janela de 24 horas do WhatsApp" data-info="${esc(INFO_JANELA)}">i</button>
+          <button type="button" class="btn-info" aria-expanded="false" aria-label="Por que o texto livre está bloqueado" data-info-titulo="Janela de 24 horas do WhatsApp" data-info="${esc(INFO_JANELA)}">i</button>
         </p>
         <div class="compositor-linha">
           <label for="${o.id}-modelo" class="sr-only">Modelo aprovado</label>

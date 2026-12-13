@@ -3,7 +3,7 @@
   const S = window.SINETA;
   const $ = id => document.getElementById(id);
   const BOT = 'Assistente';
-  const MSG_CHAMADO = 'Essa eu não sei responder sem chutar. Já chamei a equipe para continuar com você.';
+  const MSG_CHAMADO = 'Essa pergunta não tem resposta aprovada. A conversa foi passada para a equipe continuar com você.';
   const EXEMPLO = {
     cliente: 'Cliente',
     mensagens: [
@@ -119,7 +119,7 @@
       const { planos } = await S.api.get('/planos');
       $('landing-planos').innerHTML = planos.map(planoHtml).join('');
     } catch {
-      $('landing-planos').innerHTML = '<p class="pagina-apoio">Não consegui carregar os planos agora. Recarregue a página em instantes.</p>';
+      $('landing-planos').innerHTML = '<p class="pagina-apoio">Não foi possível carregar os planos agora. Recarregue a página em instantes.</p>';
     }
   }
 
