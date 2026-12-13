@@ -96,7 +96,7 @@
     lista.innerHTML = itens.length ? itens.map((l, i) => (estado.aba === 'abertas' ? cartaoAberto(l, i, entrada) : cartaoResolvido(l, i, entrada))).join('') : vazio();
     S.aplicarNomeAssistente();
     const limpar = document.getElementById('btn-limpar');
-    if (limpar) limpar.addEventListener('click', () => { estado.termo = ''; estado.categoria = ''; document.getElementById('busca').value = ''; document.getElementById('filtro-cat').value = ''; render(true); });
+    if (limpar) limpar.addEventListener('click', () => { estado.termo = ''; estado.categoria = ''; document.getElementById('busca').value = ''; const selCat = document.getElementById('filtro-cat'); selCat.value = ''; if (selCat._sincronizar) selCat._sincronizar(); render(true); });
     lista.querySelectorAll('[data-expandir]').forEach(btn => btn.addEventListener('click', () => {
       const alvo = document.getElementById(btn.getAttribute('aria-controls'));
       const abrir = btn.getAttribute('aria-expanded') !== 'true';
@@ -175,7 +175,7 @@
         await api.post(`/lacunas/${l.id}/virar-resposta`, { titulo, tema, status: 'ativa', palavras: [], markdown });
       } catch {
         const alvo = document.getElementById('vr-erro');
-        alvo.textContent = 'Não consegui salvar a resposta. Confira os campos e tente de novo.';
+        alvo.textContent = 'Não foi possível salvar a resposta. Confira os campos e tente de novo.';
         alvo.hidden = false;
         return;
       }
