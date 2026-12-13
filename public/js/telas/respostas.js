@@ -1,10 +1,11 @@
-/* Bazex — Respostas aprovadas: lista por tema, editor markdown e prévia ao vivo */
+/* Bazex — Respostas aprovadas: lista por tema e editor markdown em drawer sob demanda */
 (function () {
   const S = window.SINETA;
   const { esc, api } = S;
   const $ = id => document.getElementById(id);
   const estado = { respostas: [], tema: 'Todos', editandoId: null, tom: 'calorosa' };
   const PREFIXO = { direta: '', formal: 'Com certeza.', calorosa: 'Claro!' };
+  let focoAnterior = null;
 
   const campos = () => ({
     titulo: $('edit-titulo').value.trim(),
@@ -25,18 +26,34 @@
     chip.className = `chip ${ativo ? 'chip-sucesso' : 'chip-atencao'}`;
   }
 
-  function carregarEditor(resp, rascunhoTitulo) {
+  function abrirEditor(resp, rascunhoTitulo, origem) {
+    focoAnterior = origem || document.activeElement;
     estado.editandoId = resp ? resp.id : null;
     $('editor-titulo').textContent = resp ? 'Editar resposta' : 'Nova resposta aprovada';
     $('edit-titulo').value = resp ? resp.titulo : rascunhoTitulo || '';
     $('edit-tema').value = resp ? resp.tema : (estado.respostas[0] ? estado.respostas[0].tema : 'Geral');
-    $('edit-status').value = resp ? resp.status : 'ativa';
+    const selStatus = $('edit-status');
+    selStatus.value = resp ? resp.status : 'ativa';
+    if (selStatus._sincronizar) selStatus._sincronizar();
     $('edit-md').value = resp ? resp.markdown : '';
     $('edit-palavras').value = resp ? resp.palavras.join(', ') : '';
     const btn = $('btn-desativar-resp');
     btn.hidden = !resp;
     if (resp) btn.textContent = resp.status === 'ativa' ? 'Desativar' : 'Reativar';
     atualizarPrevia();
+    $('resp-drawer-fundo').hidden = false;
+    renderLista();
+    $('edit-titulo').focus();
+  }
+
+  function fecharEditor() {
+    const fundo = $('resp-drawer-fundo');
+    if (!fundo || fundo.hidden) return;
+    fundo.hidden = true;
+    estado.editandoId = null;
+    renderLista();
+    if (focoAnterior && typeof focoAnterior.focus === 'function') focoAnterior.focus();
+    focoAnterior = null;
   }
 
   const temas = () => [...new Set(estado.respostas.map(r => r.tema))];
@@ -61,7 +78,9 @@
     const lista = $('resp-lista');
     const itens = estado.respostas.filter(r => estado.tema === 'Todos' || r.tema === estado.tema);
     if (!itens.length) {
-      lista.innerHTML = '<div class="card"><h3 style="margin-bottom:6px;">Nenhuma resposta aprovada ainda</h3><p style="font-size:var(--fs-sm);color: var(--tinta-2);">Sem respostas aprovadas, a assistente chama a equipe em toda pergunta. Crie a primeira ao lado ou importe modelos na configuração inicial.</p></div>';
+      lista.innerHTML = '<div class="card"><h3 style="margin-bottom:6px;">Nenhuma resposta aprovada ainda</h3><p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:14px;">Sem respostas aprovadas, a assistente chama a equipe em toda pergunta. Crie a primeira ou importe modelos na configuração inicial.</p><button type="button" class="btn btn-primario btn-sm" data-nova-vazio>Nova resposta</button></div>';
+      const btnVazio = lista.querySelector('[data-nova-vazio]');
+      if (btnVazio) btnVazio.addEventListener('click', () => abrirEditor(null, '', btnVazio));
       return;
     }
     lista.innerHTML = itens.map(r => `
@@ -80,8 +99,7 @@
         <p style="font-size:var(--fs-sm);color: var(--tinta-2);">${esc(resumo(r.markdown))}</p>
       </article>`).join('');
     lista.querySelectorAll('[data-editar]').forEach(b => b.addEventListener('click', () => {
-      carregarEditor(estado.respostas.find(x => x.id === b.dataset.editar));
-      renderLista();
+      abrirEditor(estado.respostas.find(x => x.id === b.dataset.editar), '', b);
     }));
   }
 
@@ -98,17 +116,17 @@
     try {
       if (estado.editandoId) {
         await api.put(`/respostas/${estado.editandoId}`, dados);
-        S.toast('Resposta atualizada!');
+        S.toast('Resposta atualizada.');
       } else {
-        estado.editandoId = (await api.post('/respostas', dados)).id;
-        S.toast('Nova resposta aprovada e salva!');
+        await api.post('/respostas', dados);
+        S.toast('Nova resposta aprovada e salva.');
       }
     } catch {
-      S.toast('Não consegui salvar. Confira título, tema e conteúdo.', 'erro');
+      S.toast('Não foi possível salvar. Confira título, tema e conteúdo.', 'erro');
       return;
     }
+    fecharEditor();
     await recarregar();
-    carregarEditor(estado.respostas.find(x => x.id === estado.editandoId));
   }
 
   async function alternarStatus() {
@@ -125,20 +143,27 @@
     });
     if (!ok) return;
     await api.put(`/respostas/${r.id}`, { titulo: r.titulo, tema: r.tema, status: desativar ? 'rascunho' : 'ativa', markdown: r.markdown, palavras: r.palavras });
-    S.toast(desativar ? 'Resposta movida para rascunho.' : 'Resposta reativada!');
+    S.toast(desativar ? 'Resposta movida para rascunho.' : 'Resposta reativada.');
     await recarregar();
-    carregarEditor(estado.respostas.find(x => x.id === r.id));
+    const atualizada = estado.respostas.find(x => x.id === r.id);
+    if (atualizada) abrirEditor(atualizada, '', focoAnterior);
   }
 
   async function iniciar() {
     await S.montarShell('respostas');
+    $('btn-fechar-editor').innerHTML = S.ico('close');
     estado.tom = (await api.get('/assistente')).tone;
     await recarregar();
     const pergunta = new URLSearchParams(location.search).get('pergunta');
-    if (pergunta) carregarEditor(null, pergunta.replace(/\?$/, ''));
-    else carregarEditor(estado.respostas[0] || null);
-    renderLista();
-    $('btn-nova-resp').addEventListener('click', () => { carregarEditor(null); renderLista(); $('edit-titulo').focus(); });
+    if (pergunta) abrirEditor(null, pergunta.replace(/\?$/, ''), $('btn-nova-resp'));
+    $('btn-nova-resp').addEventListener('click', () => abrirEditor(null, '', $('btn-nova-resp')));
+    $('btn-fechar-editor').addEventListener('click', fecharEditor);
+    $('resp-drawer-fundo').addEventListener('click', e => { if (e.target === $('resp-drawer-fundo')) fecharEditor(); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || $('resp-drawer-fundo').hidden) return;
+      if (document.getElementById('sineta-modal-fundo') || document.querySelector('.seletor-caixa')) return;
+      fecharEditor();
+    });
     ['edit-titulo', 'edit-md', 'edit-status'].forEach(id => { $(id).addEventListener('input', atualizarPrevia); $(id).addEventListener('change', atualizarPrevia); });
     $('form-resp').addEventListener('submit', salvar);
     $('btn-desativar-resp').addEventListener('click', alternarStatus);

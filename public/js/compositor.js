@@ -18,7 +18,7 @@
           <button type="button" class="btn-ferr" data-ferr="emoji" aria-haspopup="true" aria-expanded="false" aria-label="Inserir emoji">${ico('smile')}</button>
           <button type="button" class="btn-ferr" data-ferr="mais" aria-haspopup="menu" aria-expanded="false" aria-label="Mais ações do compositor">…</button>
         </div>
-        ${o.assumeAoEnviar ? `<span class="aviso-assumir">${ico('sineta')}<span>Ao enviar, você assume esta conversa.</span></span>` : ''}
+        ${o.assumeAoEnviar ? '<button type="button" class="btn-info aviso-assumir" aria-expanded="false" aria-label="Sobre assumir ao enviar" data-info-titulo="Assumir ao enviar" data-info="Ao enviar uma resposta, esta conversa passa a ficar atribuída ao atendente e a assistente pausa aqui.">i</button>' : ''}
       </div>`;
   }
 
@@ -33,7 +33,7 @@
       <div class="compositor-janela" data-linha-modelo hidden>
         <p class="compositor-janela-aviso">
           <span>Fora da janela de 24 horas: só dá para enviar um modelo aprovado.</span>
-          <button type="button" class="btn-info" aria-expanded="false" aria-label="Por que não posso escrever texto livre" data-info-titulo="Janela de 24 horas do WhatsApp" data-info="${esc(INFO_JANELA)}">i</button>
+          <button type="button" class="btn-info" aria-expanded="false" aria-label="Sobre a janela de 24 horas" data-info-titulo="Janela de 24 horas do WhatsApp" data-info="${esc(INFO_JANELA)}">i</button>
         </p>
         <div class="compositor-linha">
           <label for="${o.id}-modelo" class="sr-only">Modelo aprovado</label>

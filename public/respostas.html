@@ -25,57 +25,62 @@
 
       <div class="filtros-bar" id="temas-bar"></div>
 
-      <div class="resp-layout">
-        <section class="resp-lista" id="resp-lista" aria-label="Lista de respostas"></section>
+      <section class="resp-lista" id="resp-lista" aria-label="Lista de respostas"></section>
 
-        <section class="card editor-box" aria-label="Editor de resposta">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <h2 id="editor-titulo">Editar resposta</h2>
-            <span class="chip" id="editor-status-chip">Ativa</span>
+      <div class="drawer-fundo" id="resp-drawer-fundo" hidden>
+        <section class="drawer-painel editor-box" id="editor-drawer" role="dialog" aria-modal="true" aria-labelledby="editor-titulo">
+          <div class="editor-drawer-topo">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <h2 id="editor-titulo">Editar resposta</h2>
+              <span class="chip" id="editor-status-chip">Ativa</span>
+            </div>
+            <button type="button" class="btn btn-fantasma btn-icone" id="btn-fechar-editor" aria-label="Fechar editor"></button>
           </div>
-          <form id="form-resp" style="display:flex;flex-direction:column;gap:var(--sp-4);">
-            <input type="hidden" id="edit-id">
-            <div class="campo">
-              <label for="edit-titulo">Título da resposta</label>
-              <input id="edit-titulo" class="input" type="text" required>
-            </div>
-            <div class="grid-2">
+          <div class="drawer-corpo-scroll">
+            <form id="form-resp" style="display:flex;flex-direction:column;gap:var(--sp-4);">
+              <input type="hidden" id="edit-id">
               <div class="campo">
-                <label for="edit-tema">Tema</label>
-                <input id="edit-tema" class="input" type="text" list="lista-temas" maxlength="60" required>
-                <datalist id="lista-temas"></datalist>
+                <label for="edit-titulo">Título da resposta</label>
+                <input id="edit-titulo" class="input" type="text" required>
               </div>
-              <div class="campo">
-                <label for="edit-status">Status</label>
-                <select id="edit-status" class="select">
-                  <option value="ativa">Ativa</option>
-                  <option value="rascunho">Rascunho</option>
-                </select>
-              </div>
-            </div>
-            <div class="campo">
-              <label for="edit-md">Conteúdo em markdown</label>
-              <textarea id="edit-md" class="textarea" rows="6" required></textarea>
-            </div>
-            <div class="campo">
-              <label for="edit-palavras">Palavras-chave (separadas por vírgula)</label>
-              <input id="edit-palavras" class="input" type="text" maxlength="400" placeholder="Se ficar vazio, uso as palavras do título e do texto">
-            </div>
-            <div class="previa-bot">
-              <strong style="font-size:var(--fs-xs);color: var(--tinta-2);">Prévia: como a <span data-assistente-nome>Bia</span> responde</strong>
-              <div class="msg msg-bot" style="max-width:100%;">
-                <div class="balao" id="previa-balao"></div>
-                <div class="msg-meta">
-                  <span class="chip-fonte" id="previa-fonte"></span>
-                  <span>certeza</span>
+              <div class="grid-2">
+                <div class="campo">
+                  <label for="edit-tema">Tema</label>
+                  <input id="edit-tema" class="input" type="text" list="lista-temas" maxlength="60" required>
+                  <datalist id="lista-temas"></datalist>
+                </div>
+                <div class="campo">
+                  <label for="edit-status">Status</label>
+                  <select id="edit-status" class="select">
+                    <option value="ativa">Ativa</option>
+                    <option value="rascunho">Rascunho</option>
+                  </select>
                 </div>
               </div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:var(--sp-2);">
-              <button type="submit" class="btn btn-escuro">Salvar e aprovar</button>
-              <button type="button" class="btn btn-perigo-contorno" id="btn-desativar-resp">Desativar</button>
-            </div>
-          </form>
+              <div class="campo">
+                <label for="edit-md">Conteúdo em markdown</label>
+                <textarea id="edit-md" class="textarea" rows="6" required></textarea>
+              </div>
+              <div class="campo">
+                <label for="edit-palavras">Palavras-chave (separadas por vírgula)</label>
+                <input id="edit-palavras" class="input" type="text" maxlength="400" placeholder="Se ficar vazio, usa as palavras do título e do texto">
+              </div>
+              <div class="previa-bot">
+                <strong style="font-size:var(--fs-xs);color: var(--tinta-2);">Prévia: como a <span data-assistente-nome>Bia</span> responde</strong>
+                <div class="msg msg-bot" style="max-width:100%;">
+                  <div class="balao" id="previa-balao"></div>
+                  <div class="msg-meta">
+                    <span class="chip-fonte" id="previa-fonte"></span>
+                    <span>certeza</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--sp-2);">
+                <button type="submit" class="btn btn-escuro">Salvar e aprovar</button>
+                <button type="button" class="btn btn-perigo-contorno" id="btn-desativar-resp">Desativar</button>
+              </div>
+            </form>
+          </div>
         </section>
       </div>
     </main>

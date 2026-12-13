@@ -186,14 +186,8 @@
 .resumo-sineta:has(.resumo-corpo) { gap: 0; }
 .resumo-corpo .chip-interno { align-self: flex-start; }
 
-/* Aviso do compositor enquanto a conversa está em "Sineta": microtexto na linha das ferramentas, não um cartão */
-.aviso-assumir {
-  display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px;
-  margin-left: auto; padding: 0;
-  font-size: var(--fs-xs); font-weight: 600; color: var(--tinta-2); text-align: right;
-}
-.aviso-assumir .ico { width: 14px; height: 14px; }
-.compositor-ferramentas:has(.aviso-assumir:not([hidden])) .ferr-dica { display: none; }
+/* Tooltip ⓘ do compositor enquanto a conversa está aguardando/bot */
+.aviso-assumir { margin-left: auto; }
 
 /* Resumo para a equipe colapsado numa linha: motivo + "Ver resumo" */
 .resumo-linha { padding: 6px var(--sp-4); gap: 0; border-radius: var(--radius-sm); }
