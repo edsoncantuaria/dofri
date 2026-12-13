@@ -79,7 +79,7 @@
     const bot = s.assistente.nome;
     const principais = [
       { id: 'conversas', href: 'conversas.html', label: 'Conversas', icon: 'chat', badge: t.filaSineta },
-      { id: 'respostas', href: 'respostas.html', label: 'Minhas respostas', icon: 'book' },
+      { id: 'respostas', href: 'respostas.html', label: 'Respostas', icon: 'book' },
       { id: 'lacunas', href: 'lacunas.html', label: 'Lacunas', icon: 'lacuna', badge: t.lacunasAbertas },
       { id: 'testar', href: 'testar.html', label: `Testar ${bot}`, icon: 'testar' },
       { id: 'assistente', href: 'assistente.html', label: `A ${bot}`, icon: 'assistente' },

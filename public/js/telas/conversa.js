@@ -60,7 +60,7 @@
       </div>
       <div class="lateral-bloco lateral-atalhos">
         <a class="btn btn-suave btn-sm" href="lacunas.html">${S.ico('lacuna')}<span>Ver lacunas</span></a>
-        <a class="btn btn-suave btn-sm" href="respostas.html">${S.ico('book')}<span>Abrir minhas respostas</span></a>
+        <a class="btn btn-suave btn-sm" href="respostas.html">${S.ico('book')}<span>Abrir respostas</span></a>
       </div>`;
   }
 

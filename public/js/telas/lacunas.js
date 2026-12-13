@@ -79,7 +79,7 @@
         </div>
         <h2>“${esc(l.pergunta)}”</h2>
         ${resp ? `<div class="lacuna-resposta"><strong>Resposta criada: ${esc(resp.titulo)}</strong><p>${esc(S.mdPlano(resp.markdown))}</p></div>` : ''}
-        <div class="lacuna-acoes"><a class="link-acao" href="respostas.html">Abrir em Minhas respostas ${ico('arrow')}</a></div>
+        <div class="lacuna-acoes"><a class="link-acao" href="respostas.html">Abrir em Respostas ${ico('arrow')}</a></div>
       </article>`;
   }
 

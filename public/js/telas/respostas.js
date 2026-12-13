@@ -1,4 +1,4 @@
-/* Bazex — Minhas respostas aprovadas: lista por tema, editor markdown e prévia ao vivo */
+/* Bazex — Respostas aprovadas: lista por tema, editor markdown e prévia ao vivo */
 (function () {
   const S = window.SINETA;
   const { esc, api } = S;

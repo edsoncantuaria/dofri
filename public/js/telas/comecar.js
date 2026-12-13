@@ -65,7 +65,7 @@
     try {
       const r = await api.post('/respostas/importar', corpo);
       estado.importou = true;
-      resumo.textContent = `${r.importadas} ${r.importadas === 1 ? 'resposta importada' : 'respostas importadas'}. Revise e ative em “Minhas respostas”.`;
+      resumo.textContent = `${r.importadas} ${r.importadas === 1 ? 'resposta importada' : 'respostas importadas'}. Revise e ative em “Respostas”.`;
       resumo.className = 'chip chip-sucesso';
     } catch (erro) {
       resumo.textContent = erro.codigo === 'nada_para_importar'
