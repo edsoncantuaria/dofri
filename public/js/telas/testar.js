@@ -96,7 +96,7 @@
       await atualizarContagens();
     } catch {
       if (pontos) pontos.remove();
-      S.toast('Não consegui testar agora. Tente de novo em instantes.', 'erro');
+      S.toast('Não foi possível testar agora. Tente de novo em instantes.', 'erro');
     } finally {
       estado.ocupado = false;
     }
@@ -120,7 +120,7 @@
     const sessao = await S.montarShell('testar');
     estado.bot = sessao.assistente.nome;
     const cfg = await api.get('/assistente');
-    estado.saudacao = cfg.greeting || `Oi! Aqui é ${estado.bot}. Como posso ajudar?`;
+    estado.saudacao = cfg.greeting || `Oi! Aqui é ${estado.bot}. Pergunte por aqui sobre serviços e horários.`;
     estado.tom = cfg.tone;
     $('sim-ico-sineta').innerHTML = S.ico('sineta');
     filaVazia();

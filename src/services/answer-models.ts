@@ -3,14 +3,14 @@ import type { AnswerInput } from './answers';
 
 /** Modelos de partida para um pet shop. Entram como rascunho: o dono revisa e ativa. */
 export const PET_SHOP_MODELS: AnswerInput[] = [
-  { title: 'Preços de banho por porte', theme: 'Preços', status: 'rascunho', keywords: ['preço', 'quanto', 'custa', 'valor', 'banho', 'porte'], markdown: 'O valor do banho depende do porte do seu pet. Me diga a raça ou o peso aproximado que a equipe confirma o valor certo.' },
-  { title: 'Horário de banho e tosa', theme: 'Banho e tosa', status: 'rascunho', keywords: ['horário', 'agenda', 'agendar', 'marcar', 'banho', 'tosa'], markdown: 'Atendemos banho e tosa com hora marcada. Diga o dia que prefere e a equipe confirma o horário livre.' },
-  { title: 'Táxi-dog e entrega', theme: 'Entrega', status: 'rascunho', keywords: ['busca', 'entrega', 'táxi', 'frete', 'buscar'], markdown: 'Fazemos busca e devolução do seu pet em alguns bairros. Informe seu bairro que confirmamos a taxa.' },
-  { title: 'Formas de pagamento', theme: 'Pagamento', status: 'rascunho', keywords: ['cartão', 'pix', 'parcela', 'pagamento', 'pagar', 'débito', 'crédito'], markdown: 'Aceitamos Pix, dinheiro e cartões de débito e crédito.' },
-  { title: 'Vacinas para o banho', theme: 'Vacinas', status: 'rascunho', keywords: ['vacina', 'vacinas', 'carteira', 'filhote'], markdown: 'Pedimos a carteira de vacinação em dia no primeiro banho. Pode mandar uma foto por aqui.' },
-  { title: 'Horário de funcionamento da loja', theme: 'Horários', status: 'rascunho', keywords: ['aberto', 'abre', 'fecha', 'funcionamento', 'horário'], markdown: 'Nosso horário de funcionamento está na descrição desta conversa. Se precisar de algo fora dele, deixe sua mensagem.' },
+  { title: 'Preços de banho por porte', theme: 'Preços', status: 'rascunho', keywords: ['preço', 'quanto', 'custa', 'valor', 'banho', 'porte'], markdown: 'O valor do banho depende do porte do pet. Informe a raça ou o peso aproximado para a equipe confirmar o valor certo.' },
+  { title: 'Horário de banho e tosa', theme: 'Banho e tosa', status: 'rascunho', keywords: ['horário', 'agenda', 'agendar', 'marcar', 'banho', 'tosa'], markdown: 'Banho e tosa com hora marcada. Informe o dia preferido e a equipe confirma o horário livre.' },
+  { title: 'Táxi-dog e entrega', theme: 'Entrega', status: 'rascunho', keywords: ['busca', 'entrega', 'táxi', 'frete', 'buscar'], markdown: 'Busca e devolução do pet em alguns bairros. Informe o bairro para confirmação da taxa.' },
+  { title: 'Formas de pagamento', theme: 'Pagamento', status: 'rascunho', keywords: ['cartão', 'pix', 'parcela', 'pagamento', 'pagar', 'débito', 'crédito'], markdown: 'Formas aceitas: Pix, dinheiro e cartões de débito e crédito.' },
+  { title: 'Vacinas para o banho', theme: 'Vacinas', status: 'rascunho', keywords: ['vacina', 'vacinas', 'carteira', 'filhote'], markdown: 'A carteira de vacinação em dia é pedida no primeiro banho. Uma foto pode ser enviada por aqui.' },
+  { title: 'Horário de funcionamento da loja', theme: 'Horários', status: 'rascunho', keywords: ['aberto', 'abre', 'fecha', 'funcionamento', 'horário'], markdown: 'O horário de funcionamento está na descrição desta conversa. Fora dele, deixe sua mensagem.' },
   { title: 'Cuidados com filhotes', theme: 'Banho e tosa', status: 'rascunho', keywords: ['filhote', 'cachorrinho', 'primeiro', 'idade'], markdown: 'Filhotes podem tomar banho depois do ciclo de vacinas. Conte a idade do seu filhote que a equipe orienta.' },
-  { title: 'Cancelar ou remarcar', theme: 'Banho e tosa', status: 'rascunho', keywords: ['cancelar', 'remarcar', 'desmarcar', 'adiar'], markdown: 'Para remarcar um horário, avise com antecedência e encaixamos o seu pet em outro dia.' },
+  { title: 'Cancelar ou remarcar', theme: 'Banho e tosa', status: 'rascunho', keywords: ['cancelar', 'remarcar', 'desmarcar', 'adiar'], markdown: 'Para remarcar um horário, avise com antecedência para encaixe do pet em outro dia.' },
 ];
 
 /** Divide markdown em respostas: cada título (#, ##, ###) abre uma resposta. */

@@ -77,7 +77,7 @@
       await S.montarShell('assistente');
       S.toast('Alterações salvas. A assistente já usa a nova configuração.');
     } catch {
-      S.toast('Não consegui salvar. Confira os campos e tente de novo.', 'erro');
+      S.toast('Não foi possível salvar. Confira os campos e tente de novo.', 'erro');
     } finally {
       botao.disabled = false;
     }

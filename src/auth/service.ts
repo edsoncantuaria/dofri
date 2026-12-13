@@ -61,7 +61,7 @@ export async function register(
     id: newId(),
     businessId,
     name: 'Retomar conversa',
-    body: `Olá, {{nome}}! Aqui é do ${input.negocio}. Podemos continuar o seu atendimento por aqui?`,
+    body: `Olá, {{nome}}! Aqui é do ${input.negocio}. O atendimento pode continuar por aqui?`,
   });
   return { token: await startSession(db, userId, now) };
 }
