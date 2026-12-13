@@ -35,7 +35,7 @@
       { id: 'ativas', label: 'Todas', n: ativas },
       { id: 'sineta', label: 'Aguardando', n: conta('sineta') },
       { id: 'bot', label: `Com a ${estado.bot}`, n: conta('bot') },
-      { id: 'comigo', label: 'Comigo', n: conta('comigo') },
+      { id: 'comigo', label: 'Atribuídas', n: conta('comigo') },
     ];
     const bar = document.getElementById('filtros-bar');
     bar.innerHTML = abas.map(t => {
@@ -53,7 +53,7 @@
     document.getElementById('num-resolvidas').textContent = conta('resolvida');
   }
 
-  const nomeGrupo = st => ({ sineta: 'Aguardando equipe', comigo: 'Comigo', bot: `Em atendimento com a ${estado.bot}`, resolvida: 'Resolvidas' }[st]);
+  const nomeGrupo = st => ({ sineta: 'Aguardando equipe', comigo: 'Atribuídas', bot: `Em atendimento com a ${estado.bot}`, resolvida: 'Resolvidas' }[st]);
 
   function itemHtml(c, i, entrada, maiorEspera) {
     const pulsa = c.status === 'sineta' && c.esperaMin === maiorEspera && c.esperaMin > S.SLA_MIN;

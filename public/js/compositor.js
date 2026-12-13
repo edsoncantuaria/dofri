@@ -98,7 +98,7 @@
       const f = semAcento(filtro);
       const itens = o.respostas.filter(r => !f || semAcento(`${r.titulo} ${r.tema}`).includes(f));
       const m = abrir(`
-        <div class="menu-titulo">Minhas respostas aprovadas</div>
+        <div class="menu-titulo">Respostas aprovadas</div>
         <ul class="menu-lista" role="listbox" aria-label="Respostas aprovadas">
           ${itens.length ? itens.map(r => `
             <li role="presentation"><button type="button" role="option" class="menu-item" data-resp-id="${esc(r.id)}">

@@ -50,7 +50,7 @@
     });
   }
 
-  /* Clone do chip que voa de um elemento até outro (ex.: lacuna → "Minhas respostas") */
+  /* Clone do chip que voa de um elemento até outro (ex.: lacuna → "Respostas") */
   function voarChip(de, para, texto) {
     if (reduzMovimento() || !de || !para) return Promise.resolve();
     const a = de.getBoundingClientRect();

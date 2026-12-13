@@ -10,7 +10,7 @@
     const t = troca ? ' troca-estado' : '';
     if (c.status === 'sineta') return `<span class="chip chip-alerta badge-sineta${t}" data-status-badge>${ico('sinetaOndas')}<span>${curto ? 'Aguardando' : `Aguardando · há ${c.esperaMin} min`}</span></span>`;
     if (c.status === 'bot') return `<span class="chip${t}" data-status-badge>Com a ${esc(bot)}</span>`;
-    if (c.status === 'comigo') return `<span class="chip chip-ameixa${t}" data-status-badge>Comigo (${esc(c.atendente || 'Equipe')})</span>`;
+    if (c.status === 'comigo') return `<span class="chip chip-ameixa${t}" data-status-badge>Atribuída · ${esc(c.atendente || 'Equipe')}</span>`;
     return `<span class="chip chip-sucesso${t}" data-status-badge>Resolvida</span>`;
   }
 
