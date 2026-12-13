@@ -65,7 +65,6 @@
           ${c.status === 'sineta' ? S.esperaChip(c, pulsa) : `<span class="num conv-hora">${esc(c.ultimaMsgHora)}</span>`}
         </div>
         <div class="conv-item-meta">
-          ${S.chipStatus(c, estado.bot, estado.trocaId === c.id, true)}
           <span class="conv-item-pet">${esc(c.pet || c.telefone)}</span>
         </div>
         <p class="conv-item-preview"><span class="prev-autor">Cliente:</span> ${esc(c.previa)}</p>
@@ -153,14 +152,6 @@
   }
 
   function ligarControles() {
-    const toggle = document.getElementById('resumo-toggle');
-    const corpo = document.getElementById('resumo-corpo');
-    document.getElementById('resumo-chevron').innerHTML = S.ico('chevron');
-    toggle.addEventListener('click', () => {
-      const abrir = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(abrir));
-      corpo.classList.toggle('aberto', abrir);
-    });
     document.getElementById('busca-ico').innerHTML = S.ico('search');
     const btnBusca = document.getElementById('btn-busca');
     btnBusca.innerHTML = S.ico('search');

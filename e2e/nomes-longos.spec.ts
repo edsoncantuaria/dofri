@@ -14,7 +14,7 @@ for (const largura of [390, 768]) {
   test.describe(`nomes longos em ${largura}px`, () => {
     test.use({ viewport: { width: largura, height: 844 }, reducedMotion: 'reduce' });
 
-    test('cartão não quebra o layout, badge na 2ª linha com o pet e último cartão acima da barra', async ({ page }) => {
+    test('cartão não quebra o layout, pet na 2ª linha sem selo repetido e último cartão acima da barra', async ({ page }) => {
       await entrarDemo(page);
       await page.goto('/conversas.html');
       await page.waitForLoadState('networkidle');
@@ -29,10 +29,9 @@ for (const largura of [390, 768]) {
         const caixa = el.getBoundingClientRect();
         const nome = el.querySelector<HTMLElement>('.conv-nome')!;
         const pet = el.querySelector<HTMLElement>('.conv-item-pet')!;
-        const badge = el.querySelector<HTMLElement>('[data-status-badge]')!;
+        const badge = el.querySelector<HTMLElement>('[data-status-badge]');
         const n = nome.getBoundingClientRect();
         const p = pet.getBoundingClientRect();
-        const b = badge.getBoundingClientRect();
         const filhos = [...el.querySelectorAll('*')].map((f) => f.getBoundingClientRect()).filter((r) => r.width > 0);
         return {
           cartao: { esq: caixa.left, dir: caixa.right },
@@ -40,7 +39,7 @@ for (const largura of [390, 768]) {
           nomeTruncado: nome.scrollWidth > nome.clientWidth,
           nomeOverflow: getComputedStyle(nome).textOverflow,
           pet: { topo: p.top, base: p.bottom, truncado: pet.scrollWidth > pet.clientWidth },
-          badge: { topo: b.top, base: b.bottom },
+          temBadge: badge !== null,
           nome: { base: n.bottom },
           vazaFora: filhos.some((r) => r.left < caixa.left - 1 || r.right > caixa.right + 1),
         };
@@ -48,9 +47,9 @@ for (const largura of [390, 768]) {
       expect(medidas.vazaFora, 'filho fora do cartão').toBe(false);
       expect(medidas.nomeUmaLinha, 'nome em uma linha').toBe(true);
       expect(medidas.nomeOverflow).toBe('ellipsis');
-      // Badge e pet dividem a 2ª linha (abaixo do nome), alinhados verticalmente.
-      expect(medidas.badge.topo).toBeGreaterThanOrEqual(medidas.nome.base - 1);
-      expect(Math.abs(medidas.badge.topo + medidas.badge.base - (medidas.pet.topo + medidas.pet.base))).toBeLessThanOrEqual(8);
+      // Selo de status não repete no cartão (o grupo já nomeia); pet fica na 2ª linha.
+      expect(medidas.temBadge).toBe(false);
+      expect(medidas.pet.topo).toBeGreaterThanOrEqual(medidas.nome.base - 1);
 
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       const ultimo = await page.evaluate(() => {

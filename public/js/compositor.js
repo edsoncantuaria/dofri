@@ -12,13 +12,11 @@
   function barraHtml(o) {
     return `
       <div class="compositor-barra">
-        <div class="compositor-abas" role="tablist" aria-label="Tipo de mensagem">
-          <button type="button" role="tab" class="compositor-aba ativo" aria-selected="true" data-aba="resposta">Resposta</button>
-          <button type="button" role="tab" class="compositor-aba" aria-selected="false" data-aba="nota">Nota interna</button>
-        </div>
+        <span class="compositor-modo" data-modo>Resposta</span>
         <div class="compositor-ferramentas" role="toolbar" aria-label="Ferramentas da mensagem">
           <button type="button" class="btn-ferr" data-ferr="respostas" aria-haspopup="listbox" aria-expanded="false" aria-label="Inserir resposta aprovada (atalho: barra)">${ico('book')}<span class="btn-ferr-tecla" aria-hidden="true">/</span></button>
           <button type="button" class="btn-ferr" data-ferr="emoji" aria-haspopup="true" aria-expanded="false" aria-label="Inserir emoji">${ico('smile')}</button>
+          <button type="button" class="btn-ferr" data-ferr="mais" aria-haspopup="menu" aria-expanded="false" aria-label="Mais ações do compositor">…</button>
         </div>
         ${o.assumeAoEnviar ? `<span class="aviso-assumir">${ico('sineta')}<span>Ao enviar, você assume esta conversa.</span></span>` : ''}
       </div>`;
@@ -57,6 +55,7 @@
     const linhaModelo = form.querySelector('[data-linha-modelo]');
     const btnResp = form.querySelector('[data-ferr="respostas"]');
     const btnEmoji = form.querySelector('[data-ferr="emoji"]');
+    const btnMais = form.querySelector('[data-ferr="mais"]');
     let aba = 'resposta';
     let menu = null;
 
@@ -64,6 +63,7 @@
       if (menu) { menu.remove(); menu = null; }
       btnResp.setAttribute('aria-expanded', 'false');
       btnEmoji.setAttribute('aria-expanded', 'false');
+      btnMais.setAttribute('aria-expanded', 'false');
     }
     function abrir(html, rotulo) {
       fechar();
@@ -83,11 +83,7 @@
     function aplicarAba() {
       const nota = aba === 'nota';
       const bloqueado = !o.janelaAberta && !nota;
-      form.querySelectorAll('[data-aba]').forEach(b => {
-        const ativo = b.dataset.aba === aba;
-        b.classList.toggle('ativo', ativo);
-        b.setAttribute('aria-selected', String(ativo));
-      });
+      form.querySelector('[data-modo]').textContent = nota ? 'Nota interna' : 'Resposta';
       linhaTexto.hidden = bloqueado;
       linhaModelo.hidden = !bloqueado;
       form.classList.toggle('compositor-nota', nota);
@@ -118,7 +114,12 @@
       }));
     }
 
-    form.querySelectorAll('[data-aba]').forEach(b => b.addEventListener('click', () => { aba = b.dataset.aba; aplicarAba(); }));
+    btnMais.addEventListener('click', () => {
+      if (menu && btnMais.getAttribute('aria-expanded') === 'true') { fechar(); return; }
+      const m = abrir(`<ul class="menu-lista" role="menu" aria-label="Mais ações"><li role="presentation"><button type="button" role="menuitem" class="menu-item" data-trocar-modo><strong>${aba === 'nota' ? 'Voltar à resposta' : 'Nota interna'}</strong><span>${aba === 'nota' ? 'Mensagem que vai ao cliente' : 'Só a equipe vê, nada vai ao WhatsApp'}</span></button></li></ul>`, 'Mais ações do compositor');
+      btnMais.setAttribute('aria-expanded', 'true');
+      m.querySelector('[data-trocar-modo]').addEventListener('click', () => { aba = aba === 'nota' ? 'resposta' : 'nota'; aplicarAba(); input.focus(); });
+    });
     btnResp.addEventListener('click', () => { if (menu && btnResp.getAttribute('aria-expanded') === 'true') fechar(); else listaRespostas(''); });
     btnEmoji.addEventListener('click', () => {
       if (menu && btnEmoji.getAttribute('aria-expanded') === 'true') { fechar(); return; }

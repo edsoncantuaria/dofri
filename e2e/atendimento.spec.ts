@@ -57,7 +57,8 @@ test('sineta: pedido de humano toca, é assumido, respondido, anotado e resolvid
   await expect(page.locator('#conv-mensagens')).toContainText('Já te ajudo por aqui');
   await expect.poll(async () => ((await (await request.get(`${STUB}/_outbound`)).json()) as { text: string }[]).some((m) => m.text.includes('Já te ajudo'))).toBe(true);
 
-  await page.locator('[data-aba="nota"]').click();
+  await page.locator('[data-ferr="mais"]').click();
+  await page.locator('[data-trocar-modo]').click();
   await texto.fill('Cliente quer remarcar o banho de sábado.');
   await page.getByRole('button', { name: 'Enviar', exact: true }).click();
   await expect(page.locator('.msg-nota')).toContainText('remarcar o banho');

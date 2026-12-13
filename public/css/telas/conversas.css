@@ -115,3 +115,9 @@
   .periodo-seletor { flex: none; }
   .periodo-seletor .select { width: 122px; }
 }
+
+.linha-resumo { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:baseline; margin:0 0 var(--sp-4); font-size:var(--fs-sm); color:var(--tinta-2); }
+.linha-resumo strong { color:var(--tinta); font-weight:600; }
+.linha-resumo-acao { color:var(--acento); text-decoration:none; font-weight:600; }
+.linha-resumo-acao:hover { text-decoration:underline; }
+@media (max-width:860px){ .linha-resumo-acao{ display:inline-flex; align-items:center; min-height:44px; } }
