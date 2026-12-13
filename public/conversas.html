@@ -34,19 +34,12 @@
         </div>
       </div>
 
-      <section class="resumo-dia" aria-label="Resumo do período">
-        <button type="button" class="resumo-dia-toggle" id="resumo-toggle" aria-expanded="false" aria-controls="resumo-corpo">
-          <span>Ver resumo do período</span><span id="resumo-chevron"></span>
-        </button>
-        <div class="resumo-dia-corpo" id="resumo-corpo"><div>
-          <div class="faixa-kpi">
-            <div class="faixa-kpi-item faixa-kpi-periodo" id="kpi-periodo">Período</div>
-            <div class="faixa-kpi-item"><strong class="num" id="kpi-total">0</strong><span id="kpi-bot-detalhe">conversas</span></div>
-            <div class="faixa-kpi-item"><strong class="num" id="kpi-taxa">0%</strong><span>resolvidas pela <span data-assistente-nome>Bia</span></span></div>
-            <div class="faixa-kpi-item"><strong class="num" id="kpi-lacunas">0</strong><span id="kpi-lacunas-rot">lacunas abertas</span></div>
-          </div>
-        </div></div>
-      </section>
+      <p class="linha-resumo" aria-label="Resumo do período">
+        <strong id="kpi-periodo">Período</strong><span aria-hidden="true">·</span>
+        <span><strong class="num" id="kpi-total">0</strong> <span id="kpi-bot-detalhe">conversas</span></span><span aria-hidden="true">·</span>
+        <span><strong class="num" id="kpi-taxa">0%</strong> resolvidas pela <span data-assistente-nome>Bia</span></span><span aria-hidden="true">·</span>
+        <a class="linha-resumo-acao" href="lacunas.html"><strong class="num" id="kpi-lacunas">0</strong> <span id="kpi-lacunas-rot">lacunas abertas</span> <span aria-hidden="true">→</span></a>
+      </p>
 
       <div class="fila-controles">
         <div class="busca-conversas" id="busca-wrap">

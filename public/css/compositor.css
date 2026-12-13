@@ -23,3 +23,6 @@
   .compositor-barra { gap: var(--sp-2); }
   .compositor-linha .btn { min-height: 48px; }
 }
+
+.compositor-modo { font-size:var(--fs-sm); font-weight:600; color:var(--tinta); }
+.compositor-nota .compositor-modo { color:var(--aguardando); }

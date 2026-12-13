@@ -29,7 +29,7 @@
     }
     if (m.tocouSineta) {
       const motivo = m.motivo ? ` · ${esc(m.motivo)}` : '';
-      return `<span class="chip chip-alerta badge-sineta tocou">${ico('sinetaOndas')}<span>Aguardando${motivo}</span></span><span class="linha-duvida">${ico('alert')}<span>Dúvida</span></span>`;
+      return `<span class="linha-duvida">${ico('alert')}<span>Dúvida${motivo}</span></span>`;
     }
     if (m.confianca === 'duvida') return `<span class="linha-duvida">${ico('alert')}<span>Dúvida</span></span>`;
     return '';
