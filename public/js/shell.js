@@ -78,7 +78,7 @@
     const t = s.totais;
     const bot = s.assistente.nome;
     const principais = [
-      { id: 'conversas', href: 'conversas.html', label: 'Conversas', icon: 'chat', badge: t.filaSineta },
+      { id: 'conversas', href: 'conversas.html', label: 'Conversas', icon: 'chat' },
       { id: 'respostas', href: 'respostas.html', label: 'Respostas', icon: 'book' },
       { id: 'lacunas', href: 'lacunas.html', label: 'Lacunas', icon: 'lacuna', badge: t.lacunasAbertas },
       { id: 'testar', href: 'testar.html', label: `Testar ${bot}`, icon: 'testar' },
@@ -94,7 +94,7 @@
         <button type="button" class="btn-menu-mobile" id="btn-abrir-mais" aria-expanded="false" aria-controls="mobile-sheet">${ico('menu')}<span>Mais</span></button>
       </div>`;
     const rapidos = [
-      { id: 'conversas', href: 'conversas.html', label: 'Conversas', icon: 'chat', badge: t.filaSineta },
+      { id: 'conversas', href: 'conversas.html', label: 'Conversas', icon: 'chat' },
       { id: 'respostas', href: 'respostas.html', label: 'Respostas', icon: 'book' },
       { id: 'lacunas', href: 'lacunas.html', label: 'Lacunas', icon: 'lacuna', badge: t.lacunasAbertas },
     ];

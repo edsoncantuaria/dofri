@@ -50,6 +50,7 @@
 
     const onKey = e => {
       if (e.key === 'Escape') {
+        e.stopImmediatePropagation();
         fecharModal();
       } else if (e.key === 'Tab') {
         const focaveis = fundo.querySelectorAll('button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)');
@@ -200,6 +201,7 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && popAberto) {
+        e.stopImmediatePropagation();
         const b = popBtnAtivo;
         fecharPopover();
         if (b) b.focus();

@@ -36,7 +36,7 @@
 
 .popover-caixa {
   position: fixed;
-  z-index: 900;
+  z-index: 1060;
   width: min(320px, calc(100vw - 32px));
   background: var(--superficie);
   color: var(--tinta);
@@ -133,4 +133,37 @@
   animation: balao-entrar var(--dur-fast) var(--ease-out);
 }
 .toast-erro { border-left-color: var(--falha); }
+
+/* ==========================================================================
+   Drawer lateral sob demanda (Conversas e Editor de respostas)
+   ========================================================================== */
+.drawer-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(14, 6, 17, .48);
+  display: flex;
+  justify-content: flex-end;
+}
+.drawer-fundo[hidden] { display: none; }
+.drawer-painel {
+  width: min(560px, 100%);
+  height: 100%;
+  background: var(--superficie);
+  color: var(--tinta);
+  border-left: 1px solid var(--linha);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slide-aba var(--dur-base) var(--ease-out) both;
+}
+.drawer-corpo-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sp-5);
+}
+@media (max-width: 860px) {
+  .drawer-painel { width: 100%; border-left: 0; }
+}
 
