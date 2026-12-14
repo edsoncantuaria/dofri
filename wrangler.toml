@@ -1,6 +1,8 @@
-name = "sineta"
+name = "bazex"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
+workers_dev = true
+routes = [{ pattern = "bazex.edsondev.com.br", custom_domain = true }]
 compatibility_flags = ["nodejs_compat"]
 
 # Páginas estáticas do painel. As rotas do painel passam antes pelo Worker (checagem de sessão).
@@ -10,18 +12,18 @@ binding = "ASSETS"
 run_worker_first = ["/api/*", "/conversas", "/conversa", "/respostas", "/lacunas", "/testar", "/assistente", "/relatorios", "/plano", "/estados", "/conversas.html", "/conversa.html", "/respostas.html", "/lacunas.html", "/testar.html", "/assistente.html", "/relatorios.html", "/plano.html", "/estados.html"]
 not_found_handling = "404-page"
 
-# O id do banco é da sua conta: rode `npx wrangler d1 create sineta-db`, descomente a linha
+# O id do banco é da sua conta: rode `npx wrangler d1 create bazex-db`, descomente a linha
 # `database_id` e cole o id gerado. O `wrangler dev --local` funciona sem ele.
 [[d1_databases]]
 binding = "DB"
-database_name = "sineta-db"
-# database_id =
+database_name = "bazex-db"
+database_id = "4434fea4-0c50-4c03-b728-2cd6b4fa9a48"
 migrations_dir = "migrations"
 
 [vars]
 # URL pública do app (https://...), usada nos links de e-mail e nos retornos do pagamento.
 # Vazia, a redefinição de senha responde erro. Em desenvolvimento, defina no .dev.vars.
-APP_URL = ""
+APP_URL = "https://bazex.edsondev.com.br"
 OPENROUTER_MODEL = "inclusionai/ling-3.0-flash"
 # Versão fixada da Graph API (Cloud API da Meta). Troque de propósito, não por "latest".
 META_GRAPH_VERSION = "v27.0"
