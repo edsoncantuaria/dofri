@@ -232,3 +232,13 @@ npm run assets      # regenera fontes locais, ícones lucide e a marca a partir 
 ## Identidade e licenças de terceiros
 
 Paleta "balcão da loja" (verde-garrafa `#0B3D2E`, etiqueta `#F2C230`, papel `#F8F6EF`), Libre Franklin e JetBrains Mono (OFL) embutidas em `public/fonts/`, ícones do [lucide](https://lucide.dev) (ISC). As licenças ficam ao lado dos arquivos. Decisões de design em [`docs/diferenciacao.md`](docs/diferenciacao.md).
+
+## Ecossistema
+
+Funciona completo sozinho. Integração declarada, onde há fluxo real: pedido
+fechado na conversa vira lead/cliente no hub de conversa (Ostiva)
+(`pedido.criado`, `lead.criado`) e cobrança paga sai como evento assinado
+pelo barramento de webhooks (Nuncia), por exemplo `cobranca.paga`. WhatsApp
+é o canal principal. Hoje o produto é conectável pela API HTTP e pelos
+webhooks de canal/pagamento; o conector entre produtos ainda não está
+implementado e nenhuma tela depende dele.
