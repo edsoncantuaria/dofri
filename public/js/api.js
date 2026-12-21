@@ -1,6 +1,6 @@
-/* Bazex — cliente da API JSON do Worker. Sessão expirada (401) volta para o login. */
+/* Dofri — cliente da API JSON do Worker. Sessão expirada (401) volta para o login. */
 (function (global) {
-  const S = (global.SINETA = global.SINETA || {});
+  const S = (global.DOFRI = global.DOFRI || {});
 
   class ErroApi extends Error {
     constructor(status, corpo) {
@@ -35,5 +35,16 @@
     del: caminho => chamar('DELETE', caminho),
   };
 
-  Object.assign(S, { api, ErroApi });
+  /* Baixa um arquivo da API (CSV, JSON) com a sessão atual; o erro vira toast, nunca página em branco. */
+  async function baixar(caminho, nome) {
+    const resposta = await fetch(`/api${caminho}`, { credentials: 'same-origin' });
+    if (!resposta.ok) { S.toast('Não foi possível gerar o arquivo agora. Tente de novo.', 'erro'); return false; }
+    const url = URL.createObjectURL(await resposta.blob());
+    const link = Object.assign(document.createElement('a'), { href: url, download: nome });
+    link.click();
+    URL.revokeObjectURL(url);
+    return true;
+  }
+
+  Object.assign(S, { api, ErroApi, baixar });
 })(window);

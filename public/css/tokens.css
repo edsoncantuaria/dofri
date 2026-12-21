@@ -1,45 +1,47 @@
 @import url('./fonts.css');
 
 /* ==========================================================================
-   Bazex — Design System & Tokens
-   Ponto de vista: o bot da loja responde o que foi aprovado e chama a equipe quando precisa.
-   Escala tipográfica modular: base 1rem (16px), ratio 1.25
+   Dofri — tokens. Balcão da loja: verde-garrafa na faixa de topo, papel quente no
+   trabalho e uma única cor de etiqueta de preço (amarela) para a ação primária.
+   Peso máximo 600; números tabulares; preço e horário em mono.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* identidade Bazex: campo ameixa escura + resposta aprovada em lima + tinta creme */
-  --campo: #2A1530;
-  --campo-fundo: #1E0E24;
-  --superficie-ameixa: #41244D;
-  --lima-bazex: #D7F25C;
-  --tinta-lima: #24102B;
-  --creme: #FFF6E8;
-  --secundaria-ameixa: #DECDE6;
-  --papel: #FFF3D6;
-  --tinta-papel: #2A1530;
-  --linha-ameixa: rgba(255, 246, 232, .20);
+  /* campo verde-garrafa (faixa de balcão, hero, 404) */
+  --campo: #0B3D2E;
+  --verde-fundo: #072A20;
+  --verde-2: #134F3C;
+  --verde-claro: #B9CDC2;
+  --linha-verde: rgba(248, 246, 239, .20);
+  --papel-claro: #F8F6EF;
 
-  /* área de trabalho do painel: fundo claro e calmo sob navegação ameixa */
-  --ameixa: #F7F8FA;
+  /* etiqueta de preço: só ação primária e selo; tinta escura sobre ela (AA) */
+  --etiqueta: #F2C230;
+  --etiqueta-hover: #F7D55E;
+  --tinta-etiqueta: #14201B;
+  --papel-etiqueta: #FBF1CF;
+
+  /* área de trabalho */
+  --papel: #F8F6EF;
   --superficie: #FFFFFF;
-  --realce: #EEF0F3;
-  --acento: #6B21A8;
-  --lima: #6B21A8;
-  --lima-hover: #581C87;
-  --tinta: #1A1D21;
-  --tinta-2: #5F6B7A;
-  --selecao: #EEF0F3;
-  --linha: #E3E6EA;
-  --linha-forte: #C9D1D9;
+  --realce: #EFEDE3;
+  --acento: #0B3D2E;
+  --acento-forte: #072A20;
+  --tinta: #14201B;
+  --tinta-2: #5A665E;
+  --selecao: #EFEDE3;
+  --linha: #DCD6C4;
+  --linha-forte: #C4BDA6;
 
   --respondido: #1A7F37;
-  --aguardando: #B54708;
+  --aguardando: #A94E06;
   --falha: #B42318;
 
-  --font-display: 'Familjen Grotesk', system-ui, sans-serif;
-  --font-ui: 'Figtree', system-ui, sans-serif;
+  --font-display: 'Libre Franklin', system-ui, sans-serif;
+  --font-ui: 'Libre Franklin', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --ratio: 1.25;
   --fs-xs: 0.75rem;
   --fs-sm: 0.8125rem;
@@ -64,13 +66,14 @@
   --sp-24: 96px;
   --sp-32: 128px;
 
-  --radius-card: 6px;
+  --radius-card: 2px;
   --radius-btn: 6px;
-  --radius-balao: 18px 18px 18px 4px;
-  --radius-balao-dir: 18px 18px 4px 18px;
-  --radius-chip: 4px;
+  --radius-pill: 999px;
+  --radius-balao: 14px 14px 14px 3px;
+  --radius-balao-dir: 14px 14px 3px 14px;
+  --radius-chip: 999px;
   --radius-input: 6px;
-  --radius-sm: 6px;
+  --radius-sm: 4px;
 
   --dur-press: 80ms;
   --dur-fast: 120ms;
@@ -98,7 +101,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--ameixa);
+  font-variant-numeric: tabular-nums;
+  background: var(--papel);
   color: var(--tinta);
   font-family: var(--font-ui);
   font-size: var(--fs-base);
@@ -106,7 +110,7 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: var(--lima-bazex); color: var(--tinta-lima); }
+::selection { background: var(--etiqueta); color: var(--tinta-etiqueta); }
 
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 

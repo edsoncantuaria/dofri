@@ -1,6 +1,6 @@
-/* Bazex — Respostas aprovadas: lista por tema e editor markdown em drawer sob demanda */
+/* Dofri — Respostas aprovadas: lista por tema e editor markdown em drawer sob demanda */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { esc, api } = S;
   const $ = id => document.getElementById(id);
   const estado = { respostas: [], tema: 'Todos', editandoId: null, tom: 'calorosa' };
@@ -78,7 +78,7 @@
     const lista = $('resp-lista');
     const itens = estado.respostas.filter(r => estado.tema === 'Todos' || r.tema === estado.tema);
     if (!itens.length) {
-      lista.innerHTML = '<div class="card"><h3 style="margin-bottom:6px;">Nenhuma resposta aprovada ainda</h3><p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:14px;">Sem respostas aprovadas, a assistente chama a equipe em toda pergunta. Crie a primeira ou importe modelos na configuração inicial.</p><button type="button" class="btn btn-primario btn-sm" data-nova-vazio>Nova resposta</button></div>';
+      lista.innerHTML = '<div class="card"><h3 style="margin-bottom:6px;">Nenhuma resposta aprovada ainda</h3><p style="font-size:var(--fs-sm);color: var(--tinta-2);margin-bottom:14px;">Sem respostas aprovadas, a assistente chama a equipe em toda pergunta. Crie a primeira ou importe modelos na configuração inicial.</p><button type="button" class="btn btn-secundario btn-sm" data-nova-vazio>Criar a primeira resposta</button></div>';
       const btnVazio = lista.querySelector('[data-nova-vazio]');
       if (btnVazio) btnVazio.addEventListener('click', () => abrirEditor(null, '', btnVazio));
       return;
@@ -151,6 +151,7 @@
 
   async function iniciar() {
     await S.montarShell('respostas');
+    S.definirCta({ id: 'btn-nova-resp', rotulo: 'Nova resposta', icone: 'plus' });
     $('btn-fechar-editor').innerHTML = S.ico('close');
     estado.tom = (await api.get('/assistente')).tone;
     await recarregar();

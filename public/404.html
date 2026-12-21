@@ -3,27 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ninguém atendeu esta página — Bazex</title>
-  <meta name="theme-color" content="#2A1530">
+  <title>Ninguém atendeu esta página — Dofri</title>
+  <meta name="theme-color" content="#0B3D2E">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/dofri.css">
   <link rel="stylesheet" href="/css/telas/404.css">
 </head>
 <body class="pagina-404">
   <main class="p404">
-    <section class="p404-card" aria-labelledby="titulo-404">
-      <button type="button" class="p404-sineta" id="btn-404-sineta" aria-label="Chamar atendimento">
-        <span id="ico-404"></span>
+    <a class="marca" href="index.html" aria-label="Dofri — página inicial"><img class="marca-img" src="/favicon.svg" alt="" width="30" height="30"><span>Dofri</span></a>
+    <section class="p404-in" aria-labelledby="titulo-404">
+      <button type="button" class="p404-etiqueta" id="btn-404-sineta" aria-label="Balançar a etiqueta">
+        <span class="p404-furo" aria-hidden="true"></span>
+        <span class="p404-num">404</span>
+        <span class="p404-sub">fora da prateleira</span>
       </button>
-      <span class="p404-badge num">◐ Erro 404 · Lacuna</span>
-      <h1 id="titulo-404">Ninguém atendeu esta página.</h1>
-      <p class="p404-texto">O endereço procurado não existe por aqui — nem a assistente achou nas respostas aprovadas.</p>
-      <div class="p404-acoes">
-        <a class="p404-cta" href="conversas.html">Ir para o painel</a>
-        <a class="p404-sec" href="index.html">Ir para o início</a>
+      <div class="p404-texto">
+        <h1 id="titulo-404">Esta página não está na prateleira.</h1>
+        <p>O endereço procurado não existe por aqui, nem a assistente achou nas respostas aprovadas.</p>
+        <div class="p404-acoes">
+          <a class="btn btn-primario" href="conversas.html">Ir para o painel</a>
+          <a class="p404-link" href="index.html">Voltar ao início</a>
+        </div>
       </div>
     </section>
   </main>
+  <script src="/js/icones.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/overlay.js"></script>
   <script src="/js/motion.js"></script>

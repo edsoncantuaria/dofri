@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ícones SVG (linha 1.75px) & Animação-Assinatura da Sineta
+   Ícones SVG (linha 1.75px) & Animação-Assinatura do chamado
    ========================================================================== */
 .ico {
   width: 16px;
@@ -25,7 +25,7 @@
 .sineta-linhas path { opacity: .9; transform-box: fill-box; transform-origin: center; }
 .sineta-tocando .sineta-linhas path { animation: linhas-sineta 520ms var(--ease-in-out) 3 backwards; }
 
-/* Badge "Sineta": cor semântica de alerta, sem halo nem brilho. Só quando a sineta acabou de tocar (.tocou)
+/* Badge "Aguardando": cor semântica de alerta, sem halo nem brilho. Só quando o chamado acabou de tocar (.tocou)
    as linhas de movimento ao lado do ícone vibram 3× (scale/opacity) e param. */
 .badge-sineta { position: relative; }
 .badge-sineta.tocou .sineta-linhas path { animation: linhas-sineta 520ms var(--ease-in-out) 3 backwards; }

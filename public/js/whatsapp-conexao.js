@@ -1,6 +1,6 @@
-/* Bazex — conexão do WhatsApp: escolha do provedor (WAHA ou Meta Cloud API) e estado real de cada um */
+/* Dofri — conexão do WhatsApp: escolha do provedor (WAHA ou Meta Cloud API) e estado real de cada um */
 (function (global) {
-  const S = (global.SINETA = global.SINETA || {});
+  const S = (global.DOFRI = global.DOFRI || {});
   const { api, esc, toast } = S;
 
   const INFO = {

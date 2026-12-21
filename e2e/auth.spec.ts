@@ -27,8 +27,9 @@ test.describe('conta e acesso', () => {
     await page.fill('#onb-resp', 'Marina');
     await page.click('#btn-concluir-onb');
     await page.waitForURL(/\/conversas/);
-    await expect(page.locator('.sidebar')).toContainText('Padaria da Marina');
-    await expect(page.locator('.sidebar')).toContainText('Lu ativa');
+    await page.getByRole('button', { name: /^Conta de Padaria da Marina/ }).click();
+    await expect(page.locator('#conta-menu')).toContainText('Padaria da Marina');
+    await expect(page.locator('#conta-menu')).toContainText('Lu ativa');
   });
 
   test('e-mail repetido no cadastro mostra o erro e não cria outra conta', async ({ page, request }) => {
@@ -42,6 +43,10 @@ test.describe('conta e acesso', () => {
     await page.click('#btn-passo-1');
     await expect(page.locator('#erro-onb')).toContainText('Já existe uma conta com esse e-mail');
     await expect(page.locator('#step-1')).toBeVisible();
+    // o erro não apaga o que foi digitado
+    await expect(page.locator('#onb-nome')).toHaveValue('Outro Dono');
+    await expect(page.locator('#onb-email')).toHaveValue(email);
+    await expect(page.locator('#onb-negocio')).toHaveValue('Outra Loja');
   });
 
   test('páginas do painel sem sessão vão para o login e voltam depois de entrar', async ({ page, request }) => {
@@ -102,7 +107,8 @@ test.describe('conta e acesso', () => {
     await request.post('/api/auth/registrar', { data: { negocio: 'Loja', nome: 'Dono', email, senha: SENHA } });
     await page.context().clearCookies();
     await entrar(page, email);
-    await page.getByRole('button', { name: /Sair/ }).click();
+    await page.getByRole('button', { name: /^Conta de/ }).click();
+    await page.getByRole('menuitem', { name: 'Sair' }).click();
     await page.waitForURL(/entrar|\/$/);
     await page.goto('/conversas.html');
     await expect(page).toHaveURL(/entrar/);

@@ -3,7 +3,7 @@
   padding: var(--sp-4);
   border-radius: var(--radius-card);
   border: 1px solid var(--linha);
-  background: var(--ameixa);
+  background: var(--papel);
   text-align: left;
   cursor: pointer;
   display: flex; flex-direction: column; gap: 4px; color: var(--tinta);

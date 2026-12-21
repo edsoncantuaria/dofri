@@ -3,24 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entrar — Bazex</title>
+  <title>Entrar — Dofri</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/dofri.css">
   <link rel="stylesheet" href="/css/telas/entrar.css">
 </head>
 <body>
   <div class="auth-wrap">
-    <aside class="auth-lado tema-escuro">
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <a class="marca" href="index.html">
-          <span class="marca-badge" id="auth-logo"></span>
-          <span>Bazex</span>
-        </a>
+    <aside class="auth-lado">
+      <a class="marca" href="index.html" aria-label="Dofri — página inicial"><img class="marca-img" src="/favicon.svg" alt="" width="30" height="30"><span>Dofri</span></a>
+      <div class="auth-texto">
+        <p class="auth-eyebrow">Balcão do atendimento</p>
+        <h1>Suas respostas aprovadas, sua equipe no controle.</h1>
+        <p class="auth-apoio">A assistente atende no WhatsApp com o que o dono aprovou e chama a equipe quando precisa de gente de verdade.</p>
       </div>
-      <div style="display:flex;flex-direction:column;gap:var(--sp-4);max-width:40ch;">
-        <h1 style="font-size:clamp(1.85rem,3vw,2.6rem);line-height:1.08;">Suas respostas aprovadas, sua equipe no controle.</h1>
-        <p style="color: var(--tinta-2);">Sua assistente atende no WhatsApp com o que você escreveu e chama você quando precisa de gente de verdade.</p>
-      </div>
+      <ul class="auth-etiquetas" aria-label="O que o painel reúne">
+        <li><span class="auth-furo" aria-hidden="true"></span>Resposta aprovada, com a fonte</li>
+        <li><span class="auth-furo" aria-hidden="true"></span>Lacuna registrada, sem chute</li>
+        <li><span class="auth-furo" aria-hidden="true"></span>Chamado com resumo pronto</li>
+      </ul>
     </aside>
 
     <main class="auth-main">
@@ -74,6 +76,7 @@
       </div>
     </main>
   </div>
+  <script src="/js/icones.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/overlay.js"></script>
   <script src="/js/motion.js"></script>

@@ -1,9 +1,9 @@
-/* Bazex — 404 */
+/* Dofri — 404: a etiqueta balança ao clicar */
 (function () {
-  const S = window.SINETA;
-  document.getElementById('ico-404').innerHTML = S.ico('sineta');
-  document.getElementById('btn-404-sineta').addEventListener('click', () => {
-    S.tocarSinetaAnimacao(document.getElementById('ico-404'));
+  const S = window.DOFRI;
+  const etiqueta = document.getElementById('btn-404-sineta');
+  etiqueta.addEventListener('click', () => {
+    S.animarClasse(etiqueta, 'balanca');
     S.toast('Essa página realmente não existe.');
   });
 })();

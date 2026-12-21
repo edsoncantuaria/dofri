@@ -1,6 +1,6 @@
-/* Bazex — Caderno de lacunas: dúvidas sem resposta agrupadas, viram resposta aprovada */
+/* Dofri — Caderno de lacunas: dúvidas sem resposta agrupadas, viram resposta aprovada */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { esc, api, ico } = S;
   const estado = { aba: 'abertas', ordem: 'perguntadas', categoria: '', termo: '', abertas: [], resolvidas: [], temas: [], bot: 'Bia' };
   const lista = document.getElementById('lista-lacunas');
@@ -85,7 +85,7 @@
 
   function vazio() {
     if (estado.termo || estado.categoria) return '<div class="card"><h2 style="margin-bottom:6px;">Nenhuma lacuna com esses filtros</h2><p style="color: var(--tinta-2);margin-bottom:var(--sp-4);">Tente outra palavra ou outra categoria.</p><button type="button" class="btn btn-secundario btn-sm" id="btn-limpar">Limpar filtros</button></div>';
-    if (estado.aba === 'abertas') return `<div class="card"><h2 style="margin-bottom:6px;">Nenhuma lacuna aberta</h2><p style="color: var(--tinta-2);margin-bottom:var(--sp-4);">Quando a ${esc(estado.bot)} não souber responder uma pergunta fora das regras da sineta, ela aparece aqui. Faça um teste para ver como funciona.</p><a class="btn btn-secundario btn-sm" href="testar.html">Testar a ${esc(estado.bot)}</a></div>`;
+    if (estado.aba === 'abertas') return `<div class="card"><h2 style="margin-bottom:6px;">Nenhuma lacuna aberta</h2><p style="color: var(--tinta-2);margin-bottom:var(--sp-4);">Quando a ${esc(estado.bot)} não souber responder uma pergunta fora das regras de chamado, ela aparece aqui. Faça um teste para ver como funciona.</p><a class="btn btn-secundario btn-sm" href="testar.html">Testar a ${esc(estado.bot)}</a></div>`;
     return '<div class="card"><h2>Nenhuma lacuna virou resposta ainda</h2></div>';
   }
 

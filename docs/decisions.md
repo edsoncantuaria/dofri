@@ -12,7 +12,7 @@
 | Sem checkout sem o segredo do webhook | Cobrar sem conseguir confirmar deixaria o cliente pago e o sistema pendente. |
 | Dublês só nos testes | A IA, a Graph API e o Mercado Pago são trocados por URL base em variáveis usadas apenas pelos testes. |
 | `database_id` comentado e `APP_URL` vazia | São da conta de quem instala; nada inventado no repositório. |
-| A troca de nome para Bazex não renomeia identificadores internos | Banco, Worker, `SINETA_*`, fluxos do n8n, cabeçalho, cookie e colunas `sineta_*` quebrariam instalações existentes. Só o que o usuário lê mudou. |
+| A troca de nome para Dofri não renomeia identificadores internos | Banco, Worker, `SINETA_*`, fluxos do n8n, cabeçalho, cookie e colunas `sineta_*` quebrariam instalações existentes. Só o que o usuário lê mudou. |
 
 ## Pendências de produto (não alteradas)
 

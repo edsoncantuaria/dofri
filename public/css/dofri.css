@@ -1,7 +1,9 @@
 @import url('./tokens.css');
+@import url('./icones-mascara.css');
 @import url('./base.css');
 @import url('./componentes.css');
 @import url('./sobreposicoes.css');
+@import url('./faixa.css');
 @import url('./shell-balao.css');
 @import url('./utilitarios.css');
 @import url('./responsivo.css');

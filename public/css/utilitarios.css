@@ -66,7 +66,7 @@
   padding: 7px 15px;
   border-radius: var(--radius-btn);
   border: 1px solid var(--linha);
-  background: var(--ameixa);
+  background: var(--papel);
   color: var(--tinta);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -91,7 +91,7 @@
   font-size: var(--fs-xs);
 }
 .filtro-pill.ativo .num {
-  background: var(--ameixa);
+  background: var(--papel);
   color: var(--tinta);
 }
 
@@ -164,8 +164,8 @@
 .menu-flutuante {
   position: absolute; left: var(--sp-4); right: var(--sp-4); bottom: calc(100% + 6px); z-index: 60;
   max-width: 460px; max-height: 300px; overflow-y: auto;
-  background: var(--ameixa); border: 1px solid var(--tinta-2); border-radius: var(--radius-card);
-  box-shadow: 0 14px 32px rgba(10, 4, 12, .5); padding: var(--sp-2);
+  background: var(--papel); border: 1px solid var(--tinta-2); border-radius: var(--radius-card);
+  box-shadow: 0 14px 32px rgba(5, 22, 16, .5); padding: var(--sp-2);
   animation: balao-entrar var(--dur-fast) var(--ease-out);
 }
 .menu-titulo { padding: 6px 10px 8px; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); }

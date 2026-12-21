@@ -1,7 +1,7 @@
 # Stack local do WhatsApp (provedor WAHA): WAHA (gateway) + n8n (fluxos).
-# O Bazex em si roda com `npm run dev` (Workers + D1). Variáveis: veja .env.example.
+# O Dofri em si roda com `npm run dev` (Workers + D1). Variáveis: veja .env.example.
 # A Cloud API da Meta não usa esta stack: o webhook dela chega direto no Worker.
-name: sineta
+name: dofri
 
 services:
   # Engine NOWEB (sem navegador): menos RAM/CPU que WEBJS e mantém o mesmo /api/sendText e o evento `message`.
@@ -18,8 +18,8 @@ services:
       WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
       WHATSAPP_SWAGGER_USERNAME: ${WAHA_DASHBOARD_USERNAME:-admin}
       WHATSAPP_SWAGGER_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
-      # Webhook global direto na Sineta, assinado por HMAC-SHA512: mensagens e confirmações de entrega.
-      WHATSAPP_HOOK_URL: ${SINETA_URL}/api/webhooks/waha?negocio=${SINETA_BUSINESS_ID}
+      # Webhook global direto no Dofri, assinado por HMAC-SHA512: mensagens e confirmações de entrega.
+      WHATSAPP_HOOK_URL: ${DOFRI_URL}/api/webhooks/waha?negocio=${DOFRI_BUSINESS_ID}
       WHATSAPP_HOOK_EVENTS: message,message.ack
       WHATSAPP_HOOK_HMAC_KEY: ${WAHA_WEBHOOK_HMAC_KEY}
     extra_hosts:

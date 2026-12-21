@@ -11,7 +11,7 @@ export async function notifyTeam(
   info: { reason: string; question: string },
 ): Promise<Delivery> {
   if (!assistant.notifyNumber) return 'nao_configurado';
-  const text = `${assistant.name} está chamando você: ${info.reason}.\nCliente: “${info.question}”\nAbra o painel do Bazex para assumir a conversa.`;
+  const text = `${assistant.name} está chamando você: ${info.reason}.\nCliente: “${info.question}”\nAbra o painel do Dofri para assumir a conversa.`;
   const sent = await link.provider.sendText(link.conn, { phone: normalizePhone(assistant.notifyNumber), waId: '' }, text);
   return sent.delivery;
 }

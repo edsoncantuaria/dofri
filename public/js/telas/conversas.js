@@ -1,6 +1,6 @@
-/* Bazex — Conversas: fila ativa plana por espera, busca no servidor, período, resolvidas e drawer sob demanda */
+/* Dofri — Conversas: fila ativa plana por espera, busca no servidor, período, resolvidas e drawer sob demanda */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { esc, api } = S;
   const A = S.conversaAcoes;
   const POLL_MS = 15000;
@@ -95,6 +95,7 @@
     const fundo = document.getElementById('conv-drawer-fundo');
     if (!fundo || fundo.hidden) return;
     fundo.hidden = true;
+    document.body.classList.remove('com-painel');
     estado.selecionadaId = null;
     atualizarSelecaoLista();
     if (focoAnterior && typeof focoAnterior.focus === 'function') focoAnterior.focus();
@@ -118,11 +119,12 @@
   async function renderPainel() {
     const fundo = document.getElementById('conv-drawer-fundo');
     const painel = document.getElementById('painel-lateral');
-    if (!estado.selecionadaId) { fundo.hidden = true; return; }
+    if (!estado.selecionadaId) { fundo.hidden = true; document.body.classList.remove('com-painel'); return; }
     const id = estado.selecionadaId;
     const { conversa: c } = await api.get(`/conversas/${encodeURIComponent(id)}`);
     if (id !== estado.selecionadaId) return;
     fundo.hidden = false;
+    document.body.classList.add('com-painel');
     painel.innerHTML = `
       <div class="painel-topo">
         <div class="painel-topo-info">
@@ -167,14 +169,6 @@
   }
 
   function ligarControles() {
-    document.getElementById('busca-ico').innerHTML = S.ico('search');
-    const btnBusca = document.getElementById('btn-busca');
-    btnBusca.innerHTML = S.ico('search');
-    btnBusca.addEventListener('click', () => {
-      const aberta = document.getElementById('busca-wrap').classList.toggle('aberta');
-      btnBusca.setAttribute('aria-expanded', String(aberta));
-      if (aberta) document.getElementById('busca').focus();
-    });
     let espera = null;
     const campoBusca = document.getElementById('busca');
     estado.q = campoBusca.value.trim();
@@ -203,9 +197,10 @@
   }
 
   async function iniciar() {
-    ligarControles();
     const sessao = await S.montarShell('conversas');
     estado.bot = sessao.assistente.nome;
+    S.definirCta({ rotulo: `Testar ${estado.bot}`, href: 'testar.html', icone: 'testar' });
+    ligarControles();
     document.getElementById('neg-linha').textContent = `${sessao.negocio.nome} · ${estado.bot} ativa`;
     await Promise.all([renderKPIs(), recarregar(true)]);
     setInterval(atualizarSilencioso, POLL_MS);

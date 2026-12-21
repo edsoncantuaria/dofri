@@ -44,7 +44,7 @@
   padding: var(--sp-4);
   font-size: var(--fs-sm);
   line-height: 1.5;
-  box-shadow: 0 12px 32px rgba(10, 4, 12, .5);
+  box-shadow: 0 12px 32px rgba(5, 22, 16, .5);
   animation: balao-entrar var(--dur-fast) var(--ease-out); border: 1px solid var(--linha-forte);
 }
 .popover-caixa[hidden] { display: none; }
@@ -129,7 +129,7 @@
   align-items: center;
   gap: 10px;
   border-left: 4px solid var(--tinta-2);
-  box-shadow: 0 4px 16px rgba(16,24,40,.12);
+  box-shadow: 0 4px 16px rgba(20, 32, 27,.12);
   animation: balao-entrar var(--dur-fast) var(--ease-out);
 }
 .toast-erro { border-left-color: var(--falha); }

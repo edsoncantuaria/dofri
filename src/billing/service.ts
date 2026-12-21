@@ -1,7 +1,7 @@
 import { desc, eq, and } from 'drizzle-orm';
 import { z } from 'zod';
 import type { AppDb } from '../db/client';
-import { charges } from '../db/schema';
+import { businesses, charges, payments } from '../db/schema';
 import type { Env } from '../env';
 import { newId } from '../lib/crypto';
 import { formatDay } from '../lib/time';
@@ -53,7 +53,7 @@ export async function createCharge(
   }
   const preference = await createPreference(env, {
     chargeId,
-    title: `Bazex — plano ${plan.nome}`,
+    title: `Dofri — plano ${plan.nome}`,
     amountCents: due.dueNowCents,
     installments: due.installments,
   });
@@ -113,8 +113,50 @@ export async function payBalance(db: AppDb, env: Env, businessId: string, charge
   if (!isConfigured(env)) {
     return { ok: true, chargeId, configured: false, checkoutUrl: null, dueNowCents: balanceCents, balanceCents: 0 };
   }
-  const preference = await createPreference(env, { chargeId, title: 'Bazex — saldo do plano', amountCents: balanceCents, installments: 1 });
+  const preference = await createPreference(env, { chargeId, title: 'Dofri — saldo do plano', amountCents: balanceCents, installments: 1 });
   if (!preference) return { ok: false, error: 'checkout_indisponivel' };
   await db.update(charges).set({ preferenceId: preference.id, checkoutUrl: preference.checkoutUrl }).where(eq(charges.id, chargeId));
   return { ok: true, chargeId, configured: true, checkoutUrl: preference.checkoutUrl, dueNowCents: balanceCents, balanceCents: 0 };
+}
+
+export type CancelResult = 'cancelada' | 'nao_encontrada' | 'ja_paga' | 'ja_cancelada';
+
+/** Cancela uma cobrança aberta. Os pagamentos já recebidos ficam como estão; só o link de checkout deixa de valer. */
+export async function cancelCharge(db: AppDb, businessId: string, chargeId: string): Promise<CancelResult> {
+  const charge = await db
+    .select()
+    .from(charges)
+    .where(and(eq(charges.id, chargeId), eq(charges.businessId, businessId)))
+    .get();
+  if (!charge) return 'nao_encontrada';
+  if (charge.status === 'cancelada') return 'ja_cancelada';
+  if (charge.status === 'pago') return 'ja_paga';
+  await db.update(charges).set({ status: 'cancelada', checkoutUrl: null }).where(eq(charges.id, chargeId));
+  return 'cancelada';
+}
+
+export interface Receipt {
+  negocio: string;
+  cobranca: { id: string; plano: string; modalidade: string; status: string; data: string; totalCentavos: number; pagoCentavos: number; restanteCentavos: number };
+  pagamentos: { data: string; valorCentavos: number; referencia: string }[];
+}
+
+/** Recibo dos pagamentos aprovados de uma cobrança; sem pagamento aprovado não há recibo. */
+export async function getReceipt(db: AppDb, businessId: string, chargeId: string): Promise<Receipt | null> {
+  const charge = await db
+    .select()
+    .from(charges)
+    .where(and(eq(charges.id, chargeId), eq(charges.businessId, businessId)))
+    .get();
+  if (!charge) return null;
+  const business = await db.select({ name: businesses.name }).from(businesses).where(eq(businesses.id, businessId)).get();
+  const paid = await db.select().from(payments).where(and(eq(payments.chargeId, chargeId), eq(payments.status, 'approved'))).orderBy(payments.createdAt).all();
+  if (!paid.length) return null;
+  const view = (await listCharges(db, businessId)).find((c) => c.id === chargeId);
+  if (!view) return null;
+  return {
+    negocio: business?.name ?? '',
+    cobranca: { id: view.id, plano: view.plano, modalidade: view.modalidade, status: view.status, data: view.data, totalCentavos: view.totalCentavos, pagoCentavos: view.pagoCentavos, restanteCentavos: view.restanteCentavos },
+    pagamentos: paid.map((p) => ({ data: formatDay(p.createdAt), valorCentavos: p.amountCents, referencia: p.providerPaymentId.slice(-6) })),
+  };
 }

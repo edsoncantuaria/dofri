@@ -1,22 +1,22 @@
 {
-  "name": "Bazex · resposta do painel → WhatsApp (WAHA)",
+  "name": "Dofri · e-mail de redefinição de senha",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "sineta-outbound",
+        "path": "dofri-email",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "b0",
-      "name": "Painel: resposta humana",
+      "id": "c0",
+      "name": "Dofri: pedido de e-mail",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
         0,
         0
       ],
-      "webhookId": "sineta-outbound"
+      "webhookId": "dofri-email"
     },
     {
       "parameters": {
@@ -29,7 +29,7 @@
           "conditions": [
             {
               "id": "s1",
-              "leftValue": "={{ $json.headers['x-sineta-secret'] }}",
+              "leftValue": "={{ $json.headers['x-dofri-secret'] }}",
               "rightValue": "={{ $env.N8N_OUTBOUND_SECRET }}",
               "operator": {
                 "type": "string",
@@ -51,7 +51,7 @@
         },
         "options": {}
       },
-      "id": "b1",
+      "id": "c1",
       "name": "Segredo confere?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
@@ -62,42 +62,37 @@
     },
     {
       "parameters": {
-        "method": "POST",
-        "url": "={{ $env.WAHA_URL }}/api/sendText",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "X-Api-Key",
-              "value": "={{ $env.WAHA_API_KEY }}"
-            }
-          ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ { session: $env.WAHA_SESSION, chatId: $('Painel: resposta humana').item.json.body.chatId, text: $('Painel: resposta humana').item.json.body.text } }}",
-        "options": {
-          "timeout": 15000
-        }
+        "fromEmail": "={{ $env.MAIL_FROM }}",
+        "toEmail": "={{ $('Dofri: pedido de e-mail').item.json.body.to }}",
+        "subject": "={{ $('Dofri: pedido de e-mail').item.json.body.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $('Dofri: pedido de e-mail').item.json.body.text }}",
+        "options": {}
       },
-      "id": "b2",
-      "name": "Enviar pelo WhatsApp",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
+      "id": "c2",
+      "name": "Enviar e-mail (SMTP)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
       "position": [
         480,
         -80
-      ]
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "smtp-sineta",
+          "name": "SMTP Dofri"
+        }
+      }
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { ok: true, waha: $json } }}",
+        "responseBody": "={{ { ok: true } }}",
         "options": {
           "responseCode": 200
         }
       },
-      "id": "b3",
+      "id": "c3",
       "name": "Responder 200",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -114,7 +109,7 @@
           "responseCode": 401
         }
       },
-      "id": "b4",
+      "id": "c4",
       "name": "Responder 401",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -125,7 +120,7 @@
     }
   ],
   "connections": {
-    "Painel: resposta humana": {
+    "Dofri: pedido de e-mail": {
       "main": [
         [
           {
@@ -140,7 +135,7 @@
       "main": [
         [
           {
-            "node": "Enviar pelo WhatsApp",
+            "node": "Enviar e-mail (SMTP)",
             "type": "main",
             "index": 0
           }
@@ -154,7 +149,7 @@
         ]
       ]
     },
-    "Enviar pelo WhatsApp": {
+    "Enviar e-mail (SMTP)": {
       "main": [
         [
           {

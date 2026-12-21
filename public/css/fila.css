@@ -1,15 +1,10 @@
-/* Fila de conversas: período, busca, filtros ativos × resolvidas, menu "…" e separador de data */
-.fila-controles { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
-.busca-conversas { position: relative; flex: 1 1 280px; max-width: 520px; display: flex; align-items: center; }
-.busca-conversas .ico { position: absolute; left: 14px; pointer-events: none; color: var(--tinta-2); }
-.busca-conversas .input { padding-left: 42px; }
-.btn-busca-icone { display: none; }
+/* Fila de conversas: período, filtros ativos × resolvidas, menu "…" e separador de data */
 .periodo-seletor { display: flex; align-items: center; gap: 8px; }
 .periodo-seletor .select { min-width: 160px; }
 
 /* Aba ativa é seleção (borda + tinta), nunca um botão cheio: o botão cheio é só a ação primária da tela */
 .filtro-pill.ativo { background: var(--selecao); color: var(--tinta); border-color: var(--selecao); }
-.filtro-pill.ativo .num { background: var(--ameixa); color: var(--tinta); }
+.filtro-pill.ativo .num { background: var(--papel); color: var(--tinta); }
 .filtros-linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
 .filtros-linha .filtros-bar { margin-bottom: 0; flex: 1 1 auto; min-width: 0; }
 .btn-resolvidas {
@@ -25,8 +20,8 @@
 .acoes-menu { position: relative; display: inline-flex; }
 .menu-acoes {
   position: absolute; right: 0; top: calc(100% + 6px); z-index: 70; min-width: 220px; padding: var(--sp-2);
-  background: var(--ameixa); border: 1px solid var(--tinta-2); border-radius: var(--radius-card);
-  box-shadow: 0 14px 32px rgba(10, 4, 12, .5);
+  background: var(--papel); border: 1px solid var(--tinta-2); border-radius: var(--radius-card);
+  box-shadow: 0 14px 32px rgba(5, 22, 16, .5);
 }
 .menu-acoes-item {
   width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; border: 0; border-radius: var(--radius-sm);
@@ -46,17 +41,11 @@
 .painel-corpo .msg { scroll-snap-align: start; }
 
 @media (max-width: 860px) {
-  .busca-conversas { display: none; flex-basis: 100%; max-width: none; }
-  .busca-conversas.aberta { display: flex; }
-  .btn-busca-icone { display: inline-flex; }
-  .fila-controles { justify-content: space-between; flex-wrap: wrap; }
-  .periodo-seletor .select { min-width: 0; width: auto; }
+        .periodo-seletor .select { min-width: 0; width: auto; }
   .conv-lista { padding-bottom: calc(var(--nav-h) + 24px + env(safe-area-inset-bottom)); }
   .filtros-bar.fade-dir { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
 }
 
-.busca-conversas .ico-wrap { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: inline-flex; pointer-events: none; color: var(--tinta-2); }
-.busca-conversas .ico-wrap .ico { position: static; }
 button.nav-link { width: 100%; background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; color: inherit; }
 button.nav-link-discreto { font-size: var(--fs-xs); font-weight: 500; }
 .chat-box-corpo > .chat-lista { margin-top: 0; padding-top: 0; }

@@ -1,6 +1,6 @@
-/* Bazex — ações sobre uma conversa, iguais no painel lateral e na conversa cheia */
+/* Dofri — ações sobre uma conversa, iguais no painel lateral e na conversa cheia */
 (function (global) {
-  const S = (global.SINETA = global.SINETA || {});
+  const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc, api, toast, confirmar, menuAcoes, montarCompositor } = S;
 
   const ERROS = {

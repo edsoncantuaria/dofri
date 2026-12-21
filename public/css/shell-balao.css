@@ -1,173 +1,7 @@
 /* ==========================================================================
    Shell do App (Sidebar Desktop + Topbar/Bottom Bar Mobile próprios)
    ========================================================================== */
-.app-shell {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  /* A sidebar é sticky (100vh): o fundo ameixa da coluna inteira vem do shell */
-  background: linear-gradient(to right, var(--campo) var(--sidebar-w), transparent var(--sidebar-w));
-}
-
-.sidebar {
-  background: var(--campo);
-  color: var(--creme);
-  padding: var(--sp-4) var(--sp-3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-5);
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  border-right: 1px solid rgba(255, 246, 232, .12);
-}
-.sidebar :focus-visible { outline: 2px solid var(--lima-bazex); outline-offset: 2px; }
-
-.marca {
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.marca-badge {
-  position: relative;
-  width: 30px;
-  height: 26px;
-  border-radius: 10px 10px 3px 10px;
-  background: var(--lima-bazex);
-  color: var(--tinta-lima);
-  font-size: 13px;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.marca-badge::after {
-  content: '';
-  position: absolute;
-  right: 3px;
-  bottom: -5px;
-  border: 4px solid transparent;
-  border-top-color: var(--lima-bazex);
-  border-right-color: var(--lima-bazex);
-}
-
-.sidebar-negocio {
-  padding: var(--sp-3);
-  background: var(--superficie-ameixa);
-  border: 1px solid var(--linha-ameixa);
-  border-radius: 14px 14px 14px 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.sidebar-negocio-nome { font-weight: 600; font-size: var(--fs-sm); color: var(--creme); }
-.sidebar-negocio-meta { font-size: var(--fs-xs); color: var(--secundaria-ameixa); }
-.sidebar .selo-demo { background: var(--campo-fundo); color: var(--lima-bazex); }
-
-.nav-lista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.nav-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 38px;
-  padding: 6px 10px;
-  position: relative;
-  border-radius: 10px 10px 4px 10px;
-  text-decoration: none;
-  color: var(--secundaria-ameixa);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  border: 0;
-  background: transparent;
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-}
-.nav-link-esq { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.nav-link:hover { background: rgba(255, 246, 232, .08); color: var(--creme); }
-.nav-link.ativo {
-  background: var(--superficie-ameixa);
-  color: var(--creme);
-  font-weight: 600;
-  box-shadow: inset 3px 0 0 var(--lima-bazex);
-}
-.nav-contador {
-  min-width: 22px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--campo-fundo);
-  color: var(--creme);
-  font-size: 0.75rem;
-  font-weight: 700;
-  display: inline-grid;
-  place-items: center;
-  font-variant-numeric: tabular-nums;
-}
-.nav-link.ativo .nav-contador {
-  background: var(--lima-bazex);
-  color: var(--tinta-lima);
-}
-
-.sidebar-rodape {
-  margin-top: auto;
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--linha-ameixa);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.modo-demo-rotulo {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--tinta-2);
-  opacity: .8;
-  padding: 0 14px 4px;
-}
-.nav-link-discreto { min-height: 40px; padding-block: 6px; font-size: var(--fs-xs); font-weight: 500; }
-.nav-link-discreto .ico { width: 16px; height: 16px; }
-
-.app-main {
-  min-width: 0;
-  padding: 20px 24px 48px;
-  max-width: 1240px;
-  width: 100%;
-  margin-inline: auto;
-}
-
-.pagina-topo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--sp-4);
-  margin-bottom: var(--sp-4);
-}
-.pagina-topo-esq { display: flex; flex-direction: column; gap: 6px; max-width: 65ch; }
-.pagina-apoio { color: var(--tinta-2); font-size: var(--fs-base); }
-.pagina-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
-
-/* Mobile header & bottom bar próprios */
-.mobile-topo { display: none; }
-.mobile-nav { display: none; }
-.mobile-sheet { display: none; }
+/* Casca do app: ver faixa.css (faixa de balcão). */
 
 /* ==========================================================================
    Balões de conversa (usados na Landing, Conversas, Conversa e Testar)
@@ -203,48 +37,21 @@
   border-radius: var(--radius-balao);
   color: var(--tinta);
 }
-.msg-cliente .balao::after {
-  content: '';
-  position: absolute;
-  left: 10px;
-  bottom: -6px;
-  border: 5px solid transparent;
-  border-top-color: var(--superficie);
-  border-left-color: var(--superficie);
-}
 .msg-bot .balao {
-  background: var(--lima-bazex);
-  color: var(--tinta-lima);
-  border: 1px solid #C2DE42;
+  background: #E4EEE7;
+  color: var(--tinta);
+  border: 1px solid #C3D7CA;
   border-radius: var(--radius-balao-dir);
   font-weight: 500;
 }
-.msg-bot .balao::after {
-  content: '';
-  position: absolute;
-  right: 10px;
-  bottom: -6px;
-  border: 5px solid transparent;
-  border-top-color: var(--lima-bazex);
-  border-right-color: var(--lima-bazex);
-}
-/* Equipe humana: ameixa escura com tinta creme, distinguindo humano de resposta automática */
+/* Equipe humana: verde-garrafa com tinta clara, distinguindo humano de resposta automática */
 .msg-humano .balao {
   background: var(--campo);
-  color: var(--creme);
+  color: var(--papel-claro);
   border: 1px solid var(--campo);
   border-radius: var(--radius-balao-dir);
 }
-.msg-humano .balao::after {
-  content: '';
-  position: absolute;
-  right: 10px;
-  bottom: -6px;
-  border: 5px solid transparent;
-  border-top-color: var(--campo);
-  border-right-color: var(--campo);
-}
-.msg-humano .balao-anexo { border-top-color: rgba(255, 246, 232, .28); }
+.msg-humano .balao-anexo { border-top-color: rgba(248, 246, 239, .28); }
 .msg-nota .balao {
   background: var(--realce);
   border: 1px solid var(--linha); border-left: 2px solid var(--aguardando);
@@ -283,7 +90,7 @@
 .chip-fonte .ico { width: 14px; height: 14px; }
 .linha-duvida { display: inline-flex; align-items: center; gap: 5px; color: var(--aguardando); font-weight: 600; }
 .linha-duvida .ico { width: 14px; height: 14px; }
-.balao-anexo { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(42, 21, 48, .3); font-size: var(--fs-xs); font-weight: 600; }
+.balao-anexo { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(11, 61, 46, .3); font-size: var(--fs-xs); font-weight: 600; }
 
 .resumo-sineta {
   background: var(--superficie);

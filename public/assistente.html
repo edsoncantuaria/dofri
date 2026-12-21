@@ -3,24 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Configurar assistente — Bazex</title>
+  <title>Configurar assistente — Dofri</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/dofri.css">
   <link rel="stylesheet" href="/css/telas/assistente.css">
   <link rel="stylesheet" href="/css/telas/conexao.css">
 </head>
 <body>
-  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <header class="faixa" id="app-faixa"></header>
   <div class="app-shell">
-    <aside class="sidebar" id="app-sidebar"></aside>
     <main class="app-main">
       <div class="pagina-topo">
         <div class="pagina-topo-esq">
           <h1>A <span data-assistente-nome>Bia</span></h1>
           <p class="pagina-apoio">Escolha o nome, o tom de voz, o horário e as regras exatas para chamar você.</p>
-        </div>
-        <div class="pagina-acoes">
-          <button type="button" class="btn btn-primario" id="btn-salvar-assistente">Salvar alterações</button>
         </div>
       </div>
 
@@ -31,7 +27,7 @@
             <div class="campo">
               <label for="ass-nome">Nome da assistente</label>
               <input id="ass-nome" class="input" type="text" required>
-              <span class="campo-ajuda">Ao salvar, o novo nome atualiza todas as telas do Bazex.</span>
+              <span class="campo-ajuda">Ao salvar, o novo nome atualiza todas as telas do Dofri.</span>
             </div>
             <div class="campo">
               <label>Foto da assistente (opcional)</label>
@@ -61,7 +57,7 @@
             </div>
           </div>
 
-          <div style="padding:var(--sp-4);background: var(--ameixa);border-radius:var(--radius-card);">
+          <div style="padding:var(--sp-4);background: var(--papel);border-radius:var(--radius-card);">
             <div style="font-size:var(--fs-xs);color: var(--tinta-2);font-weight:600;margin-bottom:8px;">Prévia ao vivo</div>
             <div class="msg msg-bot" style="max-width:100%;">
               <div class="balao" id="previa-tom-texto"></div>
@@ -158,6 +154,7 @@
     </main>
   </div>
   <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/icones.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/overlay.js"></script>
   <script src="/js/motion.js"></script>

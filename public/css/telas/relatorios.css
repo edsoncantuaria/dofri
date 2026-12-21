@@ -62,8 +62,8 @@ a.rel-resumo-item:hover strong { color: var(--acento); }
   gap: 3px;
 }
 .barra-total { text-align: center; font-size: var(--fs-xs); font-weight: 600; line-height: 1; margin-bottom: 3px; }
-.barra-seg-sineta { background: var(--aguardando); border-radius: 8px 8px 3px 3px; }
-.barra-seg-bot { background: var(--respondido); border-radius: 3px 3px 8px 3px; }
+.barra-seg-sineta { background: var(--aguardando); border-radius: 2px; }
+.barra-seg-bot { background: var(--respondido); border-radius: 2px; }
 .tabela { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
 .tabela th, .tabela td {
   padding: 12px 10px;

@@ -21,16 +21,15 @@
 .btn:active:not(:disabled) { transform: scale(.98); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
+/* CTA primário: etiqueta de preço (pílula com furo) */
 .btn-primario {
-  background: var(--campo);
-  color: var(--lima-bazex);
-  border-color: var(--campo);
-  font-weight: 600;
+  background: var(--etiqueta); color: var(--tinta-etiqueta); border-color: var(--etiqueta); border-radius: var(--radius-pill);
+  font-weight: 600; padding-inline: 18px; position: relative; overflow: visible;
 }
-.btn-primario:hover:not(:disabled) {
-  background: var(--campo-fundo);
-  border-color: var(--campo-fundo);
-}
+.btn-primario:hover:not(:disabled) { background: var(--etiqueta-hover); border-color: var(--etiqueta-hover); }
+.btn-primario:focus-visible { outline: 2px solid var(--etiqueta); outline-offset: 2px; box-shadow: 0 0 0 4px var(--campo); }
+.faixa .btn-primario:focus-visible { box-shadow: none; }
+
 
 .btn-secundario {
   background: var(--superficie);
@@ -50,11 +49,11 @@
 .btn-suave:hover:not(:disabled) { background: var(--realce); }
 
 .btn-escuro {
-  background: #1F2328;
-  color: #FFFFFF;
-  border-color: #1F2328;
+  background: var(--campo);
+  color: var(--papel-claro);
+  border-color: var(--campo);
 }
-.btn-escuro:hover:not(:disabled) { background: #000000; }
+.btn-escuro:hover:not(:disabled) { background: var(--verde-fundo); border-color: var(--verde-fundo); }
 
 .btn-claro {
   background: var(--superficie);
@@ -131,10 +130,10 @@
   border: 1px solid var(--linha);
   border-radius: var(--radius-card);
   padding: var(--sp-4);
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  box-shadow: 0 1px 2px rgba(20, 32, 27, 0.06);
 }
 .card-escuro {
-  background: var(--ameixa);
+  background: var(--papel);
   color: var(--tinta);
   border-color: var(--tinta-2);
 }
@@ -159,8 +158,8 @@
 .chip-alerta { background: var(--realce); color: var(--tinta); }
 .chip-alerta .ico, .chip-alerta .sineta-ico { color: var(--aguardando); }
 .chip-suave { background: var(--realce); color: var(--tinta); border: 1px solid var(--linha); }
-.chip-ameixa { background: var(--realce); color: var(--tinta); }
-.chip-ameixa .ico { color: var(--acento); }
+.chip-atribuida { background: var(--realce); color: var(--tinta); }
+.chip-atribuida .ico { color: var(--acento); }
 .chip-sucesso { background: var(--realce); color: var(--tinta); }
 .chip-sucesso .ico { color: var(--respondido); }
 .chip-atencao { background: var(--realce); color: var(--tinta); }
@@ -168,7 +167,7 @@
 .chip-erro { background: var(--realce); color: var(--tinta); }
 .chip-erro .ico { color: var(--falha); }
 
-.selo-demo {
+.selo-demo { white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -181,7 +180,7 @@
   background: var(--realce);
   color: var(--tinta-2);
 }
-.sidebar .selo-demo, .mobile-topo .selo-demo, .sim-topo .selo-demo, .palco-topo .selo-demo { background: var(--ameixa); color: var(--tinta-2); }
+.sidebar .selo-demo, .mobile-topo .selo-demo, .sim-topo .selo-demo, .palco-topo .selo-demo { background: var(--papel); color: var(--tinta-2); }
 
 /* Selo de frequência: o tom e o peso crescem com a contagem (1 < 2 < 3+) */
 .freq { font-weight: 600; color: var(--tinta); border: 1px solid transparent; }
@@ -225,10 +224,6 @@
   -webkit-appearance: none;
   padding-right: 44px;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235F6B7A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 16px center;
-  background-size: 16px 16px;
 }
 .select:hover { border-color: var(--tinta-2); }
 .select:disabled { opacity: .5; cursor: not-allowed; }
@@ -297,9 +292,10 @@
   -webkit-mask: var(--mascara) center / contain no-repeat; mask: var(--mascara) center / contain no-repeat;
 }
 .campo-erro::before { margin-right: 6px; }
-.chip-sucesso { --mascara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
-.chip-atencao, .chip-alerta { --mascara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E"); }
-.chip-erro, .campo-erro { --mascara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 3 20h18L12 4ZM12 10v4M12 17h.01'/%3E%3C/svg%3E"); }
+.chip-sucesso { --mascara: var(--ico-check); }
+.chip-atencao, .chip-alerta { --mascara: var(--ico-relogio); }
+.chip-erro, .campo-erro { --mascara: var(--ico-alerta); }
+.chip-neutro { background: var(--realce); color: var(--tinta-2); }
 
 /* Controles proprios (seletor, calendario, numero, foto, sugestoes, acordeao) */
 .controle-oculto{display:none!important}
@@ -307,7 +303,7 @@
 .seletor-botao{width:100%;min-height:36px;padding:6px 32px 6px 10px;position:relative;border:1px solid var(--linha-forte);border-radius:6px;background:var(--superficie);color:var(--tinta);font:inherit;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
 .seletor-seta{position:absolute;right:10px;top:50%;width:16px;height:16px;display:grid;place-items:center;transform:translateY(-50%);pointer-events:none}
 .seletor-seta svg{display:block}
-.seletor-caixa,.calendario-caixa{position:fixed;z-index:1050;max-height:min(320px,calc(100dvh - 24px));overflow:auto;padding:4px;border:1px solid var(--linha);border-radius:6px;background:var(--superficie);color:var(--tinta);box-shadow:0 4px 16px rgba(16,24,40,.12)}
+.seletor-caixa,.calendario-caixa{position:fixed;z-index:1050;max-height:min(320px,calc(100dvh - 24px));overflow:auto;padding:4px;border:1px solid var(--linha);border-radius:6px;background:var(--superficie);color:var(--tinta);box-shadow:0 4px 16px rgba(20, 32, 27,.12)}
 .seletor-opcao{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
 .seletor-opcao.ativa{background:var(--realce)}
 .seletor-opcao[aria-selected="true"]{font-weight: 600}
@@ -330,3 +326,8 @@
 .pergunta-sinal{font-size:16px;line-height:1;flex:none}
 
 .foto-acoes [hidden] { display: none !important; }
+
+/* Chevron do seletor: rotação suave (estado aberto/fechado) */
+.seletor-seta svg { transition: transform var(--dur-base) var(--ease-out); }
+.seletor-botao[aria-expanded="true"] .seletor-seta svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .seletor-seta svg { transition: none; } }

@@ -1,6 +1,6 @@
-/* Bazex — Relatórios: tudo calculado no servidor a partir dos eventos do período */
+/* Dofri — Relatórios: tudo calculado no servidor a partir dos eventos do período */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { api, esc } = S;
   const $ = id => document.getElementById(id);
   let periodo = 'hoje';
@@ -60,19 +60,21 @@
     }
   }
 
-  async function exportar() {
-    const resposta = await fetch(`/api/relatorios.csv?periodo=${periodo}`, { credentials: 'same-origin' });
-    if (!resposta.ok) { S.toast('Não foi possível gerar o CSV agora.', 'erro'); return; }
-    const url = URL.createObjectURL(await resposta.blob());
-    const link = Object.assign(document.createElement('a'), { href: url, download: `bazex-${periodo}.csv` });
-    link.click();
-    URL.revokeObjectURL(url);
-  }
+  const exportar = () => S.baixar(`/relatorios.csv?periodo=${periodo}`, `dofri-${periodo}.csv`);
+  const dados = [
+    ['Conversas (CSV)', 'conversas.csv'],
+    ['Respostas aprovadas (CSV)', 'respostas.csv'],
+    ['Lacunas (CSV)', 'lacunas.csv'],
+    ['Cobranças (CSV)', 'cobrancas.csv'],
+  ].map(([rotulo, arquivo]) => ({ rotulo, onClick: () => S.baixar(`/exportar/${arquivo}`, `dofri-${arquivo}`) }));
+  dados.push({ rotulo: 'Backup completo da conta (JSON)', onClick: () => S.baixar('/backup.json', 'dofri-backup.json') });
 
   async function iniciar() {
     await S.montarShell('relatorios');
+    S.definirCta({ id: 'btn-exportar-csv', rotulo: 'Exportar relatório', icone: 'download' });
     $('sel-periodo').addEventListener('change', e => { periodo = e.target.value; carregar(); });
     $('btn-exportar-csv').addEventListener('click', exportar);
+    S.menuAcoes($('btn-exportar-dados'), dados);
     carregar();
   }
 

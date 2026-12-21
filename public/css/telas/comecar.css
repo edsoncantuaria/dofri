@@ -1,8 +1,12 @@
 .onb-topo {
-  background: var(--ameixa);
-  color: var(--tinta);
-  padding: var(--sp-5) var(--sp-6); border-bottom: 1px solid var(--linha);
+  background: var(--campo);
+  color: var(--papel-claro);
+  padding: var(--sp-3) var(--sp-6);
 }
+.onb-topo .marca { color: inherit; }
+.onb-topo :focus-visible { outline: 2px solid var(--etiqueta); outline-offset: 3px; }
+.onb-topo-acoes { display: flex; align-items: center; gap: 10px; }
+.onb-link { color: var(--papel-claro); font-size: var(--fs-sm); font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
 .onb-topo-in {
   max-width: 860px; margin-inline: auto;
   display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4);
@@ -33,7 +37,7 @@
   background: var(--realce); color: var(--tinta);
   display: grid; place-items: center; flex-shrink: 0; font-variant-numeric: tabular-nums;
 }
-.passo-pill.ativo .passo-num { background: var(--ameixa); color: var(--tinta); }
+.passo-pill.ativo .passo-num { background: var(--papel); color: var(--tinta); }
 .passo-pill.feito .passo-num { background: var(--respondido); color: var(--tinta); }
 
 .onb-rodape {

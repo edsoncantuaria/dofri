@@ -1,10 +1,10 @@
-/* Bazex — Plano e pagamento: planos, modalidades (à vista, 2–12×, metade, parcial) e histórico de cobranças */
+/* Dofri — Plano e pagamento: planos, modalidades (à vista, 2–12×, metade, parcial) e histórico de cobranças */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { api, esc } = S;
   const $ = id => document.getElementById(id);
   const estado = { planos: [], cobrancas: [], atual: null, configurado: false, planoId: null, modo: 'avista', parcelas: 3, parcialReais: '' };
-  const STATUS = { pendente: 'Aguardando pagamento', parcial: 'Pago parcialmente', pago: 'Pago' };
+  const STATUS = { pendente: 'Aguardando pagamento', parcial: 'Pago parcialmente', pago: 'Pago', cancelada: 'Cancelada' };
   const RETORNO = {
     ok: 'Pagamento recebido pelo Mercado Pago. A confirmação chega por webhook e atualiza o histórico em instantes.',
     pendente: 'Pagamento pendente no Mercado Pago. Assim que for aprovado, o histórico é atualizado.',
@@ -132,6 +132,31 @@
     }
   }
 
+  async function cancelar(id, botao) {
+    const c = estado.cobrancas.find(x => x.id === id);
+    const temPago = c && c.pagoCentavos > 0;
+    const confirmado = await S.confirmar({
+      titulo: 'Cancelar esta cobrança?',
+      texto: temPago
+        ? `O link de pagamento deixa de valer. O que já foi pago (${brl(c.pagoCentavos)}) continua registrado e o recibo segue disponível.`
+        : 'O link de pagamento deixa de valer. Nada foi cobrado até agora, e uma nova cobrança pode ser criada quando quiser.',
+      rotulo: 'Cancelar cobrança',
+      rotuloVoltar: 'Manter cobrança',
+      perigo: true,
+    });
+    if (!confirmado) { botao.focus(); return; }
+    try {
+      await api.post(`/plano/cobrancas/${id}/cancelar`, {});
+      const d = await api.get('/plano');
+      Object.assign(estado, { cobrancas: d.cobrancas, atual: d.atual });
+      renderAtual();
+      renderHistorico();
+      S.toast('Cobrança cancelada. Os pagamentos já recebidos continuam registrados.');
+    } catch {
+      S.toast('Não foi possível cancelar agora. Atualize a página e tente de novo.', 'erro');
+    }
+  }
+
   function renderHistorico() {
     const alvo = $('historico-lista');
     if (!estado.cobrancas.length) {
@@ -142,12 +167,17 @@
       <article class="cobranca">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
           <strong>Plano ${esc(c.plano)}</strong>
-          <span class="chip ${c.status === 'pago' ? 'chip-sucesso' : 'chip-atencao'}">${STATUS[c.status] || esc(c.status)}</span>
+          <span class="chip ${c.status === 'pago' ? 'chip-sucesso' : c.status === 'cancelada' ? 'chip-neutro' : 'chip-atencao'}">${STATUS[c.status] || esc(c.status)}</span>
         </div>
         <span class="kpi-detalhe">${esc(c.data)} · ${esc(c.modalidade)}</span>
         <span class="kpi-detalhe">Pago <strong class="num">${brl(c.pagoCentavos)}</strong> de <strong class="num">${brl(c.totalCentavos)}</strong>${c.restanteCentavos > 0 ? ` · saldo <strong class="num">${brl(c.restanteCentavos)}</strong>` : ''}</span>
-        ${c.restanteCentavos > 0 && estado.configurado && c.status !== 'pendente' ? `<button type="button" class="btn btn-secundario btn-sm" data-saldo="${c.id}">Pagar saldo de ${brl(c.restanteCentavos)}</button>` : ''}
+        <div class="cobranca-acoes">
+          ${c.restanteCentavos > 0 && estado.configurado && c.status === 'parcial' ? `<button type="button" class="btn btn-secundario btn-sm" data-saldo="${c.id}">Pagar saldo de ${brl(c.restanteCentavos)}</button>` : ''}
+          ${c.pagoCentavos > 0 ? `<a class="btn btn-secundario btn-sm" href="recibo.html?id=${encodeURIComponent(c.id)}">${S.ico('recibo')}<span>Ver recibo</span></a>` : ''}
+          ${c.status === 'pendente' || c.status === 'parcial' ? `<button type="button" class="btn btn-fantasma btn-sm" data-cancelar="${c.id}">Cancelar cobrança</button>` : ''}
+        </div>
       </article>`).join('');
+    alvo.querySelectorAll('[data-cancelar]').forEach(b => b.addEventListener('click', () => cancelar(b.dataset.cancelar, b)));
     alvo.querySelectorAll('[data-saldo]').forEach(b => b.addEventListener('click', () => pagarSaldo(b.dataset.saldo, b)));
   }
 

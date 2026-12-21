@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { PLANS } from '../billing/plans';
-import { chargeInput, createCharge, listCharges, payBalance } from '../billing/service';
+import { cancelCharge, chargeInput, createCharge, getReceipt, listCharges, payBalance } from '../billing/service';
 import { isConfigured } from '../billing/mercadopago';
 import { getDb } from '../db/client';
 import { businesses } from '../db/schema';
@@ -35,4 +35,17 @@ planRoutes.post('/cobrancas/:id/saldo', async (c) => {
   const result = await payBalance(getDb(c.env.DB), c.env, c.get('user').businessId, c.req.param('id'));
   if (!result.ok) return c.json({ erro: result.error }, result.error === 'checkout_indisponivel' ? 502 : 404);
   return c.json(result);
+});
+
+planRoutes.post('/cobrancas/:id/cancelar', async (c) => {
+  const result = await cancelCharge(getDb(c.env.DB), c.get('user').businessId, c.req.param('id'));
+  if (result === 'nao_encontrada') return c.json({ erro: 'nao_encontrada' }, 404);
+  if (result !== 'cancelada') return c.json({ erro: result }, 409);
+  return c.json({ ok: true });
+});
+
+planRoutes.get('/cobrancas/:id/recibo', async (c) => {
+  const receipt = await getReceipt(getDb(c.env.DB), c.get('user').businessId, c.req.param('id'));
+  if (!receipt) return c.json({ erro: 'nao_encontrada' }, 404);
+  return c.json(receipt, 200, { 'cache-control': 'no-store' });
 });

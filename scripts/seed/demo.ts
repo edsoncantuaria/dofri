@@ -13,7 +13,7 @@ const data = demoJson as unknown as DemoData;
 /** Hora do relógio da demonstração original (10:20): as demais mensagens são relativas a ela. */
 const REFERENCE_MINUTES = 10 * 60 + 20;
 
-export const DEMO_EMAIL = 'demo@bazex.test';
+export const DEMO_EMAIL = 'demo@dofri.test';
 
 interface Ctx {
   db: AppDb;

@@ -4,7 +4,7 @@ import { getDb } from '../db/client';
 import type { AppBindings } from '../env';
 import { sessionUser } from './service';
 
-export const SESSION_COOKIE = 'sineta_session';
+export const SESSION_COOKIE = 'dofri_session';
 
 /** Exige sessão válida; coloca o usuário (e, portanto, o negócio/tenant) no contexto. */
 export const requireSession = createMiddleware<AppBindings>(async (c, next) => {

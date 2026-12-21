@@ -70,7 +70,7 @@ describe('WAHA: saída', () => {
     expect(delivery).toMatchObject({ delivery: 'enviada' });
     const [url, init] = fetchSpy.mock.calls[0] ?? [];
     expect(url).toBe('http://n8n.test/saida');
-    expect(init?.headers).toMatchObject({ 'x-sineta-secret': 'saida' });
+    expect(init?.headers).toMatchObject({ 'x-dofri-secret': 'saida' });
     expect(JSON.parse(String(init?.body))).toEqual({ chatId: '5521900000001@c.us', text: 'Oi' });
   });
 

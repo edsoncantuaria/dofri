@@ -1,6 +1,6 @@
-/* Bazex — Entrar: login, recuperação de senha e redefinição por link de uso único */
+/* Dofri — Entrar: login, recuperação de senha e redefinição por link de uso único */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { api } = S;
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
@@ -89,7 +89,6 @@
     });
   }
 
-  $('auth-logo').innerHTML = S.ico('marca');
   document.querySelectorAll('[data-aba]').forEach(b => b.addEventListener('click', () => trocarAba(b.dataset.aba)));
   ligarLogin();
   ligarRecuperar();

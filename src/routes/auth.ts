@@ -24,7 +24,8 @@ export const authRoutes = new Hono<AppBindings>();
 function startCookie(c: Parameters<typeof setCookie>[0], token: string): void {
   setCookie(c, SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: true,
+    // Secure sempre que a requisição chegou por https (produção); em http local o navegador descartaria o cookie.
+    secure: new URL(c.req.url).protocol === 'https:',
     sameSite: 'Lax',
     path: '/',
     maxAge: SESSION_TTL / 1000,

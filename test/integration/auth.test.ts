@@ -7,7 +7,7 @@ const input = { negocio: 'Pet Shop Teste', nome: 'Carla', email: 'carla@exemplo.
 let t: TestDb;
 
 beforeEach(async () => {
-  t = await createTestDb({ N8N_EMAIL_URL: 'http://n8n.local/webhook/sineta-email', N8N_OUTBOUND_SECRET: 'segredo-n8n' });
+  t = await createTestDb({ N8N_EMAIL_URL: 'http://n8n.local/webhook/dofri-email', N8N_OUTBOUND_SECRET: 'segredo-n8n' });
 });
 afterEach(async () => {
   vi.restoreAllMocks();
@@ -66,8 +66,8 @@ describe('redefinição de senha', () => {
     const enviado = capturar();
     expect(await requestReset(t.db, t.env, input.email, NOW)).toBe(true);
     const mail = enviado();
-    expect(mail.url).toBe('http://n8n.local/webhook/sineta-email');
-    expect(mail.headers['x-sineta-secret']).toBe('segredo-n8n');
+    expect(mail.url).toBe('http://n8n.local/webhook/dofri-email');
+    expect(mail.headers['x-dofri-secret']).toBe('segredo-n8n');
     expect(mail.to).toBe(input.email);
     const token = /redefinir=([\w-]+)/.exec(mail.text)?.[1] ?? '';
     expect(token.length).toBeGreaterThan(20);

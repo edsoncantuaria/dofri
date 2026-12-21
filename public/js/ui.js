@@ -1,41 +1,11 @@
-/* Bazex — ícones SVG 1.75px, plural e markdown seguro das respostas aprovadas */
+/* Dofri — ícones, plural e markdown seguro das respostas aprovadas */
 (function (global) {
-  const S = (global.SINETA = global.SINETA || {});
-  const ICONS = {
-    marca: `<svg class="ico ico-marca" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h5a3.5 3.5 0 0 1 0 7H8zM8 12h6a3.5 3.5 0 0 1 0 7H8z"/></svg>`,
-    sineta: `<svg class="ico sineta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6Z"/><path class="sineta-botao" d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>`,
-    chat: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H8l-4 3v-2Z"/></svg>`,
-    book: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H7a2 2 0 0 0-2 2V4Z"/><path d="M9 9h6M9 13h4"/></svg>`,
-    lacuna: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a7 7 0 0 1 4.5 12.35c-.8.68-1.5 1.4-1.5 2.65h-6c0-1.25-.7-1.97-1.5-2.65A7 7 0 0 1 12 4Z"/><path d="M9.5 21h5"/><path d="M12 10.5v2.5M12 15.5h.01"/></svg>`,
-    testar: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7-11-7Z"/></svg>`,
-    assistente: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 19a7 7 0 0 1 14 0"/></svg>`,
-    chart: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>`,
-    plano: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg>`,
-    estados: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>`,
-    check: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`,
-    arrow: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
-    close: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`,
-    menu: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
-    plus: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
-    download: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>`,
-    alert: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4M12 17h.01"/></svg>`,
-    lock: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`,
-    eyeoff: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c5 0 8.5 4.3 9.5 6a14 14 0 0 1-2.7 3.3M6.4 7.5A14 14 0 0 0 2.5 12C3.5 13.7 7 18 12 18c1.3 0 2.5-.3 3.6-.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>`,
-    more: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>`,
-    expand: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>`,
-    chevron: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
-    search: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>`,
-    sinetaOndas: `<svg class="ico sineta-ico sineta-ico-ondas" viewBox="-3 0 30 24" aria-hidden="true"><g class="sineta-linhas"><path d="M1.6 8.5H-.8M1.6 13H-.8"/><path d="M22.4 8.5h2.4M22.4 13h2.4"/></g><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6Z"/><path class="sineta-botao" d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>`,
-    archive: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg>`,
-    clip: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8.2 8.2a5 5 0 0 1-7.1-7.1L13 3.8a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg>`,
-    smile: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>`,
-    reply: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h9a7 7 0 0 1 7 7"/></svg>`,
-    clock: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
-    send: `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-6 18-5-7-7-5 18-6Z"/></svg>`,
-  };
-
+  const S = (global.DOFRI = global.DOFRI || {});
+  /* Ícones: só do pacote lucide-static (public/js/icones.js, produzido por scripts/build-assets.mjs). */
+  const ICONES = global.DOFRI_ICONES || {};
   function ico(nome) {
-    return ICONS[nome] || '';
+    const interior = ICONES[nome];
+    return interior ? `<svg class="ico${nome.startsWith('sineta') ? ' sineta-ico' : ''}" viewBox="0 0 24 24" aria-hidden="true">${interior}</svg>` : '';
   }
 
   /* Única função de singular/plural do app: plural(1, 'mensagem', 'mensagens') → "1 mensagem" */
@@ -111,47 +81,6 @@
   document.addEventListener('click', (ev) => { if (caixaAberta && !ev.target.closest('.seletor-caixa,.calendario-caixa') && ev.target !== caixaAberta.botao && !caixaAberta.botao.contains(ev.target)) fecharCaixa(); });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && caixaAberta) { ev.stopImmediatePropagation(); fecharCaixa(); } });
 
-  /* Chevron de estado com morph de mola (sem bundler: equivalente à mão, sem CDN).
-     Fechado/aberto seguem o aria-expanded do botão; reduced-motion troca direto. */
-  function morphChevron(botao, seta, tamanho, espessura) {
-    seta.innerHTML =
-      '<svg width="' + tamanho + '" height="' + tamanho + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + espessura + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-    const caminho = seta.querySelector('path');
-    let t = botao.getAttribute('aria-expanded') === 'true' ? 1 : 0;
-    let velocidade = 0;
-    let quadro = 0;
-    const pintar = () => {
-      caminho.setAttribute('d', 'm6 ' + (9 + 6 * t) + ' 6 ' + (6 - 12 * t) + ' 6 ' + (12 * t - 6));
-    };
-    pintar();
-    new MutationObserver(() => {
-      const alvo = botao.getAttribute('aria-expanded') === 'true' ? 1 : 0;
-      cancelAnimationFrame(quadro);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        t = alvo;
-        velocidade = 0;
-        pintar();
-        return;
-      }
-      let anterior = performance.now();
-      const passo = (agora) => {
-        const dt = Math.min(0.032, (agora - anterior) / 1000);
-        anterior = agora;
-        velocidade += (320 * (alvo - t) - 26 * velocidade) * dt;
-        t += velocidade * dt;
-        pintar();
-        if (Math.abs(alvo - t) > 0.001 || Math.abs(velocidade) > 0.01) {
-          quadro = requestAnimationFrame(passo);
-        } else {
-          t = alvo;
-          velocidade = 0;
-          pintar();
-        }
-      };
-      quadro = requestAnimationFrame(passo);
-    }).observe(botao, { attributes: true, attributeFilter: ['aria-expanded'] });
-  }
-
   let seqSeletor = 0;
   function melhorarSeletor(sel) {
     sel.dataset.controle = '1';
@@ -172,7 +101,7 @@
     botao.setAttribute('aria-controls', listId);
     if (rotulo) botao.setAttribute('aria-label', rotulo);
     botao.innerHTML = '<span class="seletor-valor"></span><span class="seletor-seta" aria-hidden="true"></span>';
-    morphChevron(botao, botao.querySelector('.seletor-seta'), 16, 2.6);
+    botao.querySelector('.seletor-seta').innerHTML = ico('chevron');
     wrap.append(botao);
     const sincronizar = () => {
       const o = sel.options[sel.selectedIndex] || sel.options[0];
@@ -251,7 +180,7 @@
     botao.setAttribute('aria-expanded', 'false');
     if (rotulo) botao.setAttribute('aria-label', rotulo);
     botao.innerHTML = '<span class="seletor-valor"></span><span class="seletor-seta" aria-hidden="true"></span>';
-    morphChevron(botao, botao.querySelector('.seletor-seta'), 16, 2.6);
+    botao.querySelector('.seletor-seta').innerHTML = ico('chevron');
     wrap.append(botao);
     const fmt = () => {
       if (!inp.value) return '—';
@@ -331,7 +260,7 @@
     const ajuda = caixaFoto.querySelector('[data-foto-ajuda]');
     if (!arquivo || !oculto || !botao) return;
     const pintar = () => {
-      if (previa) previa.innerHTML = oculto.value ? `<img src="${oculto.value}" alt="">` : '<span aria-hidden="true">◐</span>';
+      if (previa) previa.innerHTML = oculto.value ? `<img src="${oculto.value}" alt="">` : ico('assistente');
       if (remover) remover.hidden = !oculto.value;
       botao.textContent = oculto.value ? botao.dataset.trocar || botao.textContent : botao.dataset.adicionar || botao.textContent;
     };

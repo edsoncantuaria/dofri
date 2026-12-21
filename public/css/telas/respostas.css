@@ -20,7 +20,7 @@
 }
 .previa-bot {
   padding: var(--sp-4);
-  background: var(--ameixa);
+  background: var(--papel);
   border-radius: var(--radius-card);
   display: flex;
   flex-direction: column;

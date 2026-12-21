@@ -1,67 +1,43 @@
-# Bazex — diferenciação visual
+# Dofri — identidade e diferenciação
 
-## Conceito (1 frase)
+## Conceito
 
-**A página inteira é um rio de conversa sobre campo ameixa escura: balões com rabicho descem em zigue-zague assimétrico, a resposta aprovada acende em lima e as respostas rápidas são a navegação.**
+**Balcão da loja.** Uma faixa verde-garrafa de balcão no topo (marca, busca central, destinos em etiquetas), papel quente no trabalho e uma única cor de etiqueta de preço, o amarelo `#F2C230`, reservada à ação primária e ao selo. Na landing, a prova do produto é uma conversa com um campo de entrada, mensagens que assentam em fila e uma prateleira de etiquetas de preço.
 
-## Referências pesquisadas
+## Fingerprint (6 dimensões, registrado em `projeto.json`)
 
-1. **Manychat — WhatsApp** — https://manychat.com//product/whatsapp
-   - **Princípio adotado:** promessa em uma frase curta no hero, poucos trabalhos nomeados e conversa real como prova de funcionamento.
-   - **Não copiado:** visual claro de marketing social, foto com celular, selos/avaliações e copy de leads/vendas.
+| Dimensão | Dofri | Tovena | Selpa |
+|---|---|---|---|
+| Layout | hero verde + prova de conversa com campo + fila que assenta + prateleira horizontal | leque de cartões de canal | prateleira com trilho de ferramentas |
+| Tipografia | Libre Franklin + JetBrains Mono | Bricolage + Hanken + Spline Mono | Outfit |
+| Cor/campo | verde-garrafa + etiqueta amarela | ameixa + violeta + lima | azul-lagoa |
+| Forma | contêineres retos (raio 2), CTA pílula com furo, etiquetas arredondadas com furo e cordão | cartões raio 12 | etiquetas de canto cortado |
+| Navegação | faixa de balcão superior com busca central | barra superior ameixa | trilho lateral |
+| Movimento | mensagens assentando na rolagem, selo circular, faísca no CTA, dock | leque que abre | trilho |
 
-2. **Wati — Catálogo e pagamentos no WhatsApp** — https://www.wati.io/lp/whatsapp-catalog-payments/
-   - **Princípio adotado:** arco `conversa → catálogo → pedido` dentro do próprio chat, com CTA único.
-   - **Não copiado:** métricas, depoimentos, logos de clientes, checkout centralizado e grade corporativa clara.
+Diferença em ≥ 4 de 6 contra cada comparável (Tovena 5/6, Selpa 5/6); contra o Bazex anterior, 6/6.
 
-3. **respond.io — Chatbots para WhatsApp** — https://respond.io/pt/blog/best-whatsapp-chatbots
-   - **Princípio adotado:** passagem para atendimento humano com histórico/resumo sem fazer o cliente repetir tudo; lacuna sem resposta aprovada vira registro, nunca chute.
-   - **Não copiado:** formato de artigo/comparativo, inbox omnichannel, tabelas de preço e linguagem enterprise genérica.
+## Referências, uma a uma (princípio adotado, nunca copiado)
 
-## Tokens e identidade
+- **Refero Styles "Dialog":** showroom neutro com uma cor quente de etiqueta de preço como único acento de ação, display leve e grande, botões em pílula contra contêineres retos → papel neutro, amarelo só na ação primária, manchete em peso 300, CTA pílula e contêineres de raio 2.
+- **React Bits Dock, CircularText, ClickSpark:** magnificação contida dos destinos, selo circular girando devagar, faísca no clique → implementados do zero em `transform`/`opacity` (`shell.js`, `index.js`, SVG `textPath`).
+- **Scrolltide "Monsoon":** movimento que se acumula como tempo fechando → mensagens que chegam e assentam em fila na rolagem, com os itens se aproximando (seção "Como responde"). Só a ideia, sem o pago.
+- **Landingfolio, e-commerce/varejo (parcial):** prova do produto como peça central e um campo de entrada → conversa com campo no hero.
+- **Navbar Gallery, Search Bar:** busca como elemento central da barra → `#busca` no centro da faixa, que filtra Conversas e leva a ela das outras telas.
+- **CTA Gallery, Call-to-Buy:** verbo + objeto, um primário por tela → "Testar a conversa", "Nova resposta", "Salvar alterações"; a faixa só mostra o CTA contextual da tela e a landing esconde o da faixa enquanto o do hero (ou do fecho) está à vista.
 
-- **Campo dominante:** ameixa escura `#2A1530`, fundo profundo `#1E0E24`, superfície ameixa `#41244D`.
-- **Acento contido (ação / respondido):** lima `#D7F25C` com tinta `#24102B`.
-- **Tintas claras e papel:** creme `#FFF6E8`, secundária `#DECDE6`, papel do catálogo `#FFF3D6`, linha `rgba(255, 246, 232, .20)`.
-- **Tipografia local (`public/fonts/` + `public/css/fonts.css`, zero CDN):** `Familjen Grotesk` no display (`letter-spacing: -0.02em`, `line-height: 0.95`) e `Figtree` na interface/corpo.
-- **Forma-assinatura:** balão com raio assimétrico `18px 18px 18px 4px` (cliente) / `18px 18px 4px 18px` (Bazex) e rabicho triangular; chips de resposta rápida em pílula.
-- **App logado:** sidebar, barra mobile e drawer em campo ameixa `#2A1530` com texto creme, badge da marca em lima com rabicho, item ativo marcado em lima e balões de conversa assimétricos com rabicho (bot em lima, equipe humana em ameixa, cliente claro), mantendo a área de trabalho interna clara e legível.
-- **Acabamento:** `theme-color` `#2A1530`, `favicon.svg` balão ameixa/lima, `404.html` na identidade, seleção de texto em lima, scrollbar discreta e meta OG preservada.
+## Tokens
 
-## Movimento e microinterações
+Verde-garrafa `#0B3D2E` (campo), `#072A20`, `#134F3C`; etiqueta `#F2C230` (hover `#F7D55E`) com tinta `#14201B`; papel `#F8F6EF`, superfície `#FFFFFF`, traço `#DCD6C4`, tinta `#14201B`, secundário `#5A665E`. Status por forma e cor (check, relógio, sino). Peso máximo 600, números tabulares, preço e horário em mono. Raio: 2 nos contêineres, 6 nos botões secundários, pílula no CTA e nos destinos.
 
-- **Curva única:** `cubic-bezier(.22, 1, .36, 1)`, apenas `transform` e `opacity`.
-- **Respostas rápidas da demo:** ao escolher um chip (`Entrega hoje?`, `Ver catálogo`, `Falar com gente`), o indicador de digitação (3 pontos) acende brevemente e o balão lima entra com rabicho, novo texto e estado (`✓✓ Resposta aprovada`, `✓✓ Catálogo no chat`, `⇢ Atendimento humano`).
-- **Catálogo interativo:** alternar os itens de exemplo no balão-papel remonta o balão de pedido em lima em tempo real.
-- **Reveal reversível:** `IntersectionObserver` liga e desliga `.visivel` conforme a rolagem.
-- **Popover `ⓘ`:** abre/fecha no clique, fecha com `Escape` devolvendo foco ao botão e fecha ao clicar fora.
-- **Movimento reduzido:** `@media (prefers-reduced-motion: reduce)` desliga transições/animações e exibe o estado final imediatamente.
+## Navegação (justificativa)
 
-## Autoavaliação na régua C1–C14
+Comércio e conversas pedem busca e atalhos curtos, não árvore de menus. A faixa de balcão põe a busca de conversa/cliente no centro, os sete destinos reais (Conversas, Respostas, Lacunas, Testar, A assistente, Relatórios, Plano) em etiquetas e a conta num menu secundário. Conversas é lista + fio com contexto sob demanda (gaveta). No celular (390 px) vira barra inferior padrão (Conversas, Respostas, Lacunas, Mais) e a conversa abre em tela cheia com voltar. Difere de trilho/rail, barra grafite, índice, masthead, sidebar de competência, despacho e mesa ameixa.
 
-Pesos: **Design 40%** (C1, C3, C4, C5, C6, C10, C11) · **Usabilidade 30%** (C2, C8, C12, C13, C14) · **Criatividade 20%** (C1, C7) · **Conteúdo 10%** (C9).
+## Movimento
 
-| Critério | Itens (0/1/2) | Nota | Justificativa |
-|---|---:|---:|---|
-| C1 Conceito | 2/2/2 | 10,0 | A conversa é o próprio layout; balões com rabicho e campo ameixa tornam a página inconfundível. |
-| C2 Hierarquia | 2/2/2 | 10,0 | Promessa em 1 frase, CTA primário único em lima (`Testar conversa`), apoio curto por seção e detalhes sob demanda (`ⓘ` e `<details>`). |
-| C3 Tipografia | 2/2/2 | 10,0 | `Familjen Grotesk` no display (`-0,02em` / `0,95`) + `Figtree` na UI, 100% local em `.woff2`. |
-| C4 Cor | 2/2/2 | 10,0 | Campo ameixa `#2A1530` dominante e acento lima `#D7F25C` contido em ação/respondido; contraste AA+ em todos os pares. |
-| C5 Espaço/grid | 2/2/1 | 8,3 | Zigue-zague assimétrico sem grade de cards de features; apenas a lista de planos da API usa grid fluido responsivo. |
-| C6 Hero | 2/1/2 | 8,3 | Pôster ameixa/lima com rio de conversa interativo na primeira dobra; sem métrica inventada por decisão deliberada. |
-| C7 Movimento | 2/2/2 | 10,0 | Digitação → entrada do balão lima com rabicho; reveal reversível no scroll só com `transform`/`opacity`; `prefers-reduced-motion` completo. |
-| C8 Microinterações | 2/2/2 | 10,0 | Chips de resposta rápida com estado e digitação, catálogo interativo de exemplo e popover `ⓘ` acessível. |
-| C9 Produto real | 2/2/1 | 8,3 | Planos reais carregados via `/api/planos` (`#landing-planos`), FAQ real do produto, rotas `comecar.html`/`entrar.html` e shell do app logado na mesma identidade; conversa demo claramente rotulada como exemplo. |
-| C10 Consistência | 2/2 | 10,0 | Mesma família tipográfica, tokens ameixa/lima e balões 18/4 na landing, 404 e navegação do app logado. |
-| C11 Acabamento | 2/2 | 10,0 | `theme-color` ameixa, favicon balão ameixa/lima, 404 na identidade, seleção lima, scrollbar discreta e OG preservada. |
-| C12 Performance | 2/2/2 | 10,0 | HTML/CSS/JS puros na landing, zero CDN, fontes locais e sem dependência externa em runtime. |
-| C13 Mobile | 2/2/2 | 10,0 | Composição própria em 390px (manchete → CTA largura total → rio em coluna única desenhada), zero overflow horizontal. |
-| C14 Acessibilidade | 2/2/2 | 10,0 | Contraste AA+ validado, alvos ≥ 44px (inclusive `ⓘ`), foco visível lima, `aria-live`, `aria-pressed` e `prefers-reduced-motion`. |
+Curva `cubic-bezier(.22, 1, .36, 1)`, só `transform` e `opacity`, 120–200 ms no feedback e 250–450 ms nas transições. `prefers-reduced-motion`: tudo assentado e estático (testado em `e2e/landing.spec.ts`).
 
-### Cálculo final
+## Ícones e fontes
 
-- **Design (40%):** `(10,0 + 10,0 + 10,0 + 8,3 + 8,3 + 10,0 + 10,0) / 7 = 9,51` → `3,81`
-- **Usabilidade (30%):** `(10,0 + 10,0 + 10,0 + 10,0 + 10,0) / 5 = 10,00` → `3,00`
-- **Criatividade (20%):** `(10,0 + 10,0) / 2 = 10,00` → `2,00`
-- **Conteúdo (10%):** `8,30` → `0,83`
-- **Nota final:** **9,64 / 10** (acima da meta ≥ 8,8; travas C2, C7, C9 e C13 sem zero).
+Marca: ícone Store do lucide em verde-garrafa sobre etiqueta amarela com furo (`public/favicon.svg`, o mesmo desenho no app, login, README e og). Ícones de interface só do pacote `lucide-static`, gerados em `public/js/icones.js` e `public/css/icones-mascara.css` por `npm run assets`. Fontes de pacote `@fontsource-variable`, sem CDN. O chevron de estado dos seletores é o chevron do pacote com rotação; o `morphicons` não é usado.

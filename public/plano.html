@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plano e pagamento — Bazex</title>
+  <title>Plano e pagamento — Dofri</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/dofri.css">
   <link rel="stylesheet" href="/css/telas/plano.css">
 </head>
 <body>
-  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <header class="faixa" id="app-faixa"></header>
   <div class="app-shell">
-    <aside class="sidebar" id="app-sidebar"></aside>
     <main class="app-main">
       <div class="pagina-topo">
         <div class="pagina-topo-esq">
@@ -19,7 +18,7 @@
             <h1>Plano e pagamento</h1>
             <span class="chip chip-sucesso" id="chip-plano-atual" hidden></span>
           </div>
-          <p class="pagina-apoio">Escolha o plano e como pagar. O pagamento é feito no Checkout Pro do Mercado Pago; o Bazex só registra a cobrança e o saldo.</p>
+          <p class="pagina-apoio">Escolha o plano e como pagar. O pagamento é feito no Checkout Pro do Mercado Pago; o Dofri só registra a cobrança e o saldo.</p>
         </div>
 </div>
 
@@ -37,7 +36,7 @@
           </div>
 
           <!-- Detalhe dinâmico por modalidade -->
-          <div id="detalhe-modalidade" style="padding:var(--sp-4);background: var(--ameixa);border-radius:var(--radius-card);"></div>
+          <div id="detalhe-modalidade" style="padding:var(--sp-4);background: var(--papel);border-radius:var(--radius-card);"></div>
 
           <div id="aviso-config" class="aviso-config" hidden></div>
           <button type="button" class="btn btn-primario btn-lg btn-bloco" id="btn-pagar">Ir para o pagamento</button>
@@ -53,6 +52,7 @@
     </main>
   </div>
   <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/icones.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/overlay.js"></script>
   <script src="/js/motion.js"></script>

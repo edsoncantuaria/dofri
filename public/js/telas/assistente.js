@@ -1,6 +1,6 @@
-/* Bazex — A assistente: identidade, tom, horário e regras da sineta, salvos no D1 */
+/* Dofri — A assistente: identidade, tom, horário e regras da sineta, salvos no D1 */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { api } = S;
   const $ = id => document.getElementById(id);
   const PREVIA = {
@@ -69,7 +69,7 @@
     const form = $('form-assistente');
     if (!form.reportValidity()) return;
     const botao = $('btn-salvar-assistente');
-    botao.disabled = true;
+    if (botao) botao.disabled = true;
     try {
       await api.put('/assistente', coletar(base));
       await api.put('/negocio', { nome: $('ass-negocio').value, cidade });
@@ -79,7 +79,8 @@
     } catch {
       S.toast('Não foi possível salvar. Confira os campos e tente de novo.', 'erro');
     } finally {
-      botao.disabled = false;
+      const atual = $('btn-salvar-assistente');
+      if (atual) atual.disabled = false;
     }
   }
 
@@ -88,7 +89,7 @@
     const cfg = await api.get('/assistente');
     preencher(cfg, sessao.negocio);
     document.querySelectorAll('[data-tom]').forEach(b => b.addEventListener('click', () => definirTom(b.dataset.tom)));
-    $('btn-salvar-assistente').addEventListener('click', () => salvar(cfg, sessao.negocio.cidade));
+    S.definirCta({ id: 'btn-salvar-assistente', rotulo: 'Salvar alterações', icone: 'check', aoClicar: () => salvar(cfg, sessao.negocio.cidade) });
     $('form-assistente').addEventListener('submit', e => e.preventDefault());
     await S.montarConexaoWhatsapp($('conexao-whatsapp'));
   }

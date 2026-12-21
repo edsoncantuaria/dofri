@@ -1,6 +1,6 @@
-/* Bazex — blocos de conversa compartilhados (balões, status, resumo para a equipe) */
+/* Dofri — blocos de conversa compartilhados (balões, status, resumo para a equipe) */
 (function (global) {
-  const S = (global.SINETA = global.SINETA || {});
+  const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc } = S;
   /* ---------- Blocos compartilhados de conversa ---------- */
   const SLA_MIN = 10; // espera acima disso vira âmbar (e pulsa no cartão de maior espera)
@@ -10,7 +10,7 @@
     const t = troca ? ' troca-estado' : '';
     if (c.status === 'sineta') return `<span class="chip chip-alerta badge-sineta${t}" data-status-badge>${ico('sinetaOndas')}<span>${curto ? 'Aguardando' : `Aguardando · há ${c.esperaMin} min`}</span></span>`;
     if (c.status === 'bot') return `<span class="chip${t}" data-status-badge>Com a ${esc(bot)}</span>`;
-    if (c.status === 'comigo') return `<span class="chip chip-ameixa${t}" data-status-badge>Atribuída · ${esc(c.atendente || 'Equipe')}</span>`;
+    if (c.status === 'comigo') return `<span class="chip chip-atribuida${t}" data-status-badge>Atribuída · ${esc(c.atendente || 'Equipe')}</span>`;
     return `<span class="chip chip-sucesso${t}" data-status-badge>Resolvida</span>`;
   }
 

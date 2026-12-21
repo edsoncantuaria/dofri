@@ -1,6 +1,6 @@
-/* Bazex — toast, modal próprio (alertdialog) e popover ⓘ acessível */
+/* Dofri — toast, modal próprio (alertdialog) e popover ⓘ acessível */
 (function (global) {
-  const S = (global.SINETA = global.SINETA || {});
+  const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc } = S;
   /* Toast não-intrusivo */
   function toast(mensagem, tipo) {
@@ -82,13 +82,13 @@
 
 
   /* Confirmação no modal do produto (nunca confirm() nativo). Resolve true só ao confirmar. */
-  function confirmar({ titulo, texto, rotulo, perigo = false }) {
+  function confirmar({ titulo, texto, rotulo, perigo = false, rotuloVoltar = 'Cancelar' }) {
     return new Promise(resolver => {
       const fundo = abrirModal({
         titulo,
         alerta: true,
         corpoHtml: `<p style="font-size:var(--fs-sm);color: var(--tinta-2);">${esc(texto)}</p>`,
-        acoesHtml: `<button type="button" class="btn ${perigo ? 'btn-perigo' : 'btn-escuro'} btn-sm" data-confirmar>${esc(rotulo)}</button><button type="button" class="btn btn-secundario btn-sm" data-modal-fechar>Cancelar</button>`,
+        acoesHtml: `<button type="button" class="btn ${perigo ? 'btn-perigo' : 'btn-escuro'} btn-sm" data-confirmar>${esc(rotulo)}</button><button type="button" class="btn btn-secundario btn-sm" data-modal-fechar>${esc(rotuloVoltar)}</button>`,
       });
       let decidido = false;
       fundo.querySelector('[data-confirmar]').addEventListener('click', () => { decidido = true; fecharModal(); resolver(true); });

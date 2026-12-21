@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conversas — Bazex</title>
+  <title>Conversas — Dofri</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/dofri.css">
   <link rel="stylesheet" href="/css/telas/conversas.css">
 </head>
 <body>
-  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <header class="faixa" id="app-faixa"></header>
   <div class="app-shell">
-    <aside class="sidebar" id="app-sidebar"></aside>
     <main class="app-main">
       <div class="pagina-topo" style="margin-bottom:var(--sp-4);">
         <div class="pagina-topo-esq">
@@ -42,18 +41,9 @@
         <a class="chip linha-resumo-badge" href="lacunas.html"><span class="num" id="kpi-lacunas">0</span> <span id="kpi-lacunas-rot">lacunas abertas</span> <span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="fila-controles">
-        <div class="busca-conversas" id="busca-wrap">
-          <span class="ico-wrap" id="busca-ico"></span>
-          <label for="busca" class="sr-only">Buscar conversa por nome, telefone ou pet</label>
-          <input id="busca" class="input" type="search" placeholder="Buscar por nome, telefone ou pet" autocomplete="off" maxlength="80">
-        </div>
-        <button type="button" class="btn btn-secundario btn-icone btn-busca-icone" id="btn-busca" aria-expanded="false" aria-controls="busca-wrap" aria-label="Buscar conversa"></button>
-        <button type="button" class="btn-resolvidas" id="btn-resolvidas" aria-pressed="false">Resolvidas <span class="num" id="num-resolvidas">0</span></button>
-      </div>
-
       <div class="filtros-linha">
         <div class="filtros-bar" id="filtros-bar" role="tablist" aria-label="Filtrar a fila ativa"></div>
+        <button type="button" class="btn-resolvidas" id="btn-resolvidas" aria-pressed="false">Resolvidas <span class="num" id="num-resolvidas">0</span></button>
       </div>
 
       <section class="conv-lista" id="conv-lista" aria-label="Lista de conversas"></section>
@@ -63,6 +53,7 @@
     </main>
   </div>
   <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/icones.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/overlay.js"></script>
   <script src="/js/motion.js"></script>

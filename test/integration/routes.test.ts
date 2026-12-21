@@ -33,7 +33,7 @@ describe('autenticação nas rotas', () => {
     for (const path of ['/api/sessao', '/api/conversas', '/api/respostas', '/api/relatorios', '/api/plano']) {
       expect((await call(path)).status).toBe(401);
     }
-    const res = await call('/api/auth/registrar', json({ negocio: 'Loja', nome: 'Dono', email: 'a@b.test', senha: 'senha-segura-1' }));
+    const res = await app.request('https://localhost:8789/api/auth/registrar', json({ negocio: 'Loja', nome: 'Dono', email: 'a@b.test', senha: 'senha-segura-1' }), t.env);
     const cookie = res.headers.get('set-cookie') ?? '';
     expect(cookie).toMatch(/HttpOnly/i);
     expect(cookie).toMatch(/Secure/i);

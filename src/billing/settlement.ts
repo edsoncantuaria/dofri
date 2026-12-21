@@ -17,9 +17,10 @@ async function settle(db: AppDb, chargeId: string): Promise<void> {
     .where(and(eq(payments.chargeId, chargeId), eq(payments.status, 'approved')))
     .get();
   const paid = sum?.total ?? 0;
-  const status = paid >= charge.totalCents ? 'pago' : paid > 0 ? 'parcial' : 'pendente';
+  // Cobrança cancelada continua cancelada: um pagamento tardio entra no total pago, mas não a reabre.
+  const status = charge.status === 'cancelada' ? 'cancelada' : paid >= charge.totalCents ? 'pago' : paid > 0 ? 'parcial' : 'pendente';
   await db.update(charges).set({ paidCents: paid, status }).where(eq(charges.id, chargeId));
-  const planStatus = status === 'pago' ? 'ativo' : status === 'parcial' ? 'saldo_pendente' : 'sem_plano';
+  const planStatus = paid >= charge.totalCents ? 'ativo' : paid > 0 ? 'saldo_pendente' : 'sem_plano';
   await db
     .update(businesses)
     .set({ planId: paid > 0 ? charge.planId : null, planStatus })

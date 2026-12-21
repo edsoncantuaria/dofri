@@ -1,6 +1,6 @@
-/* Bazex — Testar a assistente: chat de teste real, passa pelo mesmo motor do WhatsApp e não envia nada */
+/* Dofri — Testar a assistente: chat de teste real, passa pelo mesmo motor do WhatsApp e não envia nada */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { esc, api } = S;
   const $ = id => document.getElementById(id);
   const boxMsgs = $('sim-mensagens');

@@ -1,6 +1,6 @@
-/* Bazex — Status do sistema: estado real das integrações deste ambiente */
+/* Dofri — Status do sistema: estado real das integrações deste ambiente */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { api, esc } = S;
   const $ = id => document.getElementById(id);
 

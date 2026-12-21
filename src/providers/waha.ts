@@ -84,7 +84,7 @@ async function viaN8n(
   try {
     const response = await fetch(env.N8N_OUTBOUND_URL, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-sineta-secret': env.N8N_OUTBOUND_SECRET ?? '' },
+      headers: { 'content-type': 'application/json', 'x-dofri-secret': env.N8N_OUTBOUND_SECRET ?? '' },
       body: JSON.stringify({ chatId: wahaChatId(to), text }),
       signal: AbortSignal.timeout(8_000),
     });

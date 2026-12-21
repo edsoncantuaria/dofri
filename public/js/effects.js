@@ -1,6 +1,6 @@
-/* Bazex — efeitos de página: scroll reversível, filtros rolando, fade de rolagem */
+/* Dofri — efeitos de página: scroll reversível, filtros rolando, fade de rolagem */
 (function (global) {
-  const S = (global.SINETA = global.SINETA || {});
+  const S = (global.DOFRI = global.DOFRI || {});
   /* Scroll reversível (landing) */
   function initScrollReversivel() {
     const els = document.querySelectorAll('.revelar');

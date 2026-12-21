@@ -93,18 +93,18 @@ test.describe('preview do split view em 1440px', () => {
     expect(topo.padding).toBeGreaterThanOrEqual(24);
   });
 
-  test('sidebar cobre a coluna inteira em página longa', async ({ page }) => {
+  test('faixa de balcão fica fixa no topo e a página longa rola por baixo dela', async ({ page }) => {
     await entrarDemo(page);
     await page.goto('/relatorios.html');
     await page.waitForLoadState('networkidle');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const r = await page.evaluate(() => {
-      const shell = document.querySelector('.app-shell')!;
-      const x = 10;
-      const y = document.documentElement.scrollHeight - 5;
-      const cor = getComputedStyle(shell).backgroundImage;
-      return { alturaPagina: document.documentElement.scrollHeight, viewport: window.innerHeight, cor, y, x, alturaShell: shell.getBoundingClientRect().height };
+      const faixa = document.querySelector('.faixa')!.getBoundingClientRect();
+      return { topo: faixa.top, largura: faixa.width, viewport: window.innerWidth, rolou: window.scrollY, fundo: getComputedStyle(document.querySelector('.faixa')!).backgroundColor };
     });
-    expect(r.cor).toContain('linear-gradient');
-    expect(r.alturaShell).toBeGreaterThanOrEqual(r.alturaPagina - 1);
+    expect(r.rolou, 'a página precisa ser longa o bastante para rolar').toBeGreaterThan(0);
+    expect(r.topo).toBe(0);
+    expect(r.largura).toBe(r.viewport);
+    expect(r.fundo).toBe('rgb(11, 61, 46)');
   });
 });

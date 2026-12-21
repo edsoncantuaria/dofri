@@ -3,21 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Começar em 4 passos — Bazex</title>
+  <title>Começar em 4 passos — Dofri</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/dofri.css">
   <link rel="stylesheet" href="/css/telas/comecar.css">
   <link rel="stylesheet" href="/css/telas/conexao.css">
 </head>
 <body>
-  <header class="onb-topo tema-escuro">
+  <header class="onb-topo">
     <div class="onb-topo-in">
-      <a class="marca" href="index.html">
-        <span class="marca-badge" id="onb-logo"></span>
-        <span>Bazex</span>
-      </a>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <a class="btn btn-secundario btn-sm" id="link-painel" href="conversas.html" hidden style="background:transparent;color: var(--tinta);border-color:rgba(255,255,255,0.35);">Ir para o painel</a>
+      <a class="marca" href="index.html" aria-label="Dofri — página inicial"><img class="marca-img" src="/favicon.svg" alt="" width="30" height="30"><span>Dofri</span></a>
+      <div class="onb-topo-acoes">
+        <a class="onb-link" id="link-painel" href="conversas.html" hidden>Ir para o painel</a>
       </div>
     </div>
   </header>
@@ -32,7 +30,7 @@
 
     <section class="card" id="step-1">
       <h1 style="margin-bottom:6px;">Crie sua conta e conte sobre o negócio</h1>
-      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Em 4 passos a assistente está pronta para testar. Trocar o nome dela atualiza todas as telas do Bazex.</p>
+      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Em 4 passos a assistente está pronta para testar. Trocar o nome dela atualiza todas as telas do Dofri.</p>
       <div id="bloco-conta">
         <div class="grid-2" style="margin-bottom:var(--sp-4);">
           <div class="campo">
@@ -72,7 +70,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
         <h1>Conecte o número do WhatsApp</h1>
       </div>
-      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Escolha como o Bazex fala com o WhatsApp. Dá para trocar depois em “A assistente”.</p>
+      <p class="pagina-apoio" style="margin-bottom:var(--sp-6);">Escolha como o Dofri fala com o WhatsApp. Dá para trocar depois em “A assistente”.</p>
       <div class="conexao" id="conexao-whatsapp" aria-live="polite"></div>
       <div class="onb-rodape">
         <button type="button" class="btn btn-secundario" data-proximo="1">Voltar</button>
@@ -131,7 +129,7 @@
         </div>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:12px;padding:var(--sp-4);background: var(--ameixa);border-radius:var(--radius-card);">
+      <div style="display:flex;flex-direction:column;gap:12px;padding:var(--sp-4);background: var(--papel);border-radius:var(--radius-card);">
         <label class="switch">
           <input type="checkbox" id="regra-reclamacao" checked>
           <span class="switch-trilha"></span>
@@ -146,6 +144,7 @@
       </div>
     </section>
   </main>
+  <script src="/js/icones.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/overlay.js"></script>
   <script src="/js/motion.js"></script>

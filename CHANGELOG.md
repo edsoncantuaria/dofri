@@ -1,13 +1,29 @@
 # Changelog
 
+## 1.3.0
+
+### Alterado
+- O produto passa a se chamar **Dofri** (antes Bazex, e antes Sineta): marca, ícone, telas, landing, README, e-mails, cobranças e nomes de arquivos exportados.
+- Nova identidade "balcão da loja": faixa verde-garrafa no topo com busca central e destinos em etiquetas, papel quente no trabalho, etiqueta amarela só na ação primária. Libre Franklin e JetBrains Mono locais; ícones do lucide.
+- Landing nova (prova de conversa com campo de entrada, fila que assenta na rolagem, prateleira de etiquetas, lacuna virando resposta, chamado com resumo, planos da API).
+- Renomeados: Worker e banco (`dofri`, `dofri-db`), cookie (`dofri_session`), cabeçalho (`x-dofri-secret`), variáveis do docker (`DOFRI_URL`, `DOFRI_BUSINESS_ID`), fluxos do n8n (`dofri-outbound`, `dofri-email`). **Exige ação em instalações existentes**: recriar/renomear o banco D1, redefinir o cabeçalho no n8n e entrar de novo (a sessão antiga tinha outro nome de cookie).
+- Cookie de sessão `Secure` apenas em https.
+
+### Adicionado
+- Exportações em CSV de conversas, respostas, lacunas e cobranças e backup JSON da conta.
+- Cancelamento de cobrança aberta e recibo de pagamento.
+- Guarda do seed de demonstração em produção.
+
+## 1.2.0
+
 ## 1.2.0
 
 ### Alterado
-- O produto passa a se chamar **Bazex**: marca, ícone, telas, e-mails, cobranças, CSV (`bazex-<período>.csv`, coluna `sinetas` agora `chamados`) e documentação.
+- O produto passa a se chamar **Dofri**: marca, ícone, telas, e-mails, cobranças, CSV (`dofri-<período>.csv`, coluna `sinetas` agora `chamados`) e documentação.
 - A "sineta" vira chamado: o estado da fila é "Aguardando" e a assistente avisa que chamou a equipe.
 - Fundo ameixa em todas as telas, forma de balão (raio 16/4) e estados em três cores com ícone e rótulo: respondido (lima), aguardando (lilás) e falha (coral).
 - Landing voltada ao comércio do bairro (lojinha, salão, pet shop, lanchonete).
-- Identificadores internos (`sineta-db`, Worker, `SINETA_*`, fluxos do n8n, cabeçalho e cookie) não mudam: atualizar não pede migração.
+- Identificadores internos (`dofri-db`, Worker, `SINETA_*`, fluxos do n8n, cabeçalho e cookie) não mudam: atualizar não pede migração.
 
 ### Corrigido
 - No celular, o degradê da barra inferior não cobre mais as páginas que não têm a barra.
@@ -15,8 +31,8 @@
 ## 1.1.0
 
 ### Alterado (exige ação em instalações existentes)
-- Webhook do WAHA autenticado por HMAC-SHA512 (`X-Webhook-Hmac`), chamado direto pelo WAHA. `INBOUND_SECRET` e o header `x-sineta-secret` na entrada deixaram de existir: defina `WAHA_WEBHOOK_HMAC_KEY`.
-- O fluxo `n8n/sineta-inbound.json` foi removido: a resposta da assistente agora sai pelo fluxo `sineta-outbound`. Desative o fluxo antigo e reimporte o de saída.
+- Webhook do WAHA autenticado por HMAC-SHA512 (`X-Webhook-Hmac`), chamado direto pelo WAHA. `INBOUND_SECRET` e o header `x-dofri-secret` na entrada deixaram de existir: defina `WAHA_WEBHOOK_HMAC_KEY`.
+- O fluxo `n8n/sineta-inbound.json` foi removido: a resposta da assistente agora sai pelo fluxo `dofri-outbound`. Desative o fluxo antigo e reimporte o de saída.
 - `APP_URL` vem vazia no `wrangler.toml` e o `database_id` vem comentado: preencha antes do deploy.
 - `AI_STUB` removido do código de produção.
 - O checkout exige também `MERCADOPAGO_WEBHOOK_SECRET`.

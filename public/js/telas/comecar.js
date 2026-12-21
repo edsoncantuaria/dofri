@@ -1,6 +1,6 @@
-/* Bazex — Começar: cadastro e onboarding em 4 passos, tudo salvo no D1 */
+/* Dofri — Começar: cadastro e onboarding em 4 passos, tudo salvo no D1 */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { api } = S;
   const $ = id => document.getElementById(id);
   const estado = { passo: 1, maximo: 1, logado: false, cidade: '', importou: false };
@@ -134,7 +134,6 @@
   }
 
   async function iniciar() {
-    $('onb-logo').innerHTML = S.ico('marca');
     await carregarConta();
     document.querySelectorAll('[data-proximo]').forEach(b => b.addEventListener('click', () => ir(Number(b.dataset.proximo))));
     document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => ir(Number(b.dataset.step))));

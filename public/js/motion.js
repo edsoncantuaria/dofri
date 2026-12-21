@@ -1,6 +1,6 @@
-/* Bazex — movimento: só transform/opacity, respeitando prefers-reduced-motion */
+/* Dofri — movimento: só transform/opacity, respeitando prefers-reduced-motion */
 (function (global) {
-  const S = (global.SINETA = global.SINETA || {});
+  const S = (global.DOFRI = global.DOFRI || {});
   const { esc } = S;
   const EASE = 'cubic-bezier(.2,.8,.2,1)';
   function reduzMovimento() {

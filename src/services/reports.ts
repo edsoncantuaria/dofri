@@ -1,6 +1,7 @@
 import { and, eq, gte, sql } from 'drizzle-orm';
 import type { AppDb } from '../db/client';
 import { answers, conversations, events, gaps } from '../db/schema';
+import { toCsv } from '../lib/csv';
 import { DAY, formatDay, formatWeekday, startOfLocalDay } from '../lib/time';
 import { periodLabel, periodSince, type Period } from './period';
 
@@ -103,13 +104,11 @@ export async function buildReport(db: AppDb, businessId: string, period: Period,
   };
 }
 
-const csvCell = (value: string | number): string => `"${String(value).replaceAll('"', '""')}"`;
-
 export function reportCsv(report: Report): string {
   const lines = [
     ['dia', 'semana', 'resolvidas_pela_assistente', 'chamados', 'total'],
     ...report.diario.map((d) => [d.dia, d.semana, d.bot, d.sineta, d.total]),
   ];
-  return `${lines.map((l) => l.map(csvCell).join(',')).join('\n')}\n`;
+  return toCsv(lines);
 }
 

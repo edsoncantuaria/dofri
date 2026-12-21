@@ -1,17 +1,28 @@
 {
-  "name": "Bazex — bot de WhatsApp para o comércio do bairro",
-  "short_name": "Bazex",
+  "name": "Dofri — bot de WhatsApp para o comércio do bairro",
+  "short_name": "Dofri",
   "description": "Responde preço, horário e catálogo no WhatsApp e chama o dono quando precisa.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#2A1530",
-  "theme_color": "#2A1530",
+  "background_color": "#0B3D2E",
+  "theme_color": "#0B3D2E",
   "lang": "pt-BR",
   "icons": [
     {
       "src": "./favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }

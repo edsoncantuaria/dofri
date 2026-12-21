@@ -1,6 +1,6 @@
-/* Bazex — compositor único (split view e conversa cheia): abas Resposta/Nota interna, "/" e emoji */
+/* Dofri — compositor único (split view e conversa cheia): abas Resposta/Nota interna, "/" e emoji */
 (function (global) {
-  const S = (global.SINETA = global.SINETA || {});
+  const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc, mdPlano, toast } = S;
   const EMOJIS = ['🙂', '👍', '🙏', '🐶', '🐱', '🐾', '🛁', '✂️', '📅', '✅', '❤️', '😊'];
   const INFO_JANELA = 'O WhatsApp só permite texto livre até 24 horas depois da última mensagem do cliente. Depois disso, só um modelo de mensagem aprovado pode ser enviado para reabrir a conversa.';

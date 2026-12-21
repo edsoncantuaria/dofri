@@ -14,7 +14,7 @@ export function mailTransport(env: Env): MailTransport | null {
 async function sendViaN8n(env: Env, url: string, mail: Mail): Promise<void> {
   const response = await fetch(url, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-sineta-secret': env.N8N_OUTBOUND_SECRET ?? '' },
+    headers: { 'content-type': 'application/json', 'x-dofri-secret': env.N8N_OUTBOUND_SECRET ?? '' },
     body: JSON.stringify(mail),
     signal: AbortSignal.timeout(8_000),
   });

@@ -1,6 +1,6 @@
-/* Bazex — conversa cheia: histórico, ações, compositor único e coluna de detalhes */
+/* Dofri — conversa cheia: histórico, ações, compositor único e coluna de detalhes */
 (function () {
-  const S = window.SINETA;
+  const S = window.DOFRI;
   const { esc, api } = S;
   const A = S.conversaAcoes;
   const id = new URLSearchParams(location.search).get('id');

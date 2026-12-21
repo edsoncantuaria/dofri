@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recibo — Dofri</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/dofri.css">
+  <link rel="stylesheet" href="/css/telas/recibo.css">
+</head>
+<body>
+  <header class="faixa" id="app-faixa"></header>
+  <div class="app-shell">
+    <main class="app-main">
+      <a class="recibo-voltar" href="plano.html"><span id="ico-voltar"></span>Plano e pagamento</a>
+      <article class="recibo" aria-labelledby="recibo-titulo">
+        <header class="recibo-topo">
+          <div>
+            <p class="recibo-eyebrow">Recibo de pagamento</p>
+            <h1 id="recibo-titulo">Recibo do plano <span id="r-plano">—</span></h1>
+          </div>
+          <button type="button" class="btn btn-secundario" id="btn-imprimir">Imprimir recibo</button>
+        </header>
+        <p class="recibo-erro" id="recibo-erro" role="alert" hidden></p>
+        <dl class="recibo-dados" id="recibo-dados" hidden>
+          <div><dt>Negócio</dt><dd id="r-negocio"></dd></div>
+          <div><dt>Cobrança</dt><dd class="mono" id="r-id"></dd></div>
+          <div><dt>Modalidade</dt><dd id="r-modalidade"></dd></div>
+          <div><dt>Criada em</dt><dd id="r-data"></dd></div>
+          <div><dt>Situação</dt><dd id="r-status"></dd></div>
+        </dl>
+        <table class="recibo-tabela" id="recibo-tabela" hidden>
+          <caption>Pagamentos aprovados</caption>
+          <thead><tr><th scope="col">Data</th><th scope="col">Referência do provedor</th><th scope="col" class="num">Valor</th></tr></thead>
+          <tbody id="r-pagamentos"></tbody>
+          <tfoot id="r-totais"></tfoot>
+        </table>
+        <p class="recibo-nota" id="recibo-nota" hidden>Comprovante gerado pelo Dofri com os pagamentos aprovados pelo Mercado Pago. Não substitui nota fiscal.</p>
+      </article>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/icones.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/overlay.js"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/compositor.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/telas/recibo.js"></script>
+</body>
+</html>

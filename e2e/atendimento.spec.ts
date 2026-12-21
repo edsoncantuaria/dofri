@@ -130,7 +130,9 @@ test('assistente: salvar muda o nome em todas as telas', async ({ page }) => {
   await page.goto('/assistente.html');
   await page.fill('#ass-nome', 'Mimi');
   await page.click('#btn-salvar-assistente');
-  await expect(page.locator('.sidebar')).toContainText('Mimi ativa');
+  await expect(page.locator('#faixa-destinos')).toContainText('A Mimi');
+  await page.getByRole('button', { name: /^Conta de/ }).click();
+  await expect(page.locator('#conta-menu')).toContainText('Mimi ativa');
   await page.reload();
   await expect(page.locator('#ass-nome')).toHaveValue('Mimi');
   await expect(page.locator('h1')).toContainText('Mimi');
@@ -141,6 +143,6 @@ test('relatórios contam as conversas do período e exportam CSV', async ({ page
   await expect(page.locator('#rel-total')).toHaveText(/^[1-9]\d*$/);
   const download = page.waitForEvent('download');
   await page.click('#btn-exportar-csv');
-  expect((await download).suggestedFilename()).toBe('bazex-hoje.csv');
+  expect((await download).suggestedFilename()).toBe('dofri-hoje.csv');
 });
 

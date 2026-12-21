@@ -8,49 +8,10 @@
 }
 
 @media (max-width: 860px) {
-  .app-shell {
-    grid-template-columns: 1fr;
-    background: none;
-  }
-  .sidebar { display: none; }
-
-  .mobile-topo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--sp-3);
-    background: var(--campo);
-    color: var(--creme);
-    border-bottom: 1px solid rgba(255, 246, 232, .12);
-    padding: 12px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 600;
-  }
-  .mobile-topo :focus-visible { outline: 2px solid var(--lima-bazex); outline-offset: 2px; }
-  .mobile-topo .selo-demo { background: var(--campo-fundo); color: var(--lima-bazex); }
-  .mobile-topo-dir { display: flex; align-items: center; gap: 8px; }
-  .btn-menu-mobile {
-    min-height: 44px;
-    min-width: 44px;
-    padding: 6px 12px;
-    border-radius: 10px 10px 4px 10px;
-    border: 1px solid rgba(255, 246, 232, 0.28);
-    background: var(--superficie-ameixa);
-    color: var(--creme);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-
-  /* Barra inferior em campo ameixa com acento lima */
+  /* Barra inferior em campo verde-garrafa com acento de etiqueta */
   .mobile-nav {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 4px;
     position: fixed;
     left: 0;
@@ -58,16 +19,17 @@
     bottom: 0;
     z-index: 700;
     background: var(--campo);
-    border-top: 1px solid rgba(255, 246, 232, .16);
+    border-top: 1px solid rgba(248, 246, 239, .16);
     padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
-    box-shadow: 0 -4px 16px rgba(30, 14, 36, .28);
+    box-shadow: 0 -4px 16px rgba(7, 42, 32, .28);
   }
-  .mobile-nav :focus-visible { outline: 2px solid var(--lima-bazex); outline-offset: 2px; }
-  .mobile-nav a {
+  .mobile-nav :focus-visible { outline: 2px solid var(--etiqueta); outline-offset: 2px; }
+  .mobile-nav :is(a, button) {
+    border: 0; background: transparent; font-family: inherit; cursor: pointer;
     min-height: 52px;
-    border-radius: 10px 10px 4px 10px;
+    border-radius: var(--radius-pill);
     text-decoration: none;
-    color: var(--secundaria-ameixa);
+    color: var(--verde-claro);
     font-size: 0.75rem;
     font-weight: 600;
     display: flex;
@@ -81,14 +43,14 @@
   body:has(.mobile-nav)::after {
     content: ''; position: fixed; left: 0; right: 0; bottom: 0; z-index: 699; pointer-events: none;
     height: calc(var(--nav-h) + 36px + env(safe-area-inset-bottom));
-    background: linear-gradient(to top, var(--ameixa) 58%, transparent);
+    background: linear-gradient(to top, var(--papel) 58%, transparent);
   }
-  .mobile-nav a { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
-  .mobile-nav a:active { transform: scale(.96); }
-  .mobile-nav a.ativo {
-    color: var(--lima-bazex);
-    background: var(--superficie-ameixa);
-    box-shadow: inset 0 2px 0 var(--lima-bazex);
+  .mobile-nav :is(a, button) { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .mobile-nav :is(a, button):active { transform: scale(.96); }
+  .mobile-nav :is(a, button).ativo {
+    color: var(--papel-claro);
+    background: var(--verde-2);
+    box-shadow: inset 0 2px 0 var(--papel-claro);
   }
   .mobile-nav .m-badge {
     position: absolute;
@@ -98,16 +60,16 @@
     height: 18px;
     padding: 0 5px;
     border-radius: 999px;
-    background: var(--superficie-ameixa);
-    color: var(--creme);
+    background: var(--verde-2);
+    color: var(--papel-claro);
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: 600;
     display: grid;
     place-items: center;
   }
-  .mobile-nav a.ativo .m-badge {
-    background: var(--lima-bazex);
-    color: var(--tinta-lima);
+  .mobile-nav :is(a, button).ativo .m-badge {
+    background: var(--papel-claro);
+    color: var(--campo);
   }
 
   .mobile-sheet {
@@ -115,7 +77,7 @@
     position: fixed;
     inset: 0;
     z-index: 850;
-    background: rgba(30, 14, 36, .62);
+    background: rgba(7, 42, 32, .62);
   }
   .mobile-sheet[hidden] { display: none; }
   .mobile-sheet-painel {
@@ -124,17 +86,16 @@
     right: 12px;
     bottom: 84px;
     background: var(--campo);
-    color: var(--creme);
-    border-radius: 18px 18px 4px 18px;
+    color: var(--papel-claro);
+    border-radius: var(--radius-card);
     padding: var(--sp-5);
     display: flex;
     flex-direction: column;
     gap: var(--sp-2);
-    border: 1px solid var(--linha-ameixa);
+    border: 1px solid var(--linha-verde);
   }
-  .mobile-sheet-painel :focus-visible { outline: 2px solid var(--lima-bazex); outline-offset: 2px; }
+  .mobile-sheet-painel :focus-visible { outline: 2px solid var(--etiqueta); outline-offset: 2px; }
 
-  .app-main { padding: var(--sp-5) var(--sp-4) calc(var(--nav-h) + var(--sp-16) + env(safe-area-inset-bottom)); }
   .resumo-dia-toggle {
     color: var(--tinta);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;

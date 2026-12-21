@@ -1,0 +1,23 @@
+.recibo-voltar { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--tinta-2); text-decoration: none; font-size: var(--fs-sm); }
+.recibo-voltar:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
+.recibo { max-width: 760px; background: var(--superficie); border: 1px solid var(--linha); border-top: 3px solid var(--campo); border-radius: var(--radius-card); padding: var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-6); }
+.recibo-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+.recibo-eyebrow { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 6px; }
+.recibo h1 { font-size: var(--fs-3xl); font-weight: 600; letter-spacing: -0.02em; }
+.recibo-dados { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-6); }
+.recibo-dados dt { font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-2); }
+.recibo-dados dd { margin: 2px 0 0; font-size: var(--fs-md); overflow-wrap: anywhere; }
+.recibo-tabela { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.recibo-tabela caption { text-align: left; font-weight: 600; padding-bottom: var(--sp-2); font-size: var(--fs-md); }
+.recibo-tabela th, .recibo-tabela td { padding: 10px 8px; border-bottom: 1px solid var(--linha); text-align: left; }
+.recibo-tabela th.num, .recibo-tabela td.num { text-align: right; font-family: var(--font-mono); }
+.recibo-tabela tfoot th, .recibo-tabela tfoot td { font-weight: 600; border-bottom: 0; }
+.recibo-erro { color: var(--falha); font-weight: 600; }
+.recibo-nota { color: var(--tinta-2); font-size: var(--fs-xs); }
+@media (max-width: 640px) { .recibo { padding: var(--sp-5); } .recibo-dados { grid-template-columns: 1fr; } }
+@media print {
+  .faixa, .mobile-nav, .recibo-voltar, #btn-imprimir, #mobile-sheet { display: none !important; }
+  body { background: #fff; }
+  .app-main { padding: 0; max-width: none; }
+  .recibo { border: 0; border-top: 2px solid #000; padding: 0; }
+}

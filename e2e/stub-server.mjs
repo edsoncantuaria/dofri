@@ -37,7 +37,7 @@ const responderIa = ([sistema, pergunta]) => {
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://stub');
-  const autorizado = req.headers['x-sineta-secret'] === SECRET;
+  const autorizado = req.headers['x-dofri-secret'] === SECRET;
   if (url.pathname === '/_health') return send(res, 200, { ok: true });
   if (url.pathname === '/_emails') return send(res, 200, state.emails);
   if (url.pathname === '/_outbound') return send(res, 200, state.outbound);
@@ -55,7 +55,7 @@ createServer(async (req, res) => {
   }
   if (req.method === 'POST' && url.pathname === '/outbound') {
     if (!autorizado) return send(res, 401, { erro: 'nao_autorizado' });
-    // Faz o papel do fluxo do n8n: repassa ao WAHA com a API key, como em n8n/sineta-outbound.json.
+    // Faz o papel do fluxo do n8n: repassa ao WAHA com a API key, como em n8n/dofri-outbound.json.
     const body = await readJson(req);
     state.outbound.push(body);
     const enviado = await fetch(`http://127.0.0.1:${STUB_PORT}/waha/api/sendText`, {

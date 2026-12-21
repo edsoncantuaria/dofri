@@ -19,7 +19,7 @@
 .chat-box-corpo {
   padding: var(--sp-5) var(--sp-6);
   min-width: 0;
-  background: var(--ameixa);
+  background: var(--papel);
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
@@ -41,7 +41,7 @@
 .sugestao {
   width: 100%; text-align: left; display: flex; flex-direction: column; gap: 2px; position: relative;
   padding: 8px 12px; border-radius: var(--radius-sm); cursor: pointer;
-  background: var(--ameixa); border: 1px solid var(--linha);
+  background: var(--papel); border: 1px solid var(--linha);
   transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out); color: var(--tinta);
 }
 .sugestao:hover, .sugestao:focus-visible { border-color: var(--tinta-2); background: var(--realce); }

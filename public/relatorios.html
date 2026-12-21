@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Relatórios — Bazex</title>
+  <title>Relatórios — Dofri</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/sineta.css">
+  <link rel="stylesheet" href="/css/dofri.css">
   <link rel="stylesheet" href="/css/telas/relatorios.css">
 </head>
 <body>
-  <header class="mobile-topo" id="app-mobile-topo"></header>
+  <header class="faixa" id="app-faixa"></header>
   <div class="app-shell">
-    <aside class="sidebar" id="app-sidebar"></aside>
     <main class="app-main">
       <div class="pagina-topo">
         <div class="pagina-topo-esq">
@@ -25,7 +24,9 @@
             <option value="7d">Últimos 7 dias</option>
             <option value="30d">Últimos 30 dias</option>
           </select>
-          <button type="button" class="btn btn-primario btn-sm" id="btn-exportar-csv">Exportar CSV</button>
+          <div class="acoes-menu">
+            <button type="button" class="btn btn-secundario" id="btn-exportar-dados" aria-label="Exportar dados da loja">Exportar dados</button>
+          </div>
         </div>
       </div>
 
@@ -71,6 +72,7 @@
     </main>
   </div>
   <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
+  <script src="/js/icones.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/overlay.js"></script>
   <script src="/js/motion.js"></script>

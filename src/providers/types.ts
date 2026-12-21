@@ -65,7 +65,7 @@ export interface WhatsappProvider {
   capabilities: {
     /** Dá para enviar um modelo aprovado pelo provedor (type template). */
     suportaTemplate: boolean;
-    /** A janela de 24h é regra da própria plataforma (e não só da Sineta). */
+    /** A janela de 24h é regra da própria plataforma (e não só do Dofri). */
     janela24h: boolean;
   };
   /** Os secrets/variáveis que o envio e a entrada exigem estão presentes neste ambiente? */

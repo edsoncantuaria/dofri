@@ -4,7 +4,7 @@ import { expect, type APIRequestContext, type Page } from '@playwright/test';
 export const APP_URL = `http://127.0.0.1:${process.env.E2E_PORT || 18790}`;
 export const STUB = `http://127.0.0.1:${process.env.E2E_STUB_PORT || 28791}`;
 export const WAHA_HMAC_KEY = 'e2e-waha-hmac';
-export const DEMO = { email: 'demo@bazex.test', senha: 'senha-do-seed-e2e' };
+export const DEMO = { email: 'demo@dofri.test', senha: 'senha-do-seed-e2e' };
 export const SENHA = 'senha-e2e-1234';
 
 export interface Conta {

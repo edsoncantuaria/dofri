@@ -21,15 +21,15 @@
 }
 .lacuna-card:hover { border-color: var(--tinta-2); }
 .arquivar { color: var(--tinta-2); }
-.arquivar:hover:not(:disabled) { background: var(--ameixa); color: var(--falha); }
+.arquivar:hover:not(:disabled) { background: var(--papel); color: var(--falha); }
 .lacuna-card h2 { font-size: var(--fs-md); line-height: 1.25; }
 .lacuna-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: var(--fs-xs); color: var(--tinta-2); }
 .lacuna-trecho {
   display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
   padding: var(--sp-1) var(--sp-4);
-  background: var(--ameixa);
+  background: var(--papel);
   border-left: 3px solid var(--tinta-2);
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
   font-size: var(--fs-sm);
   color: var(--tinta-2);
 }
@@ -37,9 +37,9 @@
 .lacuna-outras ul { list-style: none; margin: 0; padding: var(--sp-2) 0 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .lacuna-outras li {
   padding: var(--sp-2) var(--sp-4);
-  background: var(--ameixa);
+  background: var(--papel);
   border-left: 3px solid var(--linha-forte);
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
   font-size: var(--fs-sm); color: var(--tinta-2);
   display: flex; flex-direction: column; gap: 2px;
 }
