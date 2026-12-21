@@ -18,7 +18,7 @@
   function esperaChip(c, pulsa) {
     if (c.status !== 'sineta') return '';
     const alta = c.esperaMin > SLA_MIN;
-    return `<span class="espera num${alta ? ' espera-alta' : ''}" title="Espera até alguém assumir">${alta ? `<i class="sla-ponto${pulsa ? ' sla-pulsa' : ''}" aria-hidden="true"></i>` : ico('clock')}<span>${c.esperaMin} min</span></span>`;
+    return `<span class="espera num${alta ? ' espera-alta' : ''}" data-dica="Espera até alguém assumir"><span class="sr-only">Espera: </span>${alta ? `<i class="sla-ponto${pulsa ? ' sla-pulsa' : ''}" aria-hidden="true"></i>` : ico('clock')}<span>${c.esperaMin} min</span></span>`;
   }
 
   /* Um chip ou nenhum: a confiança vira parte da linha de fonte ("✓ Fonte: …") ou de dúvida. */

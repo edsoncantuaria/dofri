@@ -1,7 +1,7 @@
-/* Dofri — casca do app: faixa de balcão (marca, busca, CTA, destinos, conta), barra inferior no celular, contadores */
+/* Dofri — casca do app: faixa de balcão (marca, busca, CTA, destinos, conta), barra inferior no celular, ponto de status */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
-  const { ico, esc, api, animarClasse } = S;
+  const { ico, esc, api } = S;
   let sessao = null;
 
   async function carregarSessao(forcar) {
@@ -17,13 +17,6 @@
   }
 
   const marcaHtml = href => `<a class="marca" href="${href}" aria-label="Dofri — conversas"><img class="marca-img" src="/favicon.svg" alt="" width="30" height="30"><span>Dofri</span></a>`;
-
-  function destinosHtml(itens, ativa) {
-    return itens.map(i => `
-      <li><a class="destino ${ativa === i.id ? 'ativo' : ''}" href="${i.href}" data-nav="${i.id}" ${ativa === i.id ? 'aria-current="page"' : ''}>
-        <span>${esc(i.label)}</span>${i.badge != null ? `<span class="destino-contador" data-nav-badge="${i.id}" ${i.badge > 0 ? '' : 'hidden'}>${i.badge}</span>` : ''}
-      </a></li>`).join('');
-  }
 
   function contaHtml(s) {
     const inicial = esc((s.negocio.nome || '?').trim().charAt(0).toUpperCase());
@@ -41,8 +34,8 @@
       </div>`;
   }
 
-  function faixaHtml(s, ativa, itens) {
-    const demo = s.negocio.demo ? '<span class="selo-demo" title="Todos os dados deste negócio são fictícios">Demonstração</span>' : '';
+  function faixaHtml(s, ativa, principais, secundarios) {
+    const demo = s.negocio.demo ? '<span class="selo-demo" tabindex="0" data-dica="Todos os dados deste negócio são fictícios">Demonstração</span>' : '';
     return `
       <div class="faixa-linha">
         ${marcaHtml('/conversas.html')}
@@ -53,7 +46,7 @@
         </form>
         <div class="faixa-dir">${demo}<div class="faixa-cta" id="faixa-cta"></div>${contaHtml(s)}</div>
       </div>
-      <nav aria-label="Menu principal"><ul class="faixa-destinos" id="faixa-destinos">${destinosHtml(itens, ativa)}</ul></nav>`;
+      <nav aria-label="Menu principal"><ul class="faixa-destinos" id="faixa-destinos">${S.destinosHtml(principais, secundarios, ativa)}</ul></nav>`;
   }
 
   function folhaMaisHtml(s, ativa) {
@@ -84,25 +77,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { alternar(false); abrir.focus(); } });
   }
 
-  function ligarConta() {
-    const botao = document.getElementById('btn-conta');
-    const menu = document.getElementById('conta-menu');
-    const alternar = ligado => { menu.hidden = !ligado; botao.setAttribute('aria-expanded', String(ligado)); };
-    botao.addEventListener('click', () => {
-      alternar(menu.hidden);
-      if (!menu.hidden) menu.querySelector('[role="menuitem"]').focus();
-    });
-    document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.conta')) alternar(false); });
-    document.addEventListener('keydown', e => {
-      if (menu.hidden) return;
-      if (e.key === 'Escape') { alternar(false); botao.focus(); return; }
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      e.preventDefault();
-      const itens = [...menu.querySelectorAll('[role="menuitem"]')];
-      const i = itens.indexOf(document.activeElement);
-      itens[(i + (e.key === 'ArrowDown' ? 1 : -1) + itens.length) % itens.length].focus();
-    });
-  }
+  const ligarConta = () => S.ligarMenu(document.getElementById('btn-conta'), document.getElementById('conta-menu'), '.conta');
 
   /* Dock: os destinos crescem de leve perto do ponteiro (transform), sem mexer no layout */
   function ligarDock(lista) {
@@ -175,22 +150,24 @@
     const principais = [
       { id: 'conversas', href: 'conversas.html', label: 'Conversas' },
       { id: 'respostas', href: 'respostas.html', label: 'Respostas' },
-      { id: 'lacunas', href: 'lacunas.html', label: 'Lacunas', badge: t.lacunasAbertas },
-      { id: 'testar', href: 'testar.html', label: `Testar ${bot}` },
-      { id: 'assistente', href: 'assistente.html', label: `A ${bot}` },
-      { id: 'relatorios', href: 'relatorios.html', label: 'Relatórios' },
-      { id: 'plano', href: 'plano.html', label: 'Plano' },
+      { id: 'lacunas', href: 'lacunas.html', label: 'Lacunas', ponto: { aberto: t.lacunasAbertas > 0, rotulo: 'com lacunas abertas' } },
     ];
-    document.getElementById('app-faixa').innerHTML = faixaHtml(s, ativa, principais);
+    const secundarios = [
+      { id: 'testar', href: 'testar.html', label: `Testar ${bot}`, icone: 'testar' },
+      { id: 'assistente', href: 'assistente.html', label: `A ${bot}`, icone: 'assistente' },
+      { id: 'relatorios', href: 'relatorios.html', label: 'Relatórios', icone: 'chart' },
+      { id: 'plano', href: 'plano.html', label: 'Plano', icone: 'plano' },
+    ];
+    document.getElementById('app-faixa').innerHTML = faixaHtml(s, ativa, principais, secundarios);
     const rapidos = [
       { id: 'conversas', href: 'conversas.html', label: 'Conversas', icon: 'chat' },
       { id: 'respostas', href: 'respostas.html', label: 'Respostas', icon: 'book' },
-      { id: 'lacunas', href: 'lacunas.html', label: 'Lacunas', icon: 'lacuna', badge: t.lacunasAbertas },
+      { id: 'lacunas', href: 'lacunas.html', label: 'Lacunas', icon: 'lacuna', ponto: { aberto: t.lacunasAbertas > 0, rotulo: 'com lacunas abertas' } },
     ];
     document.getElementById('app-mobile-nav').innerHTML = rapidos.map(i => `
       <a href="${i.href}" data-nav="${i.id}" class="${ativa === i.id ? 'ativo' : ''}" ${ativa === i.id ? 'aria-current="page"' : ''}>
         ${ico(i.icon)}<span>${esc(i.label)}</span>
-        ${i.badge != null ? `<span class="m-badge" data-nav-badge="${i.id}" ${i.badge > 0 ? '' : 'hidden'}>${i.badge}</span>` : ''}
+        ${i.ponto ? `<span class="m-ponto" data-nav-ponto="${i.id}" ${i.ponto.aberto ? '' : 'hidden'}><span class="sr-only">${esc(i.ponto.rotulo)}</span></span>` : ''}
       </a>`).join('') + `<button type="button" id="btn-abrir-mais" aria-expanded="false" aria-controls="mobile-sheet">${ico('menu')}<span>Mais</span></button>`;
     const antiga = document.getElementById('mobile-sheet');
     if (antiga) antiga.remove();
@@ -203,7 +180,9 @@
     ligarFolhaMais();
     ligarConta();
     ligarBusca();
-    ligarDock(document.getElementById('faixa-destinos'));
+    const lista = document.getElementById('faixa-destinos');
+    ligarDock(lista);
+    S.ligarDestinos(lista, ativa, secundarios.map(i => i.id));
     document.querySelectorAll('[data-sair]').forEach(b => b.addEventListener('click', async () => {
       await api.post('/auth/sair');
       location.href = '/entrar.html';
@@ -213,22 +192,13 @@
     return s;
   }
 
-  /* Contadores da navegação: sobe = pulso (scale 1→1.25→1), desce = tick */
-  async function atualizarContadoresNav() {
+  /* Ponto de status da navegação: aparece com lacuna aberta e some quando zera (sem número, sem pulso) */
+  async function atualizarPontoNav() {
     const s = await carregarSessao(true);
-    const alvo = { conversas: s.totais.filaSineta, lacunas: s.totais.lacunasAbertas };
-    Object.keys(alvo).forEach(chave => {
-      document.querySelectorAll(`[data-nav-badge="${chave}"]`).forEach(el => {
-        const antes = Number(el.textContent) || 0;
-        el.textContent = alvo[chave];
-        el.hidden = alvo[chave] === 0;
-        if (alvo[chave] > antes) animarClasse(el, 'pulso-badge');
-        else if (alvo[chave] < antes) animarClasse(el, 'tick');
-      });
-    });
+    S.atualizarPonto('lacunas', s.totais.lacunasAbertas > 0);
     aplicarNomeAssistente();
     return s;
   }
 
-  Object.assign(S, { montarShell, atualizarContadoresNav, carregarSessao, aplicarNomeAssistente, nomeAssistente, definirCta, faisca });
+  Object.assign(S, { montarShell, atualizarPontoNav, carregarSessao, aplicarNomeAssistente, nomeAssistente, definirCta, faisca });
 })(window);

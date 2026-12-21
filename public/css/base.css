@@ -92,10 +92,6 @@
   40%  { transform: scale(1.25); }
   100% { transform: scale(1); }
 }
-@keyframes tick-contador {
-  from { opacity: 0; transform: translateY(-60%); }
-  to   { opacity: 1; transform: translateY(0); }
-}
 @keyframes digitando {
   0%, 100% { opacity: .35; transform: scale(.8); }
   50%      { opacity: 1;   transform: scale(1); }
@@ -120,7 +116,6 @@
 }
 .troca-estado { animation: troca-estado var(--dur-base) var(--ease-out) both; }
 .pulso-badge  { animation: pulso-badge var(--dur-fast) var(--ease-out) 1; }
-.tick         { animation: tick-contador var(--dur-base) var(--ease-out) both; }
 .slide-aba    { animation: slide-aba var(--dur-base) var(--ease-out) both; }
 
 /* "Bia digitando…": 3 pontos que respiram 2 ciclos de 600 ms e PARAM visíveis (opacidade .75),

@@ -21,7 +21,8 @@
     alvo.innerHTML = diario.map((d, i) => {
       const altura = n => `${Math.round((n / maximo) * 100)}%`;
       const rotulo = !denso || i % 5 === 0 || i === diario.length - 1;
-      return `<div class="barra-col" title="${esc(d.dia)}: ${d.bot} pela assistente, ${d.sineta} chamados">
+      const detalhe = `${d.dia}: ${d.bot} pela assistente, ${d.sineta} chamados`;
+      return `<div class="barra-col" role="img" aria-label="${esc(detalhe)}" data-dica="${esc(detalhe)}" ${denso ? '' : 'tabindex="0"'}>
         <span class="barra-total num">${denso ? '' : d.total}</span>
         <div class="barra-stack">
           ${d.sineta ? `<div class="barra-seg-sineta" style="height:${altura(d.sineta)}"></div>` : ''}

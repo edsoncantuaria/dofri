@@ -63,8 +63,7 @@
     const itens = ['Todos', ...temas()];
     const bar = $('temas-bar');
     bar.innerHTML = itens.map(t => {
-      const n = t === 'Todos' ? estado.respostas.length : estado.respostas.filter(r => r.tema === t).length;
-      return `<button type="button" class="filtro-pill ${estado.tema === t ? 'ativo' : ''}" data-tema="${esc(t)}"><span>${esc(t)}</span><span class="num">${n}</span></button>`;
+      return `<button type="button" class="filtro-pill ${estado.tema === t ? 'ativo' : ''}" data-tema="${esc(t)}"><span>${esc(t)}</span></button>`;
     }).join('');
     bar.querySelectorAll('[data-tema]').forEach(b => b.addEventListener('click', () => { estado.tema = b.dataset.tema; renderTemas(); renderLista(); }));
   }
@@ -111,8 +110,8 @@
 
   async function salvar(e) {
     e.preventDefault();
+    if (!S.validar($('form-resp'))) return;
     const dados = campos();
-    if (!dados.titulo || !dados.markdown || !dados.tema) return;
     try {
       if (estado.editandoId) {
         await api.put(`/respostas/${estado.editandoId}`, dados);

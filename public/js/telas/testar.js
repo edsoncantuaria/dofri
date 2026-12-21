@@ -41,7 +41,7 @@
     $('sim-contagens').innerHTML = `${estado.respostas.length === 1 ? 'Resposta ativa' : 'Respostas ativas'} agora: <strong class="num">${estado.respostas.length}</strong> · ${n === 1 ? 'Lacuna aberta' : 'Lacunas abertas'}: <strong class="num">${n}</strong>`;
     $('sim-subtitulo').textContent = `Lendo ${S.plural(estado.respostas.length, 'resposta aprovada', 'respostas aprovadas')} · tom ${estado.tom}`;
     renderProntas();
-    S.atualizarContadoresNav();
+    S.atualizarPontoNav();
   }
 
   function renderProntas() {

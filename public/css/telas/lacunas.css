@@ -5,6 +5,7 @@
 .lac-sit-manual .ico { color: var(--respondido); }
 .lac-sit-sem { color: var(--tinta-2); font-weight: 500; }
 .lac-barra { display: flex; flex-direction: column; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.lac-total { font-size: var(--fs-sm); color: var(--tinta-2); font-weight: 500; }
 .lac-filtros { display: grid; grid-template-columns: minmax(0, 1fr) 210px 200px; gap: var(--sp-3); }
 .lac-busca { position: relative; }
 .lac-busca .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--tinta-2); pointer-events: none; }

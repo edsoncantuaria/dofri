@@ -27,9 +27,10 @@
 
         <div class="lac-barra">
           <div class="filtros-bar" style="margin:0;" role="tablist" aria-label="Estado das lacunas">
-            <button type="button" class="filtro-pill ativo" role="tab" id="tab-abertas" aria-selected="true" data-aba="abertas"><span>Abertas</span><span class="num" id="tab-abertas-n">0</span></button>
-            <button type="button" class="filtro-pill" role="tab" id="tab-resolvidas" aria-selected="false" data-aba="resolvidas"><span>Resolvidas</span><span class="num" id="tab-resolvidas-n">0</span></button>
+            <button type="button" class="filtro-pill ativo" role="tab" id="tab-abertas" aria-selected="true" data-aba="abertas"><span>Abertas</span></button>
+            <button type="button" class="filtro-pill" role="tab" id="tab-resolvidas" aria-selected="false" data-aba="resolvidas"><span>Resolvidas</span></button>
           </div>
+          <p class="lac-total" id="lac-total" aria-live="polite"></p>
           <div class="lac-filtros">
             <div class="lac-busca">
               <span id="ico-busca"></span>
@@ -57,12 +58,15 @@
   <nav class="mobile-nav" id="app-mobile-nav" aria-label="Navegação rápida"></nav>
   <script src="/js/icones.js"></script>
   <script src="/js/ui.js"></script>
+  <script src="/js/dica.js"></script>
+  <script src="/js/campos.js"></script>
   <script src="/js/overlay.js"></script>
   <script src="/js/motion.js"></script>
   <script src="/js/api.js"></script>
   <script src="/js/chat.js"></script>
   <script src="/js/compositor.js"></script>
   <script src="/js/effects.js"></script>
+  <script src="/js/shell-destinos.js"></script>
   <script src="/js/shell.js"></script>
   <script src="/js/conversa-acoes.js"></script>
   <script src="/js/telas/lacunas.js"></script>

@@ -67,7 +67,7 @@
 
   async function salvar(base, cidade) {
     const form = $('form-assistente');
-    if (!form.reportValidity()) return;
+    if (!S.validar(form)) return;
     const botao = $('btn-salvar-assistente');
     if (botao) botao.disabled = true;
     try {

@@ -52,25 +52,18 @@
     background: var(--verde-2);
     box-shadow: inset 0 2px 0 var(--papel-claro);
   }
-  .mobile-nav .m-badge {
+  /* Ponto de status (sem número): lacuna aberta */
+  .mobile-nav .m-ponto {
     position: absolute;
-    top: 4px;
-    right: 12px;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 5px;
-    border-radius: 999px;
-    background: var(--verde-2);
-    color: var(--papel-claro);
-    font-size: 0.68rem;
-    font-weight: 600;
-    display: grid;
-    place-items: center;
+    top: 8px;
+    right: calc(50% - 20px);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--etiqueta);
+    box-shadow: 0 0 0 2px var(--campo);
   }
-  .mobile-nav :is(a, button).ativo .m-badge {
-    background: var(--papel-claro);
-    color: var(--campo);
-  }
+  .mobile-nav :is(a, button).ativo .m-ponto { box-shadow: 0 0 0 2px var(--verde-2); }
 
   .mobile-sheet {
     display: block;

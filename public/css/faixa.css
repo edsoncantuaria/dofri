@@ -100,7 +100,7 @@
 .faixa-destinos::-webkit-scrollbar { display: none; }
 .destino {
   --escala: 1;
-  position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px 6px 12px;
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px 6px 12px;
   border-radius: var(--radius-pill); border: 1px solid var(--linha-verde); color: var(--verde-claro);
   text-decoration: none; font-size: var(--fs-sm); font-weight: 500; white-space: nowrap;
   transform: scale(var(--escala)); transform-origin: 50% 100%;
@@ -115,11 +115,33 @@
 .destino:hover { color: var(--papel-claro); border-color: var(--verde-claro); }
 .destino.ativo { background: var(--papel-claro); color: var(--campo); border-color: var(--papel-claro); font-weight: 600; }
 .destino.ativo::before { background: var(--campo); border-color: var(--campo); opacity: 1; }
-.destino.ativo .destino-contador { background: var(--campo); color: var(--papel-claro); }
-.destino-contador {
-  min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--papel-claro); color: var(--campo);
-  font-size: .72rem; font-weight: 600; display: inline-grid; place-items: center; font-variant-numeric: tabular-nums;
+.destino-mais-botao { background: transparent; font-family: inherit; cursor: pointer; }
+.destino-mais-botao .ico { display: block; width: 14px; height: 14px; transition: transform var(--dur-base) var(--ease-out); }
+.destino-mais-botao[aria-expanded="true"] .ico { transform: rotate(180deg); }
+
+/* Ponto de status: sem número; some quando não há nada aberto */
+.destino-ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--etiqueta); flex-shrink: 0; }
+.destino.ativo .destino-ponto { box-shadow: 0 0 0 1.5px var(--campo); }
+
+/* Indicador deslizante: uma pílula sob o destino ativo; só transform/opacity animam */
+.faixa-destinos { position: relative; }
+.destino-pilula {
+  position: absolute; left: 0; top: 0; z-index: 0; width: 0; height: 0; border-radius: var(--radius-pill);
+  background: var(--papel-claro); transform-origin: 0 0; pointer-events: none; opacity: 0;
 }
+.faixa-destinos.com-pilula .destino-pilula { opacity: 1; }
+.faixa-destinos.com-pilula .destino.ativo { background: transparent; border-color: transparent; transform: none; }
+.faixa-destinos:not(.com-pilula) .destino.ativo { background: var(--papel-claro); }
+/* Durante o deslize o texto acompanha a pílula: o destino de origem segue escuro até ela sair */
+.faixa-destinos[data-pilula="anda"] .destino.ativo { color: var(--verde-claro); font-weight: 500; }
+.faixa-destinos[data-pilula="anda"] .destino.ativo::before { background: transparent; border-color: currentColor; opacity: .7; }
+.faixa-destinos[data-pilula="anda"] .destino.pilula-sai { color: var(--campo); }
+.faixa-destinos[data-pilula="anda"] .destino.pilula-sai::before { background: var(--campo); border-color: var(--campo); opacity: 1; }
+
+/* "Mais": só existe na faixa única; na faixa de duas linhas os secundários ficam em linha */
+.destino-mais { display: none; position: relative; }
+.destino-menu { left: 0; right: auto; min-width: 220px; }
+.conta-item.ativo { background: var(--realce); font-weight: 600; }
 
 /* Faísca de clique: seis traços que saem do ponto do clique (transform/opacity) */
 .faisca { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 5; }
@@ -164,8 +186,30 @@ body.com-painel .faixa-cta { visibility: hidden; }
   .faixa-cta .btn { min-height: 44px; padding-inline: 14px; }
   .app-main { padding: var(--sp-5) var(--sp-4) calc(var(--nav-h) + var(--sp-16) + env(safe-area-inset-bottom)); }
 }
+/* Faixa única (tela larga): os destinos sobem para a linha da marca e os secundários recolhem em "Mais".
+   Medido: a faixa de duas linhas ocupa 109 px de altura de leitura; em uma linha, ~61 px.
+   Abaixo de 1360 px a busca ficaria menor que 240 px, então ali continuam as duas linhas, com todos os destinos em linha. */
+@media (min-width: 1360px) {
+  .faixa {
+    display: grid; grid-template-columns: auto auto minmax(220px, 1fr) auto; align-items: center; column-gap: var(--sp-4);
+    padding: 10px max(var(--sp-6), calc((100% - 1440px) / 2 + var(--sp-6)));
+  }
+  .faixa-linha { display: contents; }
+  .faixa > nav { grid-column: 2; grid-row: 1; min-width: 0; }
+  .faixa-linha > .marca { grid-column: 1; grid-row: 1; }
+  .faixa-linha > .faixa-busca { grid-column: 3; grid-row: 1; }
+  .faixa-linha > .faixa-dir { grid-column: 4; grid-row: 1; }
+  .faixa-destinos { padding: 0; overflow: visible; margin-inline: 0; max-width: none; }
+  .destino-sec { display: none; }
+  .destino-mais { display: block; }
+}
+@media (min-width: 1360px) and (max-width: 1499px) {
+  .conta-nome { display: none; }
+  .conta-botao { padding-right: 6px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .destino { transform: none !important; }
+  .destino-mais-botao .ico { transition: none; }
   .faisca { display: none; }
 }
 

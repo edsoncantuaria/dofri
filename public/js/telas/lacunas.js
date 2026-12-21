@@ -90,8 +90,9 @@
   }
 
   function render(entrada) {
-    document.getElementById('tab-abertas-n').textContent = estado.abertas.length;
-    document.getElementById('tab-resolvidas-n').textContent = estado.resolvidas.length;
+    document.getElementById('lac-total').textContent = estado.aba === 'abertas'
+      ? S.plural(estado.abertas.length, 'lacuna aberta', 'lacunas abertas')
+      : S.plural(estado.resolvidas.length, 'lacuna virou resposta', 'lacunas viraram resposta');
     const itens = visiveis();
     lista.innerHTML = itens.length ? itens.map((l, i) => (estado.aba === 'abertas' ? cartaoAberto(l, i, entrada) : cartaoResolvido(l, i, entrada))).join('') : vazio();
     S.aplicarNomeAssistente();
@@ -141,7 +142,7 @@
     if (!ok) return;
     await api.post(`/lacunas/${l.id}/ignorar`);
     await sairDaLista(l.id);
-    S.atualizarContadoresNav();
+    S.atualizarPontoNav();
     S.toast('Lacuna ignorada.');
   }
 
@@ -149,7 +150,7 @@
     S.abrirModal({
       titulo: 'Virar resposta aprovada',
       corpoHtml: `
-        <form id="form-virar-resp" style="display:flex;flex-direction:column;gap:14px;">
+        <form id="form-virar-resp" novalidate style="display:flex;flex-direction:column;gap:14px;">
           <div class="campo"><label for="vr-titulo">Título da resposta</label>
             <input id="vr-titulo" class="input" type="text" maxlength="120" value="${esc(l.pergunta.replace(/\?$/, ''))}" required></div>
           <div class="campo"><label for="vr-tema">Tema</label>
@@ -167,6 +168,7 @@
     document.getElementById('vr-md').focus();
     document.getElementById('form-virar-resp').addEventListener('submit', async e => {
       e.preventDefault();
+      if (!S.validar(e.currentTarget)) return;
       const titulo = document.getElementById('vr-titulo').value.trim();
       const tema = document.getElementById('vr-tema').value.trim();
       const markdown = document.getElementById('vr-md').value.trim();
@@ -186,7 +188,7 @@
       await sairDaLista(l.id);
       await voo;
       if (alvoNav) S.animarClasse(alvoNav, 'pulso-badge');
-      S.atualizarContadoresNav();
+      S.atualizarPontoNav();
       S.toast(`Resposta aprovada! A ${estado.bot} já sabe responder isso.`);
     });
   }

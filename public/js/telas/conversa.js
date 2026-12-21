@@ -88,7 +88,7 @@
     corpo.scrollTop = corpo.scrollHeight;
     estado.primeira = false;
     estado.troca = false;
-    S.atualizarContadoresNav();
+    S.atualizarPontoNav();
   }
 
   async function aoMudar(acao) {

@@ -30,9 +30,7 @@
   }
 
   function camposValidos(ids) {
-    const invalido = ids.map($).find(el => !el.checkValidity());
-    if (invalido) invalido.reportValidity();
-    return !invalido;
+    return S.validar(ids.map($));
   }
 
   async function salvarPasso1() {

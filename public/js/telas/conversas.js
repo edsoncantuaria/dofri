@@ -5,17 +5,15 @@
   const A = S.conversaAcoes;
   const POLL_MS = 15000;
 
-  const estado = { filtro: 'ativas', resolvidas: false, q: '', periodo: 'hoje', itens: [], contagem: {}, selecionadaId: null, trocaId: null, bot: 'Bia' };
+  const estado = { filtro: 'ativas', resolvidas: false, q: '', periodo: 'hoje', itens: [], selecionadaId: null, trocaId: null, bot: 'Bia' };
   let focoAnterior = null;
 
   const filtroServidor = () => (estado.resolvidas ? 'resolvida' : estado.filtro);
-  const conta = st => estado.contagem[st] || 0;
 
   async function carregarLista() {
     const params = new URLSearchParams({ filtro: filtroServidor(), q: estado.q, periodo: estado.periodo });
     const dados = await api.get(`/conversas?${params}`);
     estado.itens = dados.itens;
-    estado.contagem = dados.contagem;
   }
 
   async function renderKPIs() {
@@ -26,22 +24,21 @@
     document.getElementById('kpi-taxa').textContent = `${r.taxaBot}%`;
     document.getElementById('kpi-lacunas').textContent = r.lacunasAbertas;
     document.getElementById('kpi-lacunas-rot').textContent = S.rotulo(r.lacunasAbertas, 'lacuna aberta', 'lacunas abertas');
-    S.atualizarContadoresNav();
+    S.atualizarPontoNav();
   }
 
   function renderFiltros() {
-    const ativas = conta('sineta') + conta('bot') + conta('comigo');
     const abas = [
-      { id: 'ativas', label: 'Todas', n: ativas },
-      { id: 'sineta', label: 'Aguardando', n: conta('sineta') },
-      { id: 'bot', label: `Com a ${estado.bot}`, n: conta('bot') },
-      { id: 'comigo', label: 'Atribuídas', n: conta('comigo') },
+      { id: 'ativas', label: 'Todas' },
+      { id: 'sineta', label: 'Aguardando' },
+      { id: 'bot', label: `Com a ${estado.bot}` },
+      { id: 'comigo', label: 'Atribuídas' },
     ];
     const bar = document.getElementById('filtros-bar');
     bar.innerHTML = abas.map(t => {
       const ativo = !estado.resolvidas && estado.filtro === t.id;
       return `<button type="button" class="filtro-pill ${ativo ? 'ativo' : ''}" data-filtro="${t.id}" role="tab" aria-selected="${ativo}">
-        <span>${esc(t.label)}</span><span class="num">${t.n}</span></button>`;
+        <span>${esc(t.label)}</span></button>`;
     }).join('');
     bar.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => {
       estado.filtro = b.dataset.filtro;
@@ -50,7 +47,6 @@
     }));
     const btn = document.getElementById('btn-resolvidas');
     btn.setAttribute('aria-pressed', String(estado.resolvidas));
-    document.getElementById('num-resolvidas').textContent = conta('resolvida');
   }
 
   function itemHtml(c, i, entrada, maiorEspera) {
@@ -193,7 +189,7 @@
     await carregarLista();
     renderFiltros();
     renderLista(false);
-    S.atualizarContadoresNav();
+    S.atualizarPontoNav();
   }
 
   async function iniciar() {

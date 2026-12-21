@@ -68,19 +68,8 @@
 }
 .btn-contorno-claro:hover:not(:disabled) { background: var(--realce); }
 
-/* Botão só de ícone (tooltip por CSS + aria-label) */
+/* Botão só de ícone (dica própria via data-dica + aria-label) */
 .btn-icone { width: 36px; min-height: 36px; padding: 0; position: relative; }
-.btn-icone[data-dica]::after {
-  content: attr(data-dica);
-  position: absolute; top: calc(100% + 6px); right: 0;
-  background: #1F2328; color: #FFFFFF;
-  font-size: var(--fs-xs); font-weight: 600; white-space: nowrap;
-  padding: 5px 10px; border-radius: var(--radius-sm);
-  opacity: 0; transform: translateY(-3px); pointer-events: none;
-  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
-  z-index: 40;
-}
-.btn-icone[data-dica]:hover::after, .btn-icone[data-dica]:focus-visible::after { opacity: 1; transform: translateY(0); }
 
 /* Links de ação: um único estilo (seta + sublinhado no hover) */
 .link-acao {
@@ -217,7 +206,7 @@
 .input:focus, .select:focus, .textarea:focus {
   border-color: var(--acento);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.15);
+  box-shadow: 0 0 0 3px rgba(11, 61, 46, 0.16);
 }
 .select {
   appearance: none;
@@ -235,7 +224,10 @@
 .textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
 .campo-ajuda { font-size: var(--fs-xs); color: var(--tinta-2); }
 .campo-erro { font-size: var(--fs-xs); color: var(--falha); font-weight: 500; background: #FEF3F2; padding: 6px 10px; border-radius: var(--radius-sm); }
-.input.invalido { border-color: var(--falha); background: var(--superficie); }
+.input.invalido, .textarea.invalido, .input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--falha); background: var(--superficie); }
+.input[aria-invalid="true"]:focus, .textarea[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.16); }
+.input:disabled, .textarea:disabled { opacity: .5; cursor: not-allowed; background: var(--realce); }
+.input[type=search]::-webkit-search-decoration { -webkit-appearance: none; }
 
 /* Switch acessível */
 .switch {
@@ -247,8 +239,12 @@
   min-height: 36px;
 }
 .switch input {
-  position: absolute; opacity: 0; width: 1px; height: 1px;
+  appearance: none; -webkit-appearance: none;
+  position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0;
 }
+.switch:hover .switch-trilha { border-color: var(--tinta-2); }
+.switch:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+.switch input[aria-invalid="true"] + .switch-trilha { border-color: var(--falha); }
 .switch-trilha {
   width: 40px;
   height: 22px;
@@ -300,7 +296,7 @@
 /* Controles proprios (seletor, calendario, numero, foto, sugestoes, acordeao) */
 .controle-oculto{display:none!important}
 .seletor{position:relative;display:block;width:100%}
-.seletor-botao{width:100%;min-height:36px;padding:6px 32px 6px 10px;position:relative;border:1px solid var(--linha-forte);border-radius:6px;background:var(--superficie);color:var(--tinta);font:inherit;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
+.seletor-botao{transition:border-color var(--dur-fast) var(--ease-out);width:100%;min-height:36px;padding:6px 32px 6px 10px;position:relative;border:1px solid var(--linha-forte);border-radius:6px;background:var(--superficie);color:var(--tinta);font:inherit;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
 .seletor-seta{position:absolute;right:10px;top:50%;width:16px;height:16px;display:grid;place-items:center;transform:translateY(-50%);pointer-events:none}
 .seletor-seta svg{display:block}
 .seletor-caixa,.calendario-caixa{position:fixed;z-index:1050;max-height:min(320px,calc(100dvh - 24px));overflow:auto;padding:4px;border:1px solid var(--linha);border-radius:6px;background:var(--superficie);color:var(--tinta);box-shadow:0 4px 16px rgba(20, 32, 27,.12)}
@@ -326,6 +322,23 @@
 .pergunta-sinal{font-size:16px;line-height:1;flex:none}
 
 .foto-acoes [hidden] { display: none !important; }
+
+/* Seletor próprio: hover, desativado e erro com a mesma gramática do campo */
+.seletor-botao:hover:not(:disabled) { border-color: var(--tinta-2); }
+.seletor-botao:disabled { opacity: .5; cursor: not-allowed; background: var(--realce); }
+.seletor-botao[aria-expanded="true"] { border-color: var(--acento); }
+.numero:focus-within { border-color: var(--acento); box-shadow: 0 0 0 3px rgba(11, 61, 46, 0.16); }
+.numero button:hover { background: var(--linha); }
+.cal-cab button:hover { background: var(--realce); }
+.cal-grade button.escolhido:hover:not(:disabled) { background: var(--acento); }
+
+/* Dica própria (data-dica): aparece com ponteiro ou foco de teclado */
+.dica {
+  position: fixed; z-index: 1100; max-width: 280px; padding: 6px 10px; border-radius: var(--radius-sm);
+  background: var(--campo); color: var(--papel-claro); font-size: var(--fs-xs); font-weight: 600; line-height: 1.4;
+  border: 1px solid var(--linha-verde); box-shadow: 0 4px 12px rgba(7, 42, 32, .24); pointer-events: none;
+}
+[data-dica]:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
 /* Chevron do seletor: rotação suave (estado aberto/fechado) */
 .seletor-seta svg { transition: transform var(--dur-base) var(--ease-out); }
