@@ -1,95 +1,97 @@
 # Dofri
 
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
-![TypeScript](https://img.shields.io/badge/TypeScript-estrito-3178c6)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-f38020)
 
-[English](README.en.md) · **Português**
+**[English](README.md)** · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-**Bot de WhatsApp para o comércio do bairro: responde preço, horário e catálogo com o que o dono aprovou e chama o dono quando precisa.**
+**A WhatsApp bot for neighbourhood shops: it answers prices, opening hours and catalogue questions with what the owner approved, and calls the owner when needed.**
 
-Para lojinha, salão, pet shop e lanchonete. Não é atendente multilíngue de turismo nem vendedor multicanal com funil, agenda ou cobrança pelo chat.
+Made for corner shops, salons, pet shops and snack bars. It is not a multilingual tourism concierge, nor a multichannel sales agent with funnels, scheduling or in-chat billing.
 
-O Dofri lê as mensagens que chegam no WhatsApp do negócio e responde usando apenas as **respostas aprovadas** pelo dono, sempre citando a fonte. Quando a pergunta não tem resposta aprovada, quando o cliente pede uma pessoa ou reclama, ou quando o orçamento passa de um valor definido, a assistente para, avisa a equipe com um **resumo da conversa** e a conversa sobe para a fila de espera. Perguntas sem resposta viram **lacunas** agrupadas no caderno, e cada lacuna vira uma resposta aprovada com um clique.
+Dofri reads the messages arriving on a business's WhatsApp and answers using only the **answers the owner approved**, always citing the source. When a question has no approved answer, when the customer asks for a person or complains, or when a quote goes above a set amount, the assistant stops, alerts the team with a **conversation summary**, and the chat moves to the waiting queue. Unanswered questions become **gaps** grouped in a notebook, and each gap turns into an approved answer in one click.
 
-![Landing do Dofri](prints/hero-1440.png)
+The UI copy is in Brazilian Portuguese (the target market); code, docs and tests are written to be readable in English too.
 
-![Conversas: fila de espera e conversa aberta](prints/conversas-1440.png)
+![Dofri landing page](prints/hero-1440.png)
 
-## O que já funciona
+![Conversations: waiting queue and open conversation](prints/conversas-1440.png)
 
-- **Conta e multi-negócio:** cadastro, login (PBKDF2 + cookie `HttpOnly`/`SameSite=Lax` (e `Secure` em https), sessão no D1), limite de tentativas de login, recuperação de senha com link de uso único enviado por SMTP direto ou pelo n8n. Cada conta enxerga só o próprio negócio.
-- **Atendimento:** fila de espera, assumir, responder, nota interna, resolver (com confirmação), devolver para a assistente, reabrir; busca no servidor por nome, telefone e pet; janela de 24 horas do WhatsApp aplicada no painel **e** no servidor (fora dela só modelo aprovado).
-- **Motor de resposta:** saudação → regras de chamado → resposta aprovada → IA restrita às respostas aprovadas → sem resposta. Regra de chamado **não** gera lacuna; só pergunta sem resposta gera.
-- **Caderno de lacunas:** agrupa perguntas parecidas, conta clientes distintos, vira resposta aprovada ou é ignorada.
-- **Testar a assistente:** chat de teste pelo mesmo motor do WhatsApp, marcado como teste, que não envia nada.
-- **A assistente:** nome, tom, saudação, horário, regras de chamado e WhatsApp da equipe (recebe um resumo a cada chamado).
-- **Relatórios e exportações:** calculados dos eventos do período (hoje, 7 e 30 dias), com CSV; menu **Exportar dados** com conversas, respostas, lacunas e cobranças em CSV e o **backup JSON da conta** (isolado por negócio, sem senha, sessão nem token).
-- **Plano e pagamento:** à vista, parcelado em 2–12×, metade agora e pagamento parcial (o saldo fica registrado). Checkout Pro do Mercado Pago com `installments`, webhook com assinatura validada, pagamento relido na API do provedor e estorno refletido na cobrança. Sem `MERCADOPAGO_ACCESS_TOKEN` e `MERCADOPAGO_WEBHOOK_SECRET` a tela diz que o pagamento não está configurado. Cobrança aberta pode ser **cancelada** (o que já foi pago continua registrado) e cobrança com pagamento aprovado tem **recibo** imprimível. Cada cobrança é avulsa: não há renovação automática.
-- **Entrega:** o estado de cada mensagem enviada (enviada, entregue, lida, falhou) é atualizado pelos webhooks do WAHA e da Meta.
-- **Status do sistema:** lê do ambiente o que está configurado (WhatsApp, IA, e-mail, pagamento) e a fila.
+## What works today
+
+- **Accounts and multi-tenancy:** sign-up, login (PBKDF2 + `HttpOnly`/`SameSite=Lax` cookie (`Secure` over https), session in D1), login rate limiting, password reset through a single-use link sent by direct SMTP or by n8n. Each account only ever sees its own business.
+- **Support flow:** waiting queue, take over, reply, internal note, resolve (with confirmation), hand back to the assistant, reopen; server-side search by name, phone and pet; the WhatsApp 24-hour window is enforced in the panel **and** on the server (outside it only an approved template can be sent).
+- **Answer engine:** greeting → call rules → approved answer → AI restricted to approved answers → no answer. A call rule does **not** create a gap; only an unanswered question does.
+- **Gap notebook:** groups similar questions, counts distinct customers, turns into an approved answer or gets ignored.
+- **Test the assistant:** a test chat running through the same engine as WhatsApp, flagged as a test, sending nothing.
+- **The assistant:** name, tone, greeting, hours, call rules and the team's WhatsApp number (gets a summary on every call).
+- **Reports and exports:** computed from period events (today, 7 and 30 days), with CSV; an **Export data** menu with conversations, answers, gaps and charges as CSV plus a per-business **JSON backup** (no passwords, sessions or tokens).
+- **Plan and payment:** pay in full, installments (2–12×), half now, or partial payment (the balance is recorded). Mercado Pago Checkout Pro with `installments`, signature-validated webhook, payment re-fetched from the provider's API and refunds reflected on the charge. Without `MERCADOPAGO_ACCESS_TOKEN` and `MERCADOPAGO_WEBHOOK_SECRET` the screen says payment isn't configured. An open charge can be **cancelled** (anything already paid stays recorded) and a charge with an approved payment has a printable **receipt**. Each charge is one-off: there is no automatic renewal.
+- **Delivery:** the state of every sent message (sent, delivered, read, failed) is updated by the WAHA and Meta webhooks.
+- **System status:** reads what is configured in the environment (WhatsApp, AI, e-mail, payment) plus the queue.
 
 <table>
   <tr>
-    <td><img src="prints/lacunas-1440.png" alt="Caderno de lacunas"></td>
-    <td><img src="prints/testar-1440.png" alt="Testar a assistente"></td>
+    <td><img src="prints/lacunas-1440.png" alt="Gap notebook"></td>
+    <td><img src="prints/testar-1440.png" alt="Test the assistant"></td>
   </tr>
   <tr>
-    <td><img src="prints/assistente-1440.png" alt="Configuração da assistente"></td>
-    <td><img src="prints/plano-1440.png" alt="Plano e pagamento"></td>
+    <td><img src="prints/assistente-1440.png" alt="Assistant settings"></td>
+    <td><img src="prints/plano-1440.png" alt="Plan and payment"></td>
   </tr>
 </table>
 
-No celular:
+On mobile:
 
-<img src="prints/conversas-390.png" alt="Conversas no celular" width="280"> <img src="prints/conversa-390.png" alt="Conversa aberta no celular" width="280">
+<img src="prints/conversas-390.png" alt="Conversations on mobile" width="280"> <img src="prints/conversa-390.png" alt="Open conversation on mobile" width="280">
 
 
-## Como rodar localmente
+## Running locally
 
-Requisitos: Node 22+ e npm. Nada é criado na Cloudflare: o `wrangler dev --local` usa um D1 local.
+Requirements: Node 22+ and npm. Nothing is created on Cloudflare: `wrangler dev --local` uses a local D1.
 
 ```bash
 npm ci
-cp .dev.vars.example .dev.vars        # defina APP_URL=http://127.0.0.1:8789
-npm run db:migrate:local              # aplica migrations/ no D1 local
+cp .dev.vars.example .dev.vars        # set APP_URL=http://127.0.0.1:8789
+npm run db:migrate:local              # applies migrations/ to the local D1
 npm run dev                           # http://127.0.0.1:8789
 ```
 
-Crie a sua conta em `/comecar.html`. Para ver o painel com dados fictícios (opcional, só no D1 local), rode `npm run seed:demo`: o comando mostra o e-mail e uma senha sorteada na hora, e o negócio aparece rotulado como **Dados de demonstração**.
+Create your account at `/comecar.html`. To see the panel with fictional data (optional, local D1 only), run `npm run seed:demo`: it prints the e-mail and a password drawn on the spot, and the business is labelled **Dados de demonstração** (demo data).
 
-## Configuração
+## Configuration
 
-Em desenvolvimento os valores vão no `.dev.vars`; em produção, `npx wrangler secret put <NOME>`. Os arquivos `.dev.vars.example` e `.env.example` têm só os nomes. Para gerar segredos: `openssl rand -hex 32`.
+In development values go in `.dev.vars`; in production, `npx wrangler secret put <NAME>`. `.dev.vars.example` and `.env.example` contain names only. To generate secrets: `openssl rand -hex 32`.
 
-| Variável | Quando | O que é e como obter |
+| Variable | When | What it is and how to get it |
 |---|---|---|
-| `APP_URL` | sempre (`[vars]` no `wrangler.toml`) | URL pública, sem barra no fim. Entra nos links de e-mail e no pagamento |
-| `OPENROUTER_API_KEY` | para a IA | openrouter.ai → Keys. Sem ela só valem as respostas aprovadas com palavra-chave batendo |
-| `OPENROUTER_MODEL` | opcional (`[vars]`) | Modelo (padrão `inclusionai/ling-3.0-flash`) |
-| `SMTP_HOST`, `SMTP_PORT` | e-mail por SMTP | Servidor do seu provedor de e-mail. `587` (STARTTLS, padrão) ou `465` (TLS). A Cloudflare bloqueia a porta 25 |
-| `SMTP_USER`, `SMTP_PASS` | e-mail por SMTP | Credencial SMTP (no Gmail, uma senha de app) |
-| `SMTP_FROM` | e-mail por SMTP | Remetente autorizado, `endereco@dominio` ou `Nome <endereco@dominio>` |
-| `N8N_EMAIL_URL` | e-mail pelo n8n | Webhook de produção do fluxo `dofri-email`. Só é usado sem `SMTP_HOST` |
-| `WAHA_WEBHOOK_HMAC_KEY` | provedor WAHA | Segredo que você gera; o mesmo no Worker e no `.env` do docker |
-| `N8N_OUTBOUND_URL` | provedor WAHA | Webhook de produção do fluxo `dofri-outbound` (envia as respostas) |
-| `N8N_OUTBOUND_SECRET` | com os fluxos do n8n | Segredo que você gera; o mesmo no Worker e no `.env` do docker |
-| `META_ACCESS_TOKEN` | provedor Meta | developers.facebook.com → seu app → WhatsApp. Use um token permanente de usuário do sistema |
-| `META_APP_SECRET` | provedor Meta | Configurações do app → Básico → Chave secreta |
-| `META_VERIFY_TOKEN` | provedor Meta | Texto que você gera e repete ao cadastrar o webhook |
-| `META_GRAPH_VERSION` | opcional (`[vars]`) | Versão fixada da Graph API |
-| `MERCADOPAGO_ACCESS_TOKEN` | para cobrar | mercadopago.com.br/developers → Suas integrações → Credenciais de produção |
-| `MERCADOPAGO_WEBHOOK_SECRET` | para cobrar | Mesma aplicação → Webhooks → assinatura secreta |
+| `APP_URL` | always (`[vars]` in `wrangler.toml`) | Public URL, no trailing slash. Used in e-mail links and payments |
+| `OPENROUTER_API_KEY` | for AI | openrouter.ai → Keys. Without it only approved answers with a keyword match are used |
+| `OPENROUTER_MODEL` | optional (`[vars]`) | Model (default `inclusionai/ling-3.0-flash`) |
+| `SMTP_HOST`, `SMTP_PORT` | e-mail via SMTP | Your e-mail provider's server. `587` (STARTTLS, default) or `465` (TLS). Cloudflare blocks port 25 |
+| `SMTP_USER`, `SMTP_PASS` | e-mail via SMTP | SMTP credential (on Gmail, an app password) |
+| `SMTP_FROM` | e-mail via SMTP | Authorised sender, `address@domain` or `Name <address@domain>` |
+| `N8N_EMAIL_URL` | e-mail via n8n | Production webhook of the `dofri-email` flow. Only used without `SMTP_HOST` |
+| `WAHA_WEBHOOK_HMAC_KEY` | WAHA provider | Secret you generate; the same in the Worker and in the docker `.env` |
+| `N8N_OUTBOUND_URL` | WAHA provider | Production webhook of the `dofri-outbound` flow (sends the replies) |
+| `N8N_OUTBOUND_SECRET` | with the n8n flows | Secret you generate; the same in the Worker and in the docker `.env` |
+| `META_ACCESS_TOKEN` | Meta provider | developers.facebook.com → your app → WhatsApp. Use a permanent system-user token |
+| `META_APP_SECRET` | Meta provider | App settings → Basic → App secret |
+| `META_VERIFY_TOKEN` | Meta provider | A string you generate and repeat when registering the webhook |
+| `META_GRAPH_VERSION` | optional (`[vars]`) | Pinned Graph API version |
+| `MERCADOPAGO_ACCESS_TOKEN` | to charge | mercadopago.com.br/developers → Your integrations → Production credentials |
+| `MERCADOPAGO_WEBHOOK_SECRET` | to charge | Same application → Webhooks → secret signature |
 
-Só no `.env` do docker: `DOFRI_URL` (URL que o WAHA chama; em produção, igual à `APP_URL`), `DOFRI_BUSINESS_ID` (aparece na tela de conexão), `WAHA_API_KEY` (você gera), `WAHA_DASHBOARD_USERNAME` (padrão `admin`), `WAHA_DASHBOARD_PASSWORD` (você gera) e `MAIL_FROM` (se o e-mail sair pelo n8n).
+Docker `.env` only: `DOFRI_URL` (URL WAHA calls; in production, same as `APP_URL`), `DOFRI_BUSINESS_ID` (shown on the connection screen), `WAHA_API_KEY` (you generate it), `WAHA_DASHBOARD_USERNAME` (default `admin`), `WAHA_DASHBOARD_PASSWORD` (you generate it) and `MAIL_FROM` (if e-mail goes through n8n).
 
-`OPENROUTER_API_BASE`, `META_API_BASE` e `MERCADOPAGO_API_BASE` existem para os testes apontarem a um servidor local; não defina em produção.
+`OPENROUTER_API_BASE`, `META_API_BASE` and `MERCADOPAGO_API_BASE` exist so tests can point at a local server; don't set them in production.
 
-**Produção, em resumo:** `APP_URL` em https (o cookie de sessão sai `Secure`), todos os provedores só por secrets do Worker, nenhuma `*_API_BASE`, e nada de `seed:demo` (o comando se recusa quando `NODE_ENV` ou `DOFRI_ENV` é `production`).
+**Production, in short:** `APP_URL` over https (session cookie is `Secure`), all providers only through Worker secrets, no `*_API_BASE`, and never `seed:demo` (it refuses to run when `NODE_ENV` or `DOFRI_ENV` is `production`).
 
 ## Deploy
 
-Requisitos: conta na Cloudflare (o plano Workers Paid é o indicado: o hash de senha passa do limite de CPU do plano gratuito) e um domínio.
+Requirements: a Cloudflare account (Workers Paid is the right plan: password hashing exceeds the free plan's CPU limit) and a domain.
 
 ```bash
 npm ci && npm run check && npm test
@@ -97,22 +99,22 @@ npx wrangler login
 npx wrangler d1 create dofri-db
 ```
 
-1. No `wrangler.toml`, descomente `database_id` e cole o id que o comando acima mostrou.
-2. Ainda no `wrangler.toml`, preencha `APP_URL` e, para usar o seu domínio, acrescente antes do primeiro bloco `[...]`:
+1. In `wrangler.toml`, uncomment `database_id` and paste the id printed above.
+2. Still in `wrangler.toml`, fill `APP_URL` and, to use your own domain, add this before the first `[...]` block:
 
    ```toml
-   routes = [{ pattern = "atendimento.seudominio.com.br", custom_domain = true }]
+   routes = [{ pattern = "support.yourdomain.com", custom_domain = true }]
    ```
 
-3. Aplique as migrations e publique:
+3. Apply the migrations and publish:
 
    ```bash
    npx wrangler d1 migrations apply dofri-db --remote
-   npm run build        # confere o pacote sem publicar
+   npm run build        # checks the bundle without publishing
    npx wrangler deploy
    ```
 
-4. Cadastre só os secrets que for usar (tabela acima), um por um:
+4. Store only the secrets you will use (table above), one by one:
 
    ```bash
    npx wrangler secret put OPENROUTER_API_KEY
@@ -131,114 +133,108 @@ npx wrangler d1 create dofri-db
    npx wrangler secret put MERCADOPAGO_WEBHOOK_SECRET
    ```
 
-5. Crie a sua conta em `<APP_URL>/comecar.html` e teste "Recuperar senha". Se o envio falhar, a tela mostra erro e o motivo fica em `npx wrangler tail`.
+5. Create your account at `<APP_URL>/comecar.html` and try "Recuperar senha" (password recovery). If sending fails, the screen shows an error and `npx wrangler tail` shows why.
 
-Não há cron nem fila para configurar.
+There is no cron or queue to configure.
 
 ### Webhooks
 
-| Provedor | URL | Onde cadastrar | Assinatura conferida |
+| Provider | URL | Where to register | Signature checked |
 |---|---|---|---|
-| WAHA | `<APP_URL>/api/webhooks/waha?negocio=<id>` | `docker-compose.yml` (já configurado) | `X-Webhook-Hmac` (HMAC-SHA512) |
-| Meta | `<APP_URL>/api/webhooks/meta` | Painel do app → WhatsApp → Configuração, campo `messages` | `X-Hub-Signature-256` |
-| Mercado Pago | `<APP_URL>/api/webhooks/mercadopago` | Suas integrações → Webhooks, evento **Pagamentos** | `x-signature` |
+| WAHA | `<APP_URL>/api/webhooks/waha?negocio=<id>` | `docker-compose.yml` (already set) | `X-Webhook-Hmac` (HMAC-SHA512) |
+| Meta | `<APP_URL>/api/webhooks/meta` | App dashboard → WhatsApp → Configuration, `messages` field | `X-Hub-Signature-256` |
+| Mercado Pago | `<APP_URL>/api/webhooks/mercadopago` | Your integrations → Webhooks, **Payments** event | `x-signature` |
 
-## WhatsApp: dois provedores
+## WhatsApp: two providers
 
-Cada negócio escolhe o provedor em **A assistente → Conexão do WhatsApp** (ou no passo 2 do cadastro).
+Each business picks its provider under **A assistente → Conexão do WhatsApp** (or in sign-up step 2).
 
 | | WAHA | Meta Cloud API |
 |---|---|---|
-| O que é | [WAHA](https://waha.devlike.pro/docs/), gateway self-hosted que usa o WhatsApp Web | API oficial do WhatsApp |
-| Para conectar | ler um QR code | conta business verificada na Meta e número cadastrado |
-| Risco | conexão **não oficial**: o número pode ser bloqueado | sem risco por conexão não oficial |
-| Fora das 24h | o Dofri só deixa enviar um modelo, que sai como texto | só modelo **aprovado pela Meta** (`type: template`) |
-| Entrada | `WAHA → Dofri` | `Meta → Dofri` |
-| Saída | `Dofri → n8n → WAHA` | `Dofri → Meta` |
+| What it is | [WAHA](https://waha.devlike.pro/docs/), a self-hosted gateway on top of WhatsApp Web | the official WhatsApp API |
+| To connect | scan a QR code | verified Meta business account and a registered number |
+| Risk | **unofficial** connection: the number can be blocked | no unofficial-connection risk |
+| Outside 24h | Dofri only allows a template, sent as text | only a **Meta-approved** template (`type: template`) |
+| Inbound | `WAHA → Dofri` | `Meta → Dofri` |
+| Outbound | `Dofri → n8n → WAHA` | `Dofri → Meta` |
 
-![Escolha do provedor de WhatsApp no painel](prints/conexao-1440.png)
+![Choosing the WhatsApp provider in the panel](prints/conexao-1440.png)
 
-### WAHA e n8n (docker compose)
+### WAHA and n8n (docker compose)
 
-Rode numa VPS ou máquina sempre ligada, depois do deploy e de criar a conta:
+Run on an always-on VPS or machine, after deploying and creating the account:
 
-1. `cp .env.example .env` e preencha (o identificador do negócio está na tela de conexão).
-2. `docker compose up -d` sobe o WAHA (`127.0.0.1:3000`) e o n8n (`127.0.0.1:5678`). De fora da VPS: `ssh -L 3000:127.0.0.1:3000 -L 5678:127.0.0.1:5678 usuario@vps`.
-3. No n8n, importe [`n8n/dofri-outbound.json`](n8n/dofri-outbound.json) e ative.
-4. Publique o webhook do n8n em HTTPS (proxy reverso ou Cloudflare Tunnel para a porta 5678, expondo só `/webhook/`) e use essa URL em `N8N_OUTBOUND_URL`: o Worker não alcança `localhost`.
-5. No painel do WAHA (`/dashboard`), inicie a sessão `default` e leia o QR code.
+1. `cp .env.example .env` and fill it (the business id is on the connection screen).
+2. `docker compose up -d` starts WAHA (`127.0.0.1:3000`) and n8n (`127.0.0.1:5678`). From outside the VPS: `ssh -L 3000:127.0.0.1:3000 -L 5678:127.0.0.1:5678 user@vps`.
+3. In n8n, import [`n8n/dofri-outbound.json`](n8n/dofri-outbound.json) and activate it.
+4. Publish the n8n webhook over HTTPS (reverse proxy or Cloudflare Tunnel to port 5678, exposing only `/webhook/`) and use that URL in `N8N_OUTBOUND_URL`: the Worker can't reach `localhost`.
+5. In the WAHA dashboard (`/dashboard`), start the `default` session and scan the QR code.
 
-Para o e-mail sair pelo n8n em vez do SMTP direto: importe também `dofri-email.json`, crie a credencial `SMTP Dofri`, preencha `MAIL_FROM` e defina `N8N_EMAIL_URL`.
+To send e-mail through n8n instead of direct SMTP: also import `dofri-email.json`, create the `SMTP Dofri` credential, fill `MAIL_FROM` and set `N8N_EMAIL_URL`.
 
-Em desenvolvimento, use `DOFRI_URL=http://host.docker.internal:8789`, rode `npm run dev -- --ip 0.0.0.0` e aponte `N8N_OUTBOUND_URL` para `http://localhost:5678/webhook/dofri-outbound`.
+In development, use `DOFRI_URL=http://host.docker.internal:8789`, run `npm run dev -- --ip 0.0.0.0` and point `N8N_OUTBOUND_URL` at `http://localhost:5678/webhook/dofri-outbound`.
 
-As imagens estão fixadas no `docker-compose.yml` (engine NOWEB do WAHA, sem navegador); atualize de propósito e rode os testes. Uma sessão do WAHA atende um negócio.
+Images are pinned in `docker-compose.yml` (WAHA NOWEB engine, no browser); upgrade on purpose and run the tests. One WAHA session serves one business.
 
 ### Meta Cloud API
 
-1. Crie o app na Meta com o produto WhatsApp e cadastre `META_ACCESS_TOKEN`, `META_APP_SECRET` e `META_VERIFY_TOKEN`.
-2. Aponte o webhook para `<APP_URL>/api/webhooks/meta`, com o mesmo token de verificação, e assine o campo `messages`.
-3. No Dofri, escolha **Meta Cloud API** e informe o `phone_number_id`.
-4. Aprove os modelos no painel da Meta e registre o nome e o idioma de cada um na mesma tela. `{{nome}}` no texto do Dofri corresponde à variável `{{1}}` do modelo.
+1. Create a Meta app with the WhatsApp product and store `META_ACCESS_TOKEN`, `META_APP_SECRET` and `META_VERIFY_TOKEN`.
+2. Point the webhook at `<APP_URL>/api/webhooks/meta`, with the same verify token, and subscribe to the `messages` field.
+3. In Dofri, choose **Meta Cloud API** and enter the `phone_number_id`.
+4. Get templates approved in Meta and register each name and language on the same screen. `{{nome}}` in Dofri's text maps to the template's `{{1}}` variable.
 
-O D1 guarda só o que não é segredo. Token, app secret e token de verificação são secrets do Worker, então **uma instalação atende um app da Meta**; cada `phone_number_id` pertence a um único negócio.
+D1 only stores non-secrets. Access token, app secret and verify token are Worker secrets, so **one installation serves one Meta app**; each `phone_number_id` belongs to a single business.
 
-Limites atuais: só mensagens de texto; o aviso de chamado para o número da equipe é texto livre, então pela Meta só chega se esse número escreveu nas últimas 24 horas. Os provedores são testados com dublês: valide com o seu número antes de abrir para clientes.
+Current limits: text messages only; the call notice to the team number is free text, so through Meta it only arrives if that number wrote in the last 24 hours. The providers are tested against stand-ins: validate with your own number before opening to customers.
 
-## Arquitetura
+## Architecture
 
 ```
-public/                páginas estáticas + JS vanilla (módulos em window.DOFRI) — servidas como assets do Worker; fontes, ícones e marca vêm de scripts/build-assets.mjs
-src/index.ts           Hono: monta as rotas e protege as páginas do painel (sem sessão → login)
-src/routes/            borda HTTP: valida o corpo com zod e chama os serviços
-src/engine/            motor de resposta puro (regras, casamento, IA restrita) — sem acesso a banco
-src/providers/         WAHA e Meta Cloud API atrás de uma interface única
-src/mail/              SMTP direto (cloudflare:sockets) ou fluxo do n8n
-src/services/          casos de uso (conversas, lacunas, respostas, relatórios, eventos)
-src/auth/  src/billing/ sessão e senha · planos, parcelas, cancelamento, recibo, Mercado Pago
-src/services/export.ts CSV e backup JSON por negócio
-src/db/schema.ts       Drizzle ORM sobre D1; migrations/ geradas pelo drizzle-kit
-scripts/seed/          dados fictícios do seed opcional (fora do bundle do Worker)
-n8n/  docker-compose   fluxos importáveis e stack do WAHA + n8n
+public/                static pages + vanilla JS (modules on window.DOFRI) — served as Worker assets
+src/index.ts           Hono: mounts routes and guards the panel pages (no session → login)
+src/routes/            HTTP edge: validates bodies with zod and calls services
+src/engine/            pure answer engine (rules, matching, restricted AI) — no database access
+src/providers/         WAHA and Meta Cloud API behind a single interface
+src/mail/              direct SMTP (cloudflare:sockets) or the n8n flow
+src/services/          use cases (conversations, gaps, answers, reports, events)
+src/auth/  src/billing/ session and password · plans, installments, cancellation, receipt, Mercado Pago
+src/services/export.ts CSV and JSON backup per business
+src/db/schema.ts       Drizzle ORM over D1; migrations/ generated by drizzle-kit
+scripts/seed/          fictional data for the optional seed (not in the Worker bundle)
+n8n/  docker-compose   importable flows and the WAHA + n8n stack
 ```
 
-Decisões que valem saber:
+Decisions worth knowing:
 
-- **Motor sem banco.** `decide()` recebe texto, configuração e respostas e devolve uma decisão. É por isso que o chat de teste e o WhatsApp usam exatamente o mesmo caminho.
-- **A IA nunca inventa.** O modelo recebe só as respostas aprovadas e precisa devolver o `answerId` que usou; id desconhecido vira "sem resposta".
-- **Lacuna ≠ chamado por regra.** Reclamação, pedido de humano e valor acima do limite chamam a equipe sem poluir o caderno.
-- **Painel e servidor aplicam as mesmas regras.** A janela de 24 horas e a confirmação de "resolver" são checadas na API, não só no navegador.
-- **Pagamento sem confiar no corpo do webhook.** A assinatura é validada e o pagamento é relido na API do Mercado Pago antes de qualquer baixa; repetir o webhook não soma duas vezes.
-- **Telas sem controle morto.** Regras que não são configuráveis (pergunta sem resposta sempre chama a equipe; preço só do que está aprovado) aparecem como aviso, não como interruptor. `/estados.html` virou o **Status do sistema**, lido do ambiente real.
+- **Database-free engine.** `decide()` takes text, settings and answers and returns a decision. That's why the test chat and WhatsApp share exactly the same path.
+- **The AI never invents.** The model only sees approved answers and must return the `answerId` it used; an unknown id becomes "no answer".
+- **Gap ≠ call by rule.** Complaints, requests for a human and amounts over the limit call the team without polluting the notebook.
+- **Panel and server enforce the same rules.** The 24-hour window and the "resolve" confirmation are checked in the API, not just in the browser.
+- **Payments never trust the webhook body.** The signature is validated and the payment is re-fetched from Mercado Pago before any credit; replaying the webhook doesn't add twice.
+- **No dead controls.** Non-configurable rules (an unanswered question always calls the team; prices only come from approved answers) are shown as notes, not toggles. `/estados.html` became the **System status** page, read from the real environment.
 
-## Testes
+## Tests
 
 ```bash
 npm run check       # tsc --noEmit + eslint
-npm test            # Vitest: unidade e integração contra um D1 em memória (Miniflare)
-npm run test:e2e    # Playwright: sobe wrangler dev --local com D1 migrado + seed e dublês de n8n, WAHA, Graph API, OpenRouter e Mercado Pago
-npm run screenshots # regenera prints/, public/assets/og.png e os ícones do PWA (npm run dev + seed:demo, com SEED_DEMO_PASSWORD igual nos dois)
-npm run assets      # regenera fontes locais, ícones lucide e a marca a partir dos pacotes
+npm test            # Vitest: unit and integration against an in-memory D1 (Miniflare)
+npm run test:e2e    # Playwright: boots wrangler dev --local with migrated + seeded D1 and n8n, WAHA, Graph API, OpenRouter and Mercado Pago stand-ins
+npm run screenshots # regenerates prints/, public/assets/og.png and the PWA icons (npm run dev + seed:demo, same SEED_DEMO_PASSWORD in both)
+npm run assets      # regenerates local fonts, lucide icons and the brand mark from the packages
 ```
 
-- **Vitest (106 testes):** provedores WAHA e Meta (fixtures, verificação, assinatura, status ignorado, texto × modelo), motor de resposta, chamado × lacuna, janela de 24 horas, sugestões, busca, autenticação (cadastro, expiração, limite de tentativas, redefinição de senha por SMTP e n8n), cliente SMTP, HMAC do WAHA, estados de entrega, estorno, parcelas e pagamento parcial, assinatura do webhook, idempotência da baixa, isolamento entre negócios, jornada completa pelas rotas (resposta aprovada → lacuna → chamado → relatório → exportação → cobrança, cancelamento e recibo) e guarda do seed.
-- **Playwright (89 testes):** fluxos completos (escolha do provedor, entrada pelos dois webhooks, resposta na janela, modelo aprovado fora dela, onboarding, login, recuperação de senha pelo n8n, mensagem recebida → resposta com fonte → chamado → assumir → responder → nota → resolver com confirmação, busca, lacuna → resposta, chat de teste, plano parcelado e parcial com webhook) e **qualidade em 1440, 1366, 768 e 390 px** nas 13 telas: sem erro de console, sem rolagem horizontal, sem requisição externa, contraste AA (axe) e alvos de toque ≥ 44 px no celular/tablet. As capturas da execução ficam em `capturas/` (ignorada pelo git).
-- Nenhum teste chama serviços externos: provedores, IA e SMTP são servidores de mentira locais.
+- **Vitest (106 tests):** WAHA and Meta providers (fixtures, verification, signature, ignored statuses, text vs. template), answer engine, call × gap, 24-hour window, suggestions, search, authentication (sign-up, expiry, rate limiting, password reset via SMTP and n8n), SMTP client, WAHA HMAC, delivery states, refunds, installments and partial payment, webhook signature, idempotent credit, tenant isolation, full journey across routes (approved answer → gap → call → report → export → charge, cancellation and receipt) and seed guard.
+- **Playwright (89 tests):** full flows (provider choice, inbound through both webhooks, reply inside the window, approved template outside it, onboarding, login, password reset through n8n, incoming message → sourced answer → call → take over → reply → note → resolve with confirmation, search, gap → answer, test chat, installment and partial plans with webhook) and **quality at 1440, 1366, 768 and 390 px** across the 13 screens: no console errors, no horizontal scroll, no external requests, AA contrast (axe) and touch targets ≥ 44 px on phone/tablet. Run captures go to `capturas/` (git-ignored).
+- No test calls an external service: providers, AI and SMTP are local stand-ins.
 
-## Licença
+## License
 
 [MIT](LICENSE).
 
-## Identidade e licenças de terceiros
+## Identity and third-party licences
 
-Paleta "balcão da loja" (verde-garrafa `#0B3D2E`, etiqueta `#F2C230`, papel `#F8F6EF`), Libre Franklin e JetBrains Mono (OFL) embutidas em `public/fonts/`, ícones do [lucide](https://lucide.dev) (ISC). As licenças ficam ao lado dos arquivos. Decisões de design em [`docs/diferenciacao.md`](docs/diferenciacao.md).
+"Shop counter" palette (bottle green `#0B3D2E`, price-tag yellow `#F2C230`, paper `#F8F6EF`), Libre Franklin and JetBrains Mono (OFL) bundled in `public/fonts/`, [lucide](https://lucide.dev) icons (ISC). Licence files sit next to the assets. Design decisions in [`docs/diferenciacao.md`](docs/diferenciacao.md).
 
-## Ecossistema
+## Ecosystem
 
-Funciona completo sozinho. Integração declarada, onde há fluxo real: pedido
-fechado na conversa vira lead/cliente no hub de conversa (Ostiva)
-(`pedido.criado`, `lead.criado`) e cobrança paga sai como evento assinado
-pelo barramento de webhooks (Nuncia), por exemplo `cobranca.paga`. WhatsApp
-é o canal principal. Hoje o produto é conectável pela API HTTP e pelos
-webhooks de canal/pagamento; o conector entre produtos ainda não está
-implementado e nenhuma tela depende dele.
+It runs fully on its own. Declared integration, where there is a real flow: an order closed in the conversation becomes a lead/customer in the conversation hub (Ostiva) (`pedido.criado`, `lead.criado`), and a paid charge goes out as a signed event through the webhooks bus (Nuncia), for example `cobranca.paga`. WhatsApp is the primary channel. Today the product is connectable through the HTTP API and the channel/payment webhooks; the connector between products is not implemented yet and no screen depends on it.

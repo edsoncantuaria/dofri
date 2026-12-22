@@ -4,7 +4,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-f38020)
 
-**English** · [Português](README.md)
+**[English](README.md)** · [Português](README.pt-BR.md) · [Español](README.es.md)
 
 **A WhatsApp bot for neighbourhood shops: it answers prices, opening hours and catalogue questions with what the owner approved, and calls the owner when needed.**
 
