@@ -1,4 +1,4 @@
-/* Vozra — destinos da barra: menu "Mais" (destinos secundários), ponto de status e indicador deslizante */
+/* Vozra — destinos da sidebar: ponto de status, menu em botão e indicador vertical deslizante */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc } = S;
@@ -11,27 +11,16 @@
 
   const linkHtml = (i, ativa) => `
     <a class="destino ${ativa === i.id ? 'ativo' : ''}" href="${i.href}" data-nav="${i.id}" ${ativa === i.id ? 'aria-current="page"' : ''}>
-      <span>${esc(i.label)}</span>${i.ponto ? pontoHtml(i) : ''}
+      ${ico(i.icone)}<span>${esc(i.label)}</span>${i.ponto ? pontoHtml(i) : ''}
     </a>`;
 
-  const itemMenuHtml = (i, ativa) => `
-    <a class="conta-item ${ativa === i.id ? 'ativo' : ''}" role="menuitem" href="${i.href}" ${ativa === i.id ? 'aria-current="page"' : ''}>${ico(i.icone)}<span>${esc(i.label)}</span></a>`;
-
-  /* Secundários aparecem em linha na faixa de duas linhas e recolhem em "Mais" na faixa única (CSS decide qual) */
-  function destinosHtml(principais, secundarios, ativa) {
-    const dentro = secundarios.some(i => i.id === ativa);
+  function destinosHtml(principais, operacao, ativa) {
+    const itens = lista => lista.map(i => `<li>${linkHtml(i, ativa)}</li>`).join('');
     return `
       <li class="destino-pilula" aria-hidden="true"></li>
-      ${principais.map(i => `<li>${linkHtml(i, ativa)}</li>`).join('')}
-      ${secundarios.map(i => `<li class="destino-sec">${linkHtml(i, ativa)}</li>`).join('')}
-      <li class="destino-mais">
-        <button type="button" class="destino destino-mais-botao ${dentro ? 'ativo' : ''}" id="btn-mais-destinos" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-mais-destinos" ${dentro ? 'aria-current="true"' : ''}>
-          <span>Mais</span>${ico('chevron')}
-        </button>
-        <div class="conta-menu destino-menu" id="menu-mais-destinos" role="menu" aria-label="Mais destinos" hidden>
-          ${secundarios.map(i => itemMenuHtml(i, ativa)).join('')}
-        </div>
-      </li>`;
+      ${itens(principais)}
+      <li class="destino-grupo">Operação</li>
+      ${itens(operacao)}`;
   }
 
   /* Menu em botão: abre/fecha, foco no primeiro item, setas, Esc devolve o foco e clique fora fecha */
@@ -54,53 +43,49 @@
     });
   }
 
-  /* Indicador deslizante: só transform. Entre telas (cada tela é uma página), guarda o destino anterior
+  /* Indicador vertical: só transform. Entre telas (cada tela é uma página), guarda o destino anterior
      e desliza dele até o atual; sem histórico ou com movimento reduzido, assenta direto. */
   const visivel = (lista, seletor) => [...lista.querySelectorAll(seletor)].find(el => el.offsetParent !== null) || null;
-  /* Posição relativa à lista (o botão "Mais" vive dentro de um li posicionado, então offsetLeft não serve) */
   function medir(lista, el) {
     const l = lista.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    return { x: r.left - l.left + lista.scrollLeft, y: r.top - l.top + lista.scrollTop, w: r.width, h: r.height };
+    return { y: r.top - l.top + lista.scrollTop, h: r.height };
   }
 
   function assentar(pilula, m) {
-    Object.assign(pilula.style, { width: `${m.w}px`, top: `${m.y + m.h - 2}px`, transform: `translateX(${m.x}px)` });
+    Object.assign(pilula.style, { height: `${m.h}px`, transform: `translateY(${m.y}px)` });
   }
 
   function deslizar(lista, pilula, de, para) {
     lista.dataset.pilula = 'anda';
-    const quadros = [
-      { transform: `translateX(${de.x}px) scaleX(${de.w / para.w})` },
-      { transform: `translateX(${para.x}px) scaleX(1)` },
-    ];
+    const quadros = [{ transform: `translateY(${de.y}px)` }, { transform: `translateY(${para.y}px)` }];
     const fim = () => { delete lista.dataset.pilula; };
     const anim = pilula.animate(quadros, { duration: DURACAO_MS, easing: EASE });
     anim.addEventListener('finish', fim);
     anim.addEventListener('cancel', fim);
   }
 
-  function ligarPilula(lista, ativa, idsMais) {
+  function ligarDestinos(lista, ativa) {
     const pilula = lista.querySelector('.destino-pilula');
-    const alvoDe = id => visivel(lista, `a[data-nav="${id}"]`) || (idsMais.includes(id) ? visivel(lista, '.destino-mais-botao') : null);
+    const alvoDe = id => visivel(lista, `a[data-nav="${id}"]`);
+    const anterior = sessionStorage.getItem(CHAVE_ANTERIOR);
+    if (ativa) sessionStorage.setItem(CHAVE_ANTERIOR, ativa);
+    /* Fonte carregando, volta ao desktop ou nome da assistente mudam as medidas: reassenta */
+    const reassentar = new ResizeObserver(() => {
+      const atual = ativa && alvoDe(ativa);
+      if (!atual) return;
+      lista.classList.add('com-pilula');
+      assentar(pilula, medir(lista, atual));
+    });
+    reassentar.observe(lista);
+    lista.querySelectorAll('.destino').forEach(el => reassentar.observe(el));
     const alvo = ativa && alvoDe(ativa);
     if (!alvo) return;
     lista.classList.add('com-pilula');
     const para = medir(lista, alvo);
     assentar(pilula, para);
-    const anterior = sessionStorage.getItem(CHAVE_ANTERIOR);
-    sessionStorage.setItem(CHAVE_ANTERIOR, ativa);
     const origem = anterior && anterior !== ativa ? alvoDe(anterior) : null;
-    if (origem && origem !== alvo && !S.reduzMovimento()) deslizar(lista, pilula, medir(lista, origem), para);
-    /* Fonte carregando, troca de faixa (breakpoint) ou nome da assistente mudam as medidas: reassenta */
-    const reassentar = new ResizeObserver(() => { const atual = alvoDe(ativa); if (atual) assentar(pilula, medir(lista, atual)); });
-    reassentar.observe(lista);
-    lista.querySelectorAll('.destino').forEach(el => reassentar.observe(el));
-  }
-
-  function ligarDestinos(lista, ativa, idsMais) {
-    ligarMenu(lista.querySelector('#btn-mais-destinos'), lista.querySelector('#menu-mais-destinos'), '.destino-mais');
-    ligarPilula(lista, ativa, idsMais);
+    if (origem && !S.reduzMovimento()) deslizar(lista, pilula, medir(lista, origem), para);
   }
 
   const atualizarPonto = (id, aberto) => {

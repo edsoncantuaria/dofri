@@ -107,6 +107,7 @@
   }
   function limitar() {
     while (fio.children.length > 6) fio.removeChild(fio.firstElementChild);
+    fio.scrollTop = fio.scrollHeight;
   }
   var ocupado = false;
   function perguntar(texto) {
@@ -120,6 +121,7 @@
     pontos.setAttribute('aria-hidden', 'true');
     pontos.innerHTML = '<i></i><i></i><i></i>';
     if (!reduzido) fio.appendChild(pontos);
+    fio.scrollTop = fio.scrollHeight;
     var achou = acharResposta(texto);
     depois(850, function () {
       pontos.remove();
@@ -219,6 +221,7 @@
       cartao.setAttribute('data-estado', 'aprovada');
       var selo = $('lacuna-selo');
       selo.setAttribute('data-tipo', 'ok');
+      selo.classList.add('carimbo');
       $('lacuna-selo-texto').textContent = 'Resposta aprovada · Encomendas';
       $('lacuna-resposta').disabled = true;
       aprovar.disabled = true;
@@ -240,6 +243,7 @@
       var selo = $('chamado-selo');
       selo.setAttribute('data-tipo', 'ok');
       selo.innerHTML = '<span class="selo-ico"></span><span>Com a equipe</span>';
+      selo.classList.add('carimbo');
       document.querySelector('.chamado-cartao').setAttribute('data-estado', 'assumido');
       $('chamado-nota').textContent = 'Conversa assumida. A assistente fica em silêncio até a equipe devolver ou resolver.';
       assumir.disabled = true;

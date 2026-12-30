@@ -93,7 +93,8 @@ test.describe('preview do split view em 1440px', () => {
     expect(topo.padding).toBeGreaterThanOrEqual(24);
   });
 
-  test('faixa de balcão fica fixa no topo e a página longa rola por baixo dela', async ({ page }) => {
+  test('sidebar continua fixa no topo enquanto a página longa rola', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 500 });
     await entrarDemo(page);
     await page.goto('/relatorios.html');
     await page.waitForLoadState('networkidle');
@@ -104,7 +105,7 @@ test.describe('preview do split view em 1440px', () => {
     });
     expect(r.rolou, 'a página precisa ser longa o bastante para rolar').toBeGreaterThan(0);
     expect(r.topo).toBe(0);
-    expect(r.largura).toBe(r.viewport);
+    expect(r.largura).toBe(232);
     expect(r.fundo).toBe('rgb(255, 255, 255)');
   });
 });

@@ -22,7 +22,7 @@
 .msg-bot .msg-meta, .msg-humano .msg-meta { justify-content: flex-end; }
 .msg-nota { align-self: center; max-width: 92%; width: 100%; }
 .so-mobile { display: none; }
-@media (max-width: 860px) { .so-mobile { display: block; } }
+@media (max-width: 959px) { .so-mobile { display: block; } }
 
 .balao {
   position: relative;

@@ -1,11 +1,11 @@
 /* Vozra — ícones, plural e markdown seguro das respostas aprovadas */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
-  /* Ícones: só do pacote lucide-static (public/js/icones.js, produzido por scripts/build-assets.mjs). */
+  /* Ícones: só do pacote @phosphor-icons/core (public/js/icones.js, produzido por scripts/build-assets.mjs). */
   const ICONES = global.DOFRI_ICONES || {};
   function ico(nome) {
     const interior = ICONES[nome];
-    return interior ? `<svg class="ico${nome.startsWith('sineta') ? ' sineta-ico' : ''}" viewBox="0 0 24 24" aria-hidden="true">${interior}</svg>` : '';
+    return interior ? `<svg class="ico${nome.startsWith('sineta') ? ' sineta-ico' : ''}" viewBox="0 0 256 256" aria-hidden="true">${interior}</svg>` : '';
   }
 
   /* Única função de singular/plural do app: plural(1, 'mensagem', 'mensagens') → "1 mensagem" */

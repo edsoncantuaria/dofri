@@ -6,9 +6,9 @@ const entrarDemo = async (page: Page): Promise<void> => {
   expect(login.ok()).toBe(true);
 };
 
-const alturaFaixa = (page: Page): Promise<number> => page.locator('#app-faixa').evaluate((el) => el.getBoundingClientRect().height);
+const DESTINOS = ['Conversas', 'Respostas', 'Lacunas', 'Testar Bia', 'A Bia', 'Relatórios'];
 
-test.describe('navegação: sem número, ponto de status e menu Mais', () => {
+test.describe('navegação: sidebar sem número e ponto de status', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   test('menu e abas sem contador; ponto só quando há lacuna aberta e atualiza ao vivo', async ({ page, request }) => {
@@ -38,63 +38,81 @@ test.describe('navegação: sem número, ponto de status e menu Mais', () => {
     await expect(page.locator('#tab-abertas')).toHaveText('Abertas');
   });
 
-  test('faixa única no desktop: secundários recolhem em Mais (abre, Esc, clique fora, destino ativo indicado)', async ({ page }) => {
+  for (const [largura, altura] of [[1440, 900], [960, 700]] as const) {
+    test(`sidebar fixa de 232 px em ${largura}px: seis destinos visíveis, sem número e sem Plano`, async ({ page }) => {
+      await page.setViewportSize({ width: largura, height: altura });
+      await entrarDemo(page);
+      await page.goto('/relatorios.html');
+      await page.waitForLoadState('networkidle');
+
+      const lista = page.locator('#faixa-destinos');
+      for (const nome of DESTINOS) await expect(lista.getByRole('link', { name: new RegExp(`^${nome}`) })).toBeVisible();
+      await expect(lista.getByRole('link')).toHaveCount(DESTINOS.length);
+      for (const texto of await lista.getByRole('link').allTextContents()) expect(texto).not.toMatch(/\d/);
+      await expect(lista.locator('.destino-grupo')).toHaveText('Operação');
+      await expect(page.locator('#app-faixa a[href="plano.html"]:not(#conta-menu a)')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Mais', exact: true })).toBeHidden();
+      await expect(lista.locator('[aria-current="page"]')).toContainText('Relatórios');
+
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const caixa = await page.locator('#app-faixa').boundingBox();
+      expect(caixa).toMatchObject({ x: 0, width: 232, height: altura });
+      expect(Math.abs(caixa?.y ?? 99)).toBeLessThan(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+
+      // o CTA da tela fica no topo direito da área principal, sem cobrir o cabeçalho
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const cta = await page.locator('.app-main > #faixa-cta .btn').boundingBox();
+      const main = await page.locator('.app-main').boundingBox();
+      expect((main?.x ?? 0) + (main?.width ?? 0) - ((cta?.x ?? 0) + (cta?.width ?? 0))).toBeLessThanOrEqual(25);
+      expect(cta?.x ?? 0).toBeGreaterThan(232);
+    });
+  }
+
+  test('conversa: entre 960 e 1099 px fica em coluna única, sem o painel lateral cobrir o chat', async ({ page }) => {
+    await page.setViewportSize({ width: 960, height: 720 });
     await entrarDemo(page);
     await page.goto('/conversas.html');
-    await page.waitForLoadState('networkidle');
-
-    const unica = await alturaFaixa(page);
-    expect(unica, 'faixa em uma linha').toBeLessThan(80);
-    const lista = page.locator('#faixa-destinos');
-    await expect(lista.getByRole('link', { name: /^Respostas/ })).toBeVisible();
-    await expect(lista.getByRole('link', { name: /^Lacunas/ })).toBeVisible();
-    await expect(lista.getByRole('link', { name: 'Relatórios' })).toBeHidden();
-
-    const mais = page.getByRole('button', { name: 'Mais', exact: true });
-    await expect(mais).toHaveAttribute('aria-expanded', 'false');
-    await mais.click();
-    await expect(mais).toHaveAttribute('aria-expanded', 'true');
-    const menu = page.getByRole('menu', { name: 'Mais destinos' });
-    await expect(menu.getByRole('menuitem')).toHaveCount(3);
-    await expect(menu.getByRole('menuitem').first()).toBeFocused();
-
-    await page.keyboard.press('Escape');
-    await expect(menu).toBeHidden();
-    await expect(mais).toBeFocused();
-
-    await mais.click();
-    await page.locator('h1').click();
-    await expect(menu).toBeHidden();
-
-    // destino ativo dentro do Mais: botão marcado e item com aria-current
-    await mais.click();
-    await menu.getByRole('menuitem', { name: 'Relatórios' }).click();
-    await page.waitForURL(/\/relatorios/);
-    const maisAtivo = page.getByRole('button', { name: 'Mais', exact: true });
-    await expect(maisAtivo).toHaveClass(/ativo/);
-    await expect(maisAtivo).toHaveAttribute('aria-current', 'true');
-    await expect.poll(async () => {
-      const pilula = await page.locator('.destino-pilula').boundingBox();
-      const alvo = await maisAtivo.boundingBox();
-      return pilula && alvo ? Math.abs(pilula.x - alvo.x) + Math.abs(pilula.width - alvo.width) : 999;
-    }, 'indicador sob o botão Mais').toBeLessThan(2);
-    await maisAtivo.click();
-    await expect(page.getByRole('menuitem', { name: 'Relatórios' })).toHaveAttribute('aria-current', 'page');
+    await page.locator('[data-conv-id]').first().click();
+    const id = await page.locator('[data-conv-id]').first().getAttribute('data-conv-id');
+    await page.goto(`/conversa.html?id=${id}`);
+    await expect(page.locator('#conv-mensagens .msg').first()).toBeVisible();
+    const chat = (await page.locator('.chat-box').boundingBox())!;
+    const lateral = (await page.locator('#conv-lateral').boundingBox())!;
+    expect(chat.height).toBeGreaterThan(300);
+    expect(lateral.y).toBeGreaterThanOrEqual(chat.y + chat.height);
   });
 
-  test('abaixo de 1360 px a faixa tem duas linhas e todos os destinos ficam em linha, sem Mais', async ({ page }) => {
-    await page.setViewportSize({ width: 1200, height: 800 });
+  test('menu da conta abre inteiro dentro da janela, acima do botão, e fecha com Esc', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 600 });
     await entrarDemo(page);
     await page.goto('/conversas.html');
     await page.waitForLoadState('networkidle');
-    expect(await alturaFaixa(page), 'faixa em duas linhas').toBeGreaterThan(100);
-    await expect(page.getByRole('button', { name: 'Mais', exact: true })).toBeHidden();
-    for (const nome of ['Relatórios', /^Testar/, /^A Bia/]) {
-      await expect(page.locator('#faixa-destinos').getByRole('link', { name: nome })).toBeVisible();
-    }
-    // nada recortado na faixa
-    const corte = await page.locator('#faixa-destinos').evaluate((el) => el.scrollWidth - el.clientWidth);
-    expect(corte).toBeLessThanOrEqual(0);
+    const botao = page.locator('#btn-conta');
+    await botao.click();
+    const menu = page.locator('#conta-menu');
+    await expect(menu.getByRole('menuitem')).toHaveText(['Plano e pagamento', 'Status do sistema', 'Página inicial', 'Sair']);
+    for (const item of await menu.getByRole('menuitem').all()) await expect(item).toBeInViewport({ ratio: 1 });
+    // nada por cima nem cortado: o ponto central de cada item é o próprio item
+    const cobertos = await menu.getByRole('menuitem').evaluateAll((itens) => itens.filter((el) => {
+      const r = el.getBoundingClientRect();
+      return !el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    }).length);
+    expect(cobertos).toBe(0);
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(botao).toBeFocused();
+  });
+
+  test('no celular o CTA volta ao cabeçalho e a sidebar dá lugar à barra inferior', async ({ page }) => {
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await entrarDemo(page);
+    await page.goto('/respostas.html');
+    await expect(page.locator('.app-main > #faixa-cta #btn-nova-resp')).toBeVisible();
+    await page.setViewportSize({ width: 959, height: 800 });
+    await expect(page.locator('#app-faixa > #faixa-cta #btn-nova-resp')).toBeVisible();
+    await expect(page.locator('#faixa-destinos')).toBeHidden();
+    await expect(page.locator('#app-mobile-nav')).toBeVisible();
   });
 });
 
@@ -118,7 +136,7 @@ test.describe('plano e pagamento no menu da conta', () => {
   }
 });
 
-test.describe('indicador deslizante do destino ativo', () => {
+test.describe('indicador vertical do destino ativo', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   const espiar = (page: Page): Promise<void> => page.addInitScript(() => {
@@ -139,7 +157,7 @@ test.describe('indicador deslizante do destino ativo', () => {
     await expect.poll(async () => {
       const pilula = await page.locator('.destino-pilula').boundingBox();
       const alvo = await ativo.boundingBox();
-      return pilula && alvo ? Math.abs(pilula.x - alvo.x) + Math.abs(pilula.width - alvo.width) : 999;
+      return pilula && alvo ? Math.abs(pilula.y - alvo.y) + Math.abs(pilula.height - alvo.height) + Math.abs(pilula.width - 3) : 999;
     }).toBeLessThan(2);
   };
 

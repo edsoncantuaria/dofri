@@ -23,19 +23,19 @@
     "mono": "IBM Plex Mono 400/500 (preço, horário, contador, código)",
     "origem": "pacotes @fontsource-variable/instrument-sans e @fontsource/ibm-plex-mono copiados para public/fonts por scripts/build-assets.mjs, licenças OFL ao lado, zero CDN"
   },
-  "icone": "message-square-check do lucide-static em branco sobre quadrado borgonha arredondado (public/favicon.svg); ícones de UI só do pacote lucide-static",
+  "icone": "chat-circle-dots do Phosphor (peso regular) em branco sobre quadrado borgonha rx 10 (public/favicon.svg); ícones de UI só do pacote @phosphor-icons/core (MIT)",
   "fingerprint": {
-    "layout_composicao": "Landing: hero claro em duas colunas (manchete à esquerda, prova de conversa à direita), fila que assenta, prateleira de preços com pedido, lacuna virando resposta, chamado com resumo, planos, perguntas. App: barra superior clara com busca central; Conversas = lista com fio em gaveta; A assistente em abas.",
+    "layout_composicao": "Landing: editorial centralizada (cabeçalho em coluna de 760px) sobre palco com foto real de balcão e a conversa em formato de celular sobreposta à direita; depois fila que assenta, prateleira de preços com pedido, lacuna virando resposta, chamado com resumo, planos, perguntas. App: sidebar esquerda fixa de 232px + área de trabalho; Conversas = lista com fio em gaveta; A assistente em abas.",
     "tipografia": "Instrument Sans 600/700 + IBM Plex Mono para preço, horário e código",
     "cor_campo": "neutro claro com fios de 1px; um único acento borgonha",
     "forma": "raio 3 a 4 em tudo; pílula só em chip de status; sombra curta só em elemento elevado",
-    "navegacao": "barra superior branca com filete deslizante no destino ativo; celular: barra inferior branca e folha Mais",
-    "movimento": "mensagens assentando na rolagem, filete deslizante, entradas curtas de menu, modal e gaveta (só transform/opacity)"
+    "navegacao": "sidebar esquerda branca fixa (232px) com grupo Operação, conta no rodapé e filete vertical de 3px deslizante no destino ativo; CTA no topo direito da área principal; celular: cabeçalho compacto, barra inferior branca e folha Mais",
+    "movimento": "carimbo de fonte citada (selo assenta em 220ms) quando uma resposta aprovada aparece; filete vertical deslizante na sidebar (200ms); mensagens assentando na rolagem (só transform/opacity)"
   },
   "comparaveis_conferidos": {
-    "escopo": "conferência parcial: os comparáveis abaixo, não os 42 de _padrao/fingerprints.md",
-    "RotaNow": "difere em layout, cor, forma, navegação e movimento (5/6; também usa Instrument Sans)",
-    "Dofri anterior": "difere em tipografia, cor, forma e movimento (4/6; layout e navegação mantêm a mesma estrutura)"
+    "escopo": "conferência parcial: os comparáveis abaixo, não todos os de _padrao/fingerprints.md",
+    "Tovena": "difere em layout, tipografia, cor, forma, navegação e movimento (6/6)",
+    "Pevra": "difere em layout (centralizado x assimétrico), tipografia, cor, forma, navegação e movimento (6/6; ambos usam foto real e navegação lateral)"
   },
   "anti_padrao": [
     "inbox de 3 colunas na landing",

@@ -18,7 +18,7 @@
 .compositor-janela-aviso .ico { color: var(--aguardando); }
 .compositor .select { flex: 1 1 auto; min-width: 0; }
 .compositor .btn-ferr:disabled { opacity: .4; cursor: not-allowed; }
-@media (max-width: 860px) {
+@media (max-width: 959px) {
   .compositor-aba { min-height: 44px; }
   .compositor-barra { gap: var(--sp-2); }
   .compositor-linha .btn { min-height: 48px; }

@@ -39,40 +39,47 @@
 
 <main id="inicio">
 
-  <!-- HERO: manchete à esquerda, prova de conversa à direita -->
+  <!-- HERO: manchete centralizada sobre o palco com a foto do balcão e a conversa em um celular -->
   <section class="hero" aria-labelledby="titulo">
-    <div class="hero-in">
-      <div class="hero-texto">
-        <p class="eyebrow">Bot de WhatsApp para comércio de bairro</p>
-        <h1 id="titulo">Cada pergunta do cliente, uma resposta aprovada.</h1>
-        <p class="apoio">O Vozra atende o WhatsApp da loja só com o que o dono aprovou, cita a fonte de cada resposta e chama a equipe, com resumo, quando não sabe.</p>
-        <div class="hero-acao">
-          <a class="btn-etiqueta" id="hero-cta" href="comecar.html">Testar a conversa <span class="seta" aria-hidden="true"></span></a>
-          <a class="link-claro" href="entrar.html">Já tem conta? Entrar</a>
-        </div>
+    <div class="hero-texto">
+      <p class="eyebrow">Bot de WhatsApp para comércio de bairro</p>
+      <h1 id="titulo">Cada pergunta do cliente, uma resposta aprovada.</h1>
+      <p class="apoio">O Vozra atende o WhatsApp da loja só com o que o dono aprovou, cita a fonte de cada resposta e chama a equipe, com resumo, quando não sabe.</p>
+      <div class="hero-acao">
+        <a class="btn-etiqueta" id="hero-cta" href="comecar.html">Testar a conversa <span class="seta" aria-hidden="true"></span></a>
+        <a class="link-claro" href="entrar.html">Já tem conta? Entrar</a>
       </div>
+    </div>
 
-      <div class="prova-area">
-        <div class="prova" id="prova">
-          <div class="prova-topo">
-            <span class="rotulo-demo">Exemplo · loja fictícia Armazém da Esquina</span>
-            <span class="selo-texto"><span class="selo-ico"></span>Fonte citada</span>
-          </div>
-          <ol class="prova-fio" id="prova-fio" role="log" aria-live="polite" aria-label="Conversa de exemplo">
-            <li class="m m-cliente"><p>Oi! Vocês entregam hoje no bairro?</p></li>
-            <li class="m m-bot"><p>Entrega hoje, sim. Pedido fechado até às 17h sai na rota da tarde.</p><span class="fonte" data-fonte="ok"><span class="fonte-ico"></span>Fonte: Entrega no bairro</span></li>
-          </ol>
-          <div class="prova-chips" role="group" aria-label="Perguntas de exemplo">
-            <button type="button" class="chip" data-pergunta="Abre no sábado?">Abre no sábado?</button>
-            <button type="button" class="chip" data-pergunta="Quanto custa a ração de 10 kg?">Quanto custa a ração?</button>
-            <button type="button" class="chip" data-pergunta="Fazem encomenda de bolo para festa?">Encomenda de bolo?</button>
-          </div>
-          <form class="prova-campo" id="prova-form" autocomplete="off">
-            <label class="sr-only" for="prova-input">Pergunta de exemplo, como se fosse o cliente</label>
-            <input id="prova-input" name="pergunta" type="text" maxlength="80" placeholder="Pergunte como se fosse o cliente">
-            <button type="submit" class="prova-enviar" aria-label="Enviar pergunta de exemplo"></button>
-          </form>
+    <div class="palco">
+      <figure class="palco-foto">
+        <img src="/assets/hero-loja.webp" alt="Balcão de comércio local com atendimento acolhedor" width="1600" height="900" loading="eager" decoding="async">
+        <figcaption>Atendimento de balcão · WhatsApp 24h com respostas aprovadas</figcaption>
+      </figure>
+
+      <div class="prova" id="prova">
+        <div class="prova-topo">
+          <span class="contato-inicial" aria-hidden="true">A</span>
+          <span class="contato">
+            <strong>Armazém da Esquina</strong>
+            <span class="rotulo-demo">Exemplo · loja fictícia</span>
+          </span>
+          <span class="selo-texto"><span class="selo-ico"></span>Fonte citada</span>
         </div>
+        <ol class="prova-fio" id="prova-fio" tabindex="0" role="log" aria-live="polite" aria-label="Conversa de exemplo">
+          <li class="m m-cliente"><p>Oi! Vocês entregam hoje no bairro?</p></li>
+          <li class="m m-bot"><p>Entrega hoje, sim. Pedido fechado até às 17h sai na rota da tarde.</p><span class="fonte" data-fonte="ok"><span class="fonte-ico"></span>Fonte: Entrega no bairro</span></li>
+        </ol>
+        <div class="prova-chips" role="group" aria-label="Perguntas de exemplo">
+          <button type="button" class="chip" data-pergunta="Abre no sábado?">Abre no sábado?</button>
+          <button type="button" class="chip" data-pergunta="Quanto custa a ração de 10 kg?">Quanto custa a ração?</button>
+          <button type="button" class="chip" data-pergunta="Fazem encomenda de bolo para festa?">Encomenda de bolo?</button>
+        </div>
+        <form class="prova-campo" id="prova-form" autocomplete="off">
+          <label class="sr-only" for="prova-input">Pergunta de exemplo, como se fosse o cliente</label>
+          <input id="prova-input" name="pergunta" type="text" maxlength="80" placeholder="Pergunte como se fosse o cliente">
+          <button type="submit" class="prova-enviar" aria-label="Enviar pergunta de exemplo"></button>
+        </form>
       </div>
     </div>
   </section>

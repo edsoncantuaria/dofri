@@ -73,7 +73,7 @@
     return `
       <article class="lacuna-card ${entrada ? 'entra' : ''}" style="--i:${Math.min(i, 7)}" data-lacuna-card="${l.id}">
         <div class="lacuna-meta">
-          <span class="chip chip-sucesso chip-conf">${ico('check')}<span>Virou resposta aprovada</span></span>
+          <span class="chip chip-sucesso chip-conf${l.id === estado.aprovadaAgora ? ' carimbo' : ''}">${ico('check')}<span>Virou resposta aprovada</span></span>
           ${l.tema ? `<span class="chip">${esc(l.tema)}</span>` : ''}
           ${l.ocorrencias ? `<span class="chip num">${S.plural(l.ocorrencias, 'cliente perguntou', 'clientes perguntaram')}</span>` : ''}
         </div>
@@ -183,6 +183,7 @@
       }
       const card = lista.querySelector(`[data-lacuna-card="${l.id}"]`);
       const alvoNav = [...document.querySelectorAll('[data-nav="respostas"]')].find(el => el.offsetParent !== null);
+      estado.aprovadaAgora = l.id;
       S.fecharModal();
       const voo = S.voarChip(card, alvoNav, titulo.length > 28 ? `${titulo.slice(0, 27)}…` : titulo);
       await sairDaLista(l.id);

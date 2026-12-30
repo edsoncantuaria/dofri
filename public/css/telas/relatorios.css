@@ -39,7 +39,7 @@ a.rel-resumo-item:hover strong { color: var(--acento); }
   transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 .rel-lacunas-chip:hover { border-color: var(--acento); background: var(--realce); }
-@media (max-width: 860px) {
+@media (max-width: 959px) {
   a.rel-resumo-item, .rel-lacunas-chip { min-height: 44px; align-items: center; }
   .rel-sep { display: none; }
 }

@@ -1,4 +1,4 @@
-/* Vozra — casca do app: faixa de balcão (marca, busca, CTA, destinos, conta), barra inferior no celular, ponto de status */
+/* Vozra — casca do app: sidebar no desktop (marca, busca, destinos, conta), cabeçalho e barra inferior no celular, ponto de status */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc, api } = S;
@@ -36,19 +36,19 @@
       </div>`;
   }
 
-  function faixaHtml(s, ativa, principais, secundarios) {
+  /* A ordem no DOM é a ordem visual da sidebar; no celular o CSS reposiciona por áreas de grade */
+  function faixaHtml(s, ativa, principais, operacao) {
     const demo = s.negocio.demo ? '<span class="selo-demo" tabindex="0" data-dica="Todos os dados deste negócio são fictícios">Demonstração</span>' : '';
     return `
-      <div class="faixa-linha">
-        ${marcaHtml('/conversas.html')}
-        <form class="faixa-busca" role="search" id="form-busca">
-          ${ico('search')}
-          <label for="busca" class="sr-only">Buscar conversa ou cliente</label>
-          <input id="busca" name="busca" type="search" placeholder="Buscar conversa ou cliente" autocomplete="off" maxlength="80">
-        </form>
-        <div class="faixa-dir">${demo}<div class="faixa-cta" id="faixa-cta"></div>${contaHtml(s, ativa)}</div>
-      </div>
-      <nav aria-label="Menu principal"><ul class="faixa-destinos" id="faixa-destinos">${S.destinosHtml(principais, secundarios, ativa)}</ul></nav>`;
+      ${marcaHtml('/conversas.html')}
+      <form class="faixa-busca" role="search" id="form-busca">
+        ${ico('search')}
+        <label for="busca" class="sr-only">Buscar conversa ou cliente</label>
+        <input id="busca" name="busca" type="search" placeholder="Buscar conversa ou cliente" autocomplete="off" maxlength="80">
+      </form>
+      <div class="faixa-cta" id="faixa-cta"></div>
+      <nav class="faixa-nav" aria-label="Menu principal"><ul class="faixa-destinos" id="faixa-destinos">${S.destinosHtml(principais, operacao, ativa)}</ul></nav>
+      <div class="faixa-rodape">${demo}${contaHtml(s, ativa)}</div>`;
   }
 
   function folhaMaisHtml(s, ativa) {
@@ -97,7 +97,23 @@
     if (b && !b.disabled) faisca(b, e);
   });
 
-  /* CTA contextual da faixa: um primário por tela (verbo + objeto). */
+  /* CTA contextual: um primário por tela (verbo + objeto). No desktop o #faixa-cta vai para o topo
+     direito da área principal; no celular volta para o cabeçalho. */
+  const telaLarga = global.matchMedia('(min-width: 960px)');
+  function posicionarCta() {
+    const slot = document.getElementById('faixa-cta');
+    const faixa = document.getElementById('app-faixa');
+    const main = document.querySelector('.app-main');
+    if (!slot || !faixa || !main) return;
+    if (telaLarga.matches) main.prepend(slot);
+    else faixa.insertBefore(slot, faixa.querySelector('.faixa-nav'));
+  }
+  /* A largura do CTA vira recuo no cabeçalho da página, para nada ficar por baixo dele */
+  const medidorCta = new ResizeObserver(([e]) => {
+    const main = e.target.closest('.app-main');
+    if (main) main.style.setProperty('--cta-w', `${Math.ceil(e.target.getBoundingClientRect().width)}px`);
+  });
+  telaLarga.addEventListener('change', posicionarCta);
   let ctaAtual = null;
   function definirCta(cta) {
     ctaAtual = cta;
@@ -132,16 +148,20 @@
     const t = s.totais;
     const bot = s.assistente.nome;
     const principais = [
-      { id: 'conversas', href: 'conversas.html', label: 'Conversas' },
-      { id: 'respostas', href: 'respostas.html', label: 'Respostas' },
-      { id: 'lacunas', href: 'lacunas.html', label: 'Lacunas', ponto: { aberto: t.lacunasAbertas > 0, rotulo: 'com lacunas abertas' } },
+      { id: 'conversas', href: 'conversas.html', label: 'Conversas', icone: 'chat' },
+      { id: 'respostas', href: 'respostas.html', label: 'Respostas', icone: 'book' },
+      { id: 'lacunas', href: 'lacunas.html', label: 'Lacunas', icone: 'lacuna', ponto: { aberto: t.lacunasAbertas > 0, rotulo: 'com lacunas abertas' } },
     ];
-    const secundarios = [
+    const operacao = [
       { id: 'testar', href: 'testar.html', label: `Testar ${bot}`, icone: 'testar' },
       { id: 'assistente', href: 'assistente.html', label: `A ${bot}`, icone: 'assistente' },
       { id: 'relatorios', href: 'relatorios.html', label: 'Relatórios', icone: 'chart' },
     ];
-    document.getElementById('app-faixa').innerHTML = faixaHtml(s, ativa, principais, secundarios);
+    const slotAntigo = document.getElementById('faixa-cta');
+    if (slotAntigo) slotAntigo.remove();
+    document.getElementById('app-faixa').innerHTML = faixaHtml(s, ativa, principais, operacao);
+    posicionarCta();
+    medidorCta.observe(document.getElementById('faixa-cta'));
     const rapidos = [
       { id: 'conversas', href: 'conversas.html', label: 'Conversas', icon: 'chat' },
       { id: 'respostas', href: 'respostas.html', label: 'Respostas', icon: 'book' },
@@ -163,8 +183,7 @@
     ligarFolhaMais();
     ligarConta();
     ligarBusca();
-    const lista = document.getElementById('faixa-destinos');
-    S.ligarDestinos(lista, ativa, secundarios.map(i => i.id));
+    S.ligarDestinos(document.getElementById('faixa-destinos'), ativa);
     document.querySelectorAll('[data-sair]').forEach(b => b.addEventListener('click', async () => {
       await api.post('/auth/sair');
       location.href = '/entrar.html';

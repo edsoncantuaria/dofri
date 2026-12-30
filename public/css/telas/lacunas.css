@@ -56,7 +56,7 @@
   font-size: var(--fs-sm);
 }
 .lacuna-resposta p { color: var(--tinta); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-@media (max-width: 860px) {
+@media (max-width: 959px) {
   .lac-filtros { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .lac-busca { grid-column: 1 / -1; }
   .lacuna-card { padding: var(--sp-4); }

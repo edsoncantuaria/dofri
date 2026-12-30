@@ -38,7 +38,7 @@
 .painel-lateral .painel-corpo { padding-top: var(--sp-6); }
 .painel-corpo .msg { scroll-snap-align: start; }
 
-@media (max-width: 860px) {
+@media (max-width: 959px) {
         .periodo-seletor .select { min-width: 0; width: auto; }
   .conv-lista { padding-bottom: calc(var(--nav-h) + 24px + env(safe-area-inset-bottom)); }
   .filtros-bar.fade-dir { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }

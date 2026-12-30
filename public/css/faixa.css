@@ -1,29 +1,32 @@
 /* ==========================================================================
-   Barra superior clara do app logado.
-   Linha 1: marca, busca de conversa/cliente, CTA contextual, conta.
-   Linha 2: destinos, com filete borgonha no ativo (uma linha só a partir de 1360 px).
-   No celular vira topo simples; os destinos vão para a barra inferior.
+   Casca do app logado.
+   Desktop (≥ 960 px): sidebar branca fixa de 232 px à esquerda (marca, busca, destinos,
+   conta no rodapé) e área principal fluida; o CTA da tela fica no topo direito do <main>.
+   Celular (≤ 959 px): cabeçalho compacto no topo; os destinos vão para a barra inferior.
    ========================================================================== */
-.app-shell { min-height: 100vh; display: block; }
+.app-shell { min-height: 100vh; display: block; min-width: 0; }
+body:has(> .faixa) { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); align-items: start; }
+body:has(> .faixa) > .app-shell { grid-column: 2; grid-row: 1; }
 
 .faixa {
+  grid-column: 1;
+  grid-row: 1;
   position: sticky;
   top: 0;
   z-index: 500;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3) var(--sp-3);
   background: var(--superficie);
   color: var(--tinta);
-  border-bottom: 1px solid var(--fio);
+  border-right: 1px solid var(--fio);
 }
-
-.faixa-linha {
-  display: grid;
-  grid-template-columns: auto minmax(160px, 1fr) auto;
-  align-items: center;
-  gap: var(--sp-4);
-  max-width: 1320px;
-  margin-inline: auto;
-  padding: 10px var(--sp-6) 6px;
-}
+/* Só a lista de destinos rola: assim o menu da conta nunca é cortado pela borda da sidebar */
+.faixa-nav { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.faixa-rodape { margin-top: auto; display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--fio); }
+.faixa-rodape .selo-demo { align-self: flex-start; }
 
 .marca {
   min-height: 40px;
@@ -39,28 +42,33 @@
 }
 .marca-img { width: 30px; height: 30px; flex-shrink: 0; }
 
-.faixa-busca { position: relative; display: block; width: 100%; max-width: 560px; justify-self: center; }
-.faixa-busca .ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--tinta-3); pointer-events: none; }
+.faixa-busca { position: relative; display: block; width: 100%; }
+.faixa-busca .ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--tinta-3); pointer-events: none; }
 .faixa-busca input {
   width: 100%;
   min-height: 40px;
-  padding: 8px 12px 8px 38px;
+  padding: 8px 6px 8px 32px;
   border-radius: var(--radius-input);
   border: 1px solid var(--fio);
   background: var(--fundo);
   color: var(--tinta);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
 }
 .faixa-busca input::placeholder { color: var(--tinta-3); opacity: 1; }
 .faixa-busca input:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-color: transparent; }
 
-.faixa-dir { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-3); min-width: 0; }
 .faixa-cta { display: flex; align-items: center; }
+/* Desktop: o CTA da tela, no topo direito da área principal */
+.app-main { position: relative; }
+.app-main > .faixa-cta { position: absolute; top: 20px; right: 24px; z-index: 5; }
+@media (max-width: 1024px) { .app-main > .faixa-cta { top: var(--sp-6); } }
+.app-main > .faixa-cta:not(:empty) + .pagina-topo,
+.app-main > .faixa-cta:not(:empty) + * > .pagina-topo { padding-right: calc(var(--cta-w, 0px) + var(--sp-3)); min-height: 40px; }
 
 /* Conta: botão com o nome do negócio e menu secundário */
 .conta { position: relative; min-width: 0; }
 .conta-botao {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+  display: flex; width: 100%; align-items: center; gap: 8px; min-height: 44px;
   padding: 4px 10px 4px 6px; border-radius: var(--radius-btn);
   border: 1px solid var(--fio); background: transparent; color: inherit; cursor: pointer;
   font-size: var(--fs-sm); font-weight: 500;
@@ -71,12 +79,12 @@
   width: 28px; height: 28px; border-radius: var(--radius-sm); background: var(--acento-suave); color: var(--acento);
   display: grid; place-items: center; font-weight: 700; font-size: var(--fs-xs); flex-shrink: 0;
 }
-.conta-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+.conta-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
 .conta-menu {
-  position: absolute; right: 0; top: calc(100% + 6px); z-index: 900; min-width: 240px;
+  position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 900; width: 248px;
   background: var(--superficie); color: var(--tinta); border: 1px solid var(--fio); border-radius: var(--radius-card);
   box-shadow: var(--sombra-alta); padding: 6px; display: flex; flex-direction: column; gap: 2px;
-  transform-origin: top right; animation: popover-entra 160ms var(--ease);
+  transform-origin: bottom left; animation: popover-entra 160ms var(--ease);
 }
 .conta-menu[hidden] { display: none; }
 .conta-menu-cab { padding: 8px 10px 10px; border-bottom: 1px solid var(--fio); margin-bottom: 4px; display: flex; flex-direction: column; gap: 2px; }
@@ -89,38 +97,36 @@
 .conta-item:hover, .conta-item:focus-visible { background: var(--superficie-sutil); }
 .conta-item .ico { color: var(--tinta-2); }
 
-/* Destinos */
+/* Destinos: lista vertical, sem números */
 .faixa-destinos {
-  position: relative; display: flex; align-items: center; gap: 4px; max-width: 1320px; margin-inline: auto;
-  padding: 4px var(--sp-6) 8px; list-style: none; margin-block: 0; overflow-x: auto; scrollbar-width: none;
+  position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 2px;
+  margin: 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain;
 }
-.faixa-destinos::-webkit-scrollbar { display: none; }
 .destino {
-  position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px;
-  border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--tinta-2);
-  text-decoration: none; font-size: var(--fs-sm); font-weight: 500; white-space: nowrap;
-  transition: color var(--dur-fast) var(--ease-out);
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px;
+  border-radius: var(--radius-sm); color: var(--tinta-2); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
-.destino:hover { color: var(--tinta); }
-.destino.ativo { color: var(--tinta); font-weight: 600; }
-.destino-mais-botao { font-family: inherit; cursor: pointer; }
-.destino-mais-botao .ico { display: block; width: 14px; height: 14px; transition: transform var(--dur-base) var(--ease-out); }
-.destino-mais-botao[aria-expanded="true"] .ico { transform: rotate(180deg); }
+.destino:hover { color: var(--tinta); background: var(--superficie-sutil); }
+.destino.ativo { color: var(--tinta); font-weight: 600; background: var(--acento-suave); }
+.destino:focus-visible { outline-offset: -2px; }
+.destino > span:not(.destino-ponto) { overflow: hidden; text-overflow: ellipsis; }
+.destino-grupo {
+  margin-top: var(--sp-2); padding: var(--sp-3) 12px var(--sp-1); border-top: 1px solid var(--fio);
+  font-family: var(--fonte-mono); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2);
+}
 
 /* Ponto de status: sem número; some quando não há nada aberto */
-.destino-ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); flex-shrink: 0; }
+.destino-ponto { width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--acento); flex-shrink: 0; }
 
-/* Filete deslizante sob o destino ativo; só transform anima */
+/* Filete vertical de 3 px no destino ativo; só transform anima */
 .destino-pilula {
-  position: absolute; left: 0; top: 0; z-index: 1; width: 0; height: 2px; background: var(--acento);
-  transform-origin: 0 0; pointer-events: none; opacity: 0;
+  position: absolute; left: 0; top: 0; z-index: 1; width: 3px; height: 0; background: var(--acento);
+  pointer-events: none; opacity: 0;
 }
 .faixa-destinos.com-pilula .destino-pilula { opacity: 1; }
-.faixa-destinos:not(.com-pilula) .destino.ativo { box-shadow: inset 0 -2px 0 var(--acento); }
+.faixa-destinos:not(.com-pilula) .destino.ativo { box-shadow: inset 3px 0 0 var(--acento); }
 
-/* "Mais": só existe na barra única; na barra de duas linhas os secundários ficam em linha */
-.destino-mais { display: none; position: relative; }
-.destino-menu { left: 0; right: auto; min-width: 220px; transform-origin: top left; }
 .conta-item.ativo { background: var(--acento-suave); font-weight: 600; }
 
 /* Faísca de clique: seis traços que saem do ponto do clique (transform/opacity) */
@@ -147,40 +153,32 @@ body.com-painel .faixa-cta { visibility: hidden; }
 .pagina-apoio { color: var(--tinta-2); font-size: var(--fs-base); }
 .pagina-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
 
-@media (max-width: 860px) {
-  .conta-nome { display: none; }
-  .faixa-linha { grid-template-columns: 1fr auto auto; grid-template-areas: "marca cta conta" "busca busca busca"; gap: 8px 10px; padding: 8px var(--sp-4) 10px; }
-  .faixa-linha > .marca { grid-area: marca; }
-  .faixa-linha > .faixa-busca { grid-area: busca; }
-  .faixa-linha > .faixa-dir { display: contents; }
-  .faixa-cta { grid-area: cta; }
+@media (max-width: 959px) {
+  body:has(> .faixa) { display: block; }
+  .faixa {
+    height: auto; display: grid; align-items: center; gap: 8px 10px; padding: 8px var(--sp-4) 10px;
+    grid-template-columns: 1fr auto auto; grid-template-areas: "marca cta conta" "busca busca busca";
+    border-right: 0; border-bottom: 1px solid var(--fio);
+  }
+  .faixa > .marca { grid-area: marca; }
+  .faixa > .faixa-busca { grid-area: busca; }
+  .faixa > .faixa-cta { grid-area: cta; }
+  .faixa-nav { display: none; }
+  .faixa-rodape { display: contents; }
   .conta { grid-area: conta; }
-  .faixa-dir .selo-demo { display: none; }
-  .faixa-destinos { display: none; }
-  .faixa-busca input { min-height: 44px; }
+  .conta-nome, .faixa-rodape .selo-demo { display: none; }
+  .conta-menu { left: auto; right: 0; bottom: auto; top: calc(100% + 6px); width: auto; min-width: 240px; transform-origin: top right; }
+  .faixa-busca input { min-height: 44px; font-size: var(--fs-sm); }
   .conta-botao { min-height: 44px; min-width: 44px; padding: 6px; justify-content: center; }
   .faixa-cta .btn { min-height: 44px; padding-inline: 14px; }
   .app-main { padding: var(--sp-5) var(--sp-4) calc(var(--nav-h) + var(--sp-16) + env(safe-area-inset-bottom)); }
 }
-/* Barra única (tela larga): os destinos sobem para a linha da marca e os secundários recolhem em "Mais".
-   Medido: a faixa de duas linhas ocupa 109 px de altura de leitura; em uma linha, ~61 px.
-   Abaixo de 1360 px a busca ficaria menor que 240 px, então ali continuam as duas linhas, com todos os destinos em linha. */
-@media (min-width: 1360px) {
-  .faixa {
-    display: grid; grid-template-columns: auto auto minmax(220px, 1fr) auto; align-items: center; column-gap: var(--sp-4);
-    padding: 10px max(var(--sp-6), calc((100% - 1440px) / 2 + var(--sp-6)));
-  }
-  .faixa-linha { display: contents; }
-  .faixa > nav { grid-column: 2; grid-row: 1; min-width: 0; }
-  .faixa-linha > .marca { grid-column: 1; grid-row: 1; }
-  .faixa-linha > .faixa-busca { grid-column: 3; grid-row: 1; }
-  .faixa-linha > .faixa-dir { grid-column: 4; grid-row: 1; }
-  .faixa-destinos { padding: 0; overflow: visible; margin-inline: 0; max-width: none; }
-  .destino-sec { display: none; }
-  .destino-mais { display: block; }
+@media print {
+  body:has(> .faixa) { display: block; }
+  .app-main > .faixa-cta { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .destino-mais-botao .ico { transition: none; }
+  .destino, .conta-botao { transition: none; }
   .faisca { display: none; }
 }
 

@@ -4,7 +4,11 @@
 
 ### Alterado
 - O produto passa a se chamar **Vozra** (antes Dofri): marca, ícone, telas, landing, e-mails, cobranças e nomes dos arquivos exportados (`vozra-*.csv`, `vozra-backup-*.json`). Repositório, subdomínio, Worker, banco, variáveis, cookie e rotas não mudam: atualizar não pede migração.
-- Identidade nova: base neutra clara com acento borgonha, Instrument Sans e IBM Plex Mono locais, fios de 1px e raio de 4px; barra superior clara, landing em duas colunas e acesso em cartão único.
+- Identidade nova: base neutra clara com acento borgonha, Instrument Sans e IBM Plex Mono locais, fios de 1px e raio de 4px; acesso em cartão único.
+- Landing: hero editorial centralizado sobre foto real de balcão, com a conversa de exemplo em formato de celular sobreposta (empilhada no celular).
+- App no desktop (≥ 960 px): a barra superior dá lugar a uma sidebar fixa de 232 px, com o grupo "Operação", a conta no rodapé e o CTA no topo direito da área principal; o menu "Mais" do desktop deixa de existir. O layout de celular passa a valer até 959 px, e a conversa fica em duas colunas só a partir de 1100 px.
+- Ícones: `lucide-static` sai, entra `@phosphor-icons/core` (MIT); novo favicon e ícones do PWA.
+- Animação-assinatura: a fonte citada é "carimbada" quando uma resposta aprovada aparece.
 - "Plano e pagamento" sai da navegação principal e da folha "Mais" e passa para o menu da conta.
 - "A assistente" dividida em abas (Identidade, Horário e regras, WhatsApp), com a aba no endereço.
 - Animações só com `transform`/`opacity`; movimento reduzido desliga tudo.

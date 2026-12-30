@@ -96,6 +96,27 @@ test.describe('landing no celular', () => {
   });
 });
 
+test('hero: foto do balcão com a conversa sobreposta no desktop e empilhada no celular, sem rolagem horizontal', async ({ page }) => {
+  for (const largura of [1440, 901, 900, 390]) {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto('/index.html');
+    await expect.poll(() => page.locator('.palco-foto img').evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const foto = (await page.locator('.palco-foto').boundingBox())!;
+    const prova = (await page.locator('#prova').boundingBox())!;
+    if (largura > 900) {
+      expect(prova.width).toBe(360);
+      expect(prova.y).toBeGreaterThanOrEqual(foto.y);
+      expect(prova.y + prova.height).toBeLessThanOrEqual(foto.y + foto.height);
+      expect(Math.round(foto.x + foto.width - prova.x - prova.width)).toBeGreaterThanOrEqual(28);
+    } else {
+      expect(foto.height).toBe(210);
+      expect(prova.y).toBeGreaterThanOrEqual(foto.y + foto.height);
+      expect(prova.width).toBe(foto.width);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${largura}px`).toBeLessThanOrEqual(0);
+  }
+});
+
 test('menu de seções no celular: abre, navega e fecha com Esc', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/index.html');

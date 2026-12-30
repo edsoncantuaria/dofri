@@ -60,11 +60,11 @@
 .sugestao-texto { font-size: var(--fs-xs); color: var(--tinta-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .lateral-atalhos { display: flex; flex-direction: column; gap: var(--sp-2); }
 .lateral-atalhos .btn { justify-content: flex-start; }
-@media (max-width: 980px) {
+@media (max-width: 1099px) {
   .conv-detalhe-grid { grid-template-columns: 1fr; }
 }
-/* Desktop: a página nunca rola — só o histórico; o compositor fica fixo no rodapé (1366×768 e 1440×900) */
-@media (min-width: 861px) {
+/* Desktop: a página nunca rola — só o histórico; o compositor fica fixo no rodapé (1366×768 e 1440×900). Abaixo de 1100 px (sidebar + 2 colunas não cabem) a página rola em coluna única */
+@media (min-width: 1100px) {
   .app-main.fixo { height: 100vh; display: flex; flex-direction: column; padding-block: var(--sp-4); overflow: hidden; }
   .app-main.fixo .conv-topo { flex: 0 0 auto; }
   .app-main.fixo .pagina-topo { margin-bottom: var(--sp-3); }
@@ -75,7 +75,4 @@
   .app-main.fixo .chat-box-corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   .app-main.fixo .chat-box-form { flex: 0 0 auto; }
   .app-main.fixo .card.conv-lateral { min-height: 0; overflow-y: auto; }
-}
-@media (min-width: 861px) and (max-width: 980px) {
-  .app-main.fixo .conv-detalhe-grid { grid-template-rows: minmax(0, 1fr); }
 }

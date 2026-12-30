@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Responsivo — Tablet (≤ 1024px) e Mobile desenhado (≤ 860px / 390px)
+   Responsivo — Tablet (≤ 1024px) e Mobile desenhado (≤ 959px / 390px)
    ========================================================================== */
 @media (max-width: 1024px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -7,7 +7,7 @@
   .app-main { padding: var(--sp-6); }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 959px) {
   /* Barra inferior branca com fio superior */
   .mobile-nav {
     display: grid;
@@ -147,7 +147,7 @@
 
 /* Alvos de toque ≥ 44px em telas pequenas */
 .chip-fonte { min-height: 30px; }
-@media (max-width: 860px) {
+@media (max-width: 959px) {
   .chip-fonte { min-height: 44px; padding-inline: 14px; }
   .faq-item summary { min-height: 44px; }
   .select, .input { min-height: 44px; }

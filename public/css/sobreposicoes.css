@@ -142,7 +142,7 @@
 .toast.saindo { opacity: 0; transform: translateY(8px); }
 .toast-fechar { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--tinta-3); cursor: pointer; }
 .toast-fechar:hover { background: var(--superficie-sutil); color: var(--tinta); }
-@media (max-width: 860px) { .toast-fechar { width: 44px; height: 44px; } }
+@media (max-width: 959px) { .toast-fechar { width: 44px; height: 44px; } }
 .toast-erro { border-left-color: var(--erro); }
 .toast-erro > .ico { color: var(--erro); }
 
@@ -177,7 +177,7 @@
   overscroll-behavior: contain;
   padding: var(--sp-5);
 }
-@media (max-width: 860px) {
+@media (max-width: 959px) {
   .drawer-painel { width: 100%; border-left: 0; }
 }
 
