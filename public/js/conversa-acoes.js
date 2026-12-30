@@ -1,4 +1,4 @@
-/* Dofri — ações sobre uma conversa, iguais no painel lateral e na conversa cheia */
+/* Vozra — ações sobre uma conversa, iguais no painel lateral e na conversa cheia */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc, api, toast, confirmar, menuAcoes, montarCompositor } = S;

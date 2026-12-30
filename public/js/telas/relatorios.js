@@ -1,4 +1,4 @@
-/* Dofri — Relatórios: tudo calculado no servidor a partir dos eventos do período */
+/* Vozra — Relatórios: tudo calculado no servidor a partir dos eventos do período */
 (function () {
   const S = window.DOFRI;
   const { api, esc } = S;
@@ -61,14 +61,14 @@
     }
   }
 
-  const exportar = () => S.baixar(`/relatorios.csv?periodo=${periodo}`, `dofri-${periodo}.csv`);
+  const exportar = () => S.baixar(`/relatorios.csv?periodo=${periodo}`, `vozra-${periodo}.csv`);
   const dados = [
     ['Conversas (CSV)', 'conversas.csv'],
     ['Respostas aprovadas (CSV)', 'respostas.csv'],
     ['Lacunas (CSV)', 'lacunas.csv'],
     ['Cobranças (CSV)', 'cobrancas.csv'],
-  ].map(([rotulo, arquivo]) => ({ rotulo, onClick: () => S.baixar(`/exportar/${arquivo}`, `dofri-${arquivo}`) }));
-  dados.push({ rotulo: 'Backup completo da conta (JSON)', onClick: () => S.baixar('/backup.json', 'dofri-backup.json') });
+  ].map(([rotulo, arquivo]) => ({ rotulo, onClick: () => S.baixar(`/exportar/${arquivo}`, `vozra-${arquivo}`) }));
+  dados.push({ rotulo: 'Backup completo da conta (JSON)', onClick: () => S.baixar('/backup.json', 'vozra-backup.json') });
 
   async function iniciar() {
     await S.montarShell('relatorios');

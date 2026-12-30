@@ -1,4 +1,4 @@
-/* Dofri — validação própria de campos: marca aria-invalid (borda), mostra a mensagem junto do campo e leva o foco
+/* Vozra — validação própria de campos: marca aria-invalid (borda), mostra a mensagem junto do campo e leva o foco
    ao primeiro erro. Substitui o balão do navegador (reportValidity), que nunca aparece. */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
@@ -45,5 +45,34 @@
     return !ruins.length;
   }
 
-  S.validar = validar;
+  /* Máscara brasileira: (DD) 9XXXX-XXXX ou +55 (DD) 9XXXX-XXXX. Número de outro país ou longo demais fica como digitado. */
+  function mascararTelefone(valor) {
+    const bruto = String(valor).trim();
+    let digitos = bruto.replace(/\D/g, '');
+    const comPais = bruto.startsWith('+') || (digitos.length > 11 && digitos.startsWith('55'));
+    if (comPais) {
+      if (!digitos.startsWith('55')) return valor;
+      digitos = digitos.slice(2);
+    }
+    if (!digitos || digitos.length > 11) return valor;
+    const ddd = digitos.slice(0, 2);
+    const resto = digitos.slice(2);
+    const corte = resto.length > 8 ? 5 : 4;
+    const numero = resto.length > corte ? `${resto.slice(0, corte)}-${resto.slice(corte)}` : resto;
+    const local = resto ? `(${ddd}) ${numero}` : `(${ddd}`;
+    return comPais ? `+55 ${local}` : local;
+  }
+
+  /* Só reformata digitando no fim: editar no meio do número não move o cursor */
+  if (global.document) {
+    global.document.addEventListener('input', e => {
+      const el = e.target;
+      if (!el.matches || !el.matches('input[inputmode="tel"]')) return;
+      if (e.inputType && e.inputType.startsWith('delete')) return;
+      if (el.selectionStart !== el.value.length) return;
+      el.value = mascararTelefone(el.value);
+    });
+  }
+
+  Object.assign(S, { validar, mascararTelefone });
 })(window);

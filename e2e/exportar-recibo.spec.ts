@@ -19,7 +19,7 @@ test('relatórios: exporta conversas, respostas, lacunas, cobranças e o backup 
   };
 
   const conversas = await baixar('Conversas (CSV)');
-  expect(conversas.nome).toBe('dofri-conversas.csv');
+  expect(conversas.nome).toBe('vozra-conversas.csv');
   expect(conversas.texto).toContain('Fabiana Rocha');
   expect(conversas.texto).toContain('Gustavo Neri');
   expect((await baixar('Respostas aprovadas (CSV)')).texto).toContain('Horário');

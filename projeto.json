@@ -1,50 +1,46 @@
 {
-  "nome": "Dofri",
+  "nome": "Vozra",
   "slug": "dofri",
-  "nome_anterior": "Bazex (ex-Sineta)",
+  "nome_anterior": "Dofri (ex-Bazex, ex-Sineta)",
   "descricao": "Bot de WhatsApp para comércio de bairro: responde preço, horário e catálogo só com respostas aprovadas citando a fonte, agrupa lacunas, chama a equipe com resumo e cobra o plano.",
-  "campo": "verde-garrafa (#0B3D2E) na faixa de balcão do app, no hero da landing e no 404; papel (#F8F6EF) e superfície branca no trabalho; etiqueta amarela (#F2C230) só na ação primária e no selo",
+  "campo": "base neutra clara (#F7F7F9) com superfície branca e fios de 1px; borgonha (#9E1F4E) só em ação primária, item ativo e foco",
   "paleta": {
-    "verde_garrafa": "#0B3D2E",
-    "verde_fundo": "#072A20",
-    "verde_2": "#134F3C",
-    "verde_claro": "#B9CDC2",
-    "etiqueta": "#F2C230",
-    "etiqueta_hover": "#F7D55E",
-    "tinta_etiqueta": "#14201B",
-    "papel": "#F8F6EF",
+    "fundo": "#F7F7F9",
     "superficie": "#FFFFFF",
-    "traco": "#DCD6C4",
-    "tinta": "#14201B",
-    "secundario": "#5A665E"
+    "superficie_sutil": "#EFEFF3",
+    "tinta": "#14161A",
+    "tinta_2": "#555B66",
+    "tinta_3": "#646B78",
+    "acento": "#9E1F4E",
+    "acento_forte": "#82183F",
+    "acento_suave": "#FBEAF0",
+    "ok": "#1F7A3D",
+    "aviso": "#8A5100",
+    "erro": "#B42318"
   },
   "fontes": {
-    "display_ui": "Libre Franklin (variável, peso máximo 600, tabular nos números)",
-    "mono": "JetBrains Mono (preço, horário, código)",
-    "origem": "pacotes @fontsource-variable copiados para public/fonts por scripts/build-assets.mjs, licenças OFL ao lado, zero CDN"
+    "display_ui": "Instrument Sans (variável, títulos 600/700)",
+    "mono": "IBM Plex Mono 400/500 (preço, horário, contador, código)",
+    "origem": "pacotes @fontsource-variable/instrument-sans e @fontsource/ibm-plex-mono copiados para public/fonts por scripts/build-assets.mjs, licenças OFL ao lado, zero CDN"
   },
-  "icone": "Store do lucide-static em tinta verde-garrafa sobre etiqueta amarela com furo de etiqueta (public/favicon.svg); ícones de UI só do pacote lucide-static (public/js/icones.js gerado)",
+  "icone": "message-square-check do lucide-static em branco sobre quadrado borgonha arredondado (public/favicon.svg); ícones de UI só do pacote lucide-static",
   "fingerprint": {
-    "layout_composicao": "Landing: hero verde-garrafa com manchete grande leve à esquerda e selo circular girando, prova de conversa com mensagens assentando em fila, prateleira horizontal de etiquetas de preço com pedido montando, lacuna virando resposta, chamado com resumo, planos reais, perguntas. App: faixa de balcão no topo com busca central e destinos em etiquetas; Conversas = lista + fio com contexto sob demanda.",
-    "tipografia": "Libre Franklin leve/600 + JetBrains Mono para preço e horário",
-    "cor_campo": "verde-garrafa como campo do topo e do hero; etiqueta amarela só em ação primária e selo; papel quente no trabalho",
-    "forma": "contêineres retos (raio 2); CTA primário em pílula de etiqueta com furo; etiquetas de preço arredondadas com furo e cordão; secundários raio 6",
-    "navegacao": "faixa de balcão superior com marca, busca central de conversa/cliente, destinos em etiquetas, CTA amarelo contextual e conta; celular: barra inferior padrão e conversa em tela cheia com voltar",
-    "movimento": "mensagens chegando e assentando em fila na rolagem (acúmulo, só transform/opacity), selo circular lento, faísca de clique no CTA, dock de destinos com magnificação contida"
+    "layout_composicao": "Landing: hero claro em duas colunas (manchete à esquerda, prova de conversa à direita), fila que assenta, prateleira de preços com pedido, lacuna virando resposta, chamado com resumo, planos, perguntas. App: barra superior clara com busca central; Conversas = lista com fio em gaveta; A assistente em abas.",
+    "tipografia": "Instrument Sans 600/700 + IBM Plex Mono para preço, horário e código",
+    "cor_campo": "neutro claro com fios de 1px; um único acento borgonha",
+    "forma": "raio 3 a 4 em tudo; pílula só em chip de status; sombra curta só em elemento elevado",
+    "navegacao": "barra superior branca com filete deslizante no destino ativo; celular: barra inferior branca e folha Mais",
+    "movimento": "mensagens assentando na rolagem, filete deslizante, entradas curtas de menu, modal e gaveta (só transform/opacity)"
   },
   "comparaveis_conferidos": {
-    "Tovena": "difere em layout, tipografia, cor, forma e movimento (5/6; navegação também é barra superior)",
-    "Selpa": "difere em layout, tipografia, cor, navegação e movimento (5/6; também usa etiquetas de preço, mas arredondadas com furo, não de canto cortado)",
-    "Bivon": "difere em 6/6",
-    "Rivta": "difere em 6/6",
-    "Dofri anterior (Bazex)": "difere em 6/6"
+    "escopo": "conferência parcial: os comparáveis abaixo, não os 42 de _padrao/fingerprints.md",
+    "RotaNow": "difere em layout, cor, forma, navegação e movimento (5/6; também usa Instrument Sans)",
+    "Dofri anterior": "difere em tipografia, cor, forma e movimento (4/6; layout e navegação mantêm a mesma estrutura)"
   },
   "anti_padrao": [
-    "celular centralizado no hero",
     "inbox de 3 colunas na landing",
     "grade de cards iguais de features",
-    "hero genérico 2 colunas com screenshot",
-    "ameixa, lima, Inter, CTA preto",
+    "gradiente, glow ou glassmorphism decorativo",
     "preço, cliente, métrica ou depoimento inventado fora de exemplo rotulado",
     "primeira pessoa na copy de UI"
   ]

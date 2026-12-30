@@ -1,4 +1,4 @@
-/* Dofri — movimento: só transform/opacity, respeitando prefers-reduced-motion */
+/* Vozra — movimento: só transform/opacity, respeitando prefers-reduced-motion */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { esc } = S;

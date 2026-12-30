@@ -126,7 +126,7 @@ describe('jornada da loja entre as telas', () => {
     expect(await (await call('/api/exportar/respostas.csv', { headers: { cookie: loja.cookie } })).text()).toContain('Encomenda de bolo');
     expect(await (await call('/api/exportar/lacunas.csv', { headers: { cookie: loja.cookie } })).text()).toContain('resolvida');
     const backupRes = await call('/api/backup.json', { headers: { cookie: loja.cookie } });
-    expect(backupRes.headers.get('content-disposition')).toMatch(/dofri-backup-\d{4}-\d{2}-\d{2}\.json/);
+    expect(backupRes.headers.get('content-disposition')).toMatch(/vozra-backup-\d{4}-\d{2}-\d{2}\.json/);
     const bruto = await backupRes.text();
     const backup = JSON.parse(bruto) as { conversas: { mensagens: unknown[] }[]; respostas: unknown[]; negocio: { id: string } };
     expect(backup.negocio.id).toBe(loja.businessId);

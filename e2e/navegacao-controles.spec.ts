@@ -55,7 +55,7 @@ test.describe('navegação: sem número, ponto de status e menu Mais', () => {
     await mais.click();
     await expect(mais).toHaveAttribute('aria-expanded', 'true');
     const menu = page.getByRole('menu', { name: 'Mais destinos' });
-    await expect(menu.getByRole('menuitem')).toHaveCount(4);
+    await expect(menu.getByRole('menuitem')).toHaveCount(3);
     await expect(menu.getByRole('menuitem').first()).toBeFocused();
 
     await page.keyboard.press('Escape');
@@ -89,13 +89,33 @@ test.describe('navegação: sem número, ponto de status e menu Mais', () => {
     await page.waitForLoadState('networkidle');
     expect(await alturaFaixa(page), 'faixa em duas linhas').toBeGreaterThan(100);
     await expect(page.getByRole('button', { name: 'Mais', exact: true })).toBeHidden();
-    for (const nome of ['Relatórios', 'Plano', /^Testar/, /^A Bia/]) {
+    for (const nome of ['Relatórios', /^Testar/, /^A Bia/]) {
       await expect(page.locator('#faixa-destinos').getByRole('link', { name: nome })).toBeVisible();
     }
     // nada recortado na faixa
     const corte = await page.locator('#faixa-destinos').evaluate((el) => el.scrollWidth - el.clientWidth);
     expect(corte).toBeLessThanOrEqual(0);
   });
+});
+
+test.describe('plano e pagamento no menu da conta', () => {
+  for (const [nome, viewport] of [['desktop', { width: 1440, height: 900 }], ['celular', { width: 390, height: 844 }]] as const) {
+    test(`${nome}: abre pelo avatar, fora da navegação principal e sem destino ativo`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await entrarDemo(page);
+      await page.goto('/conversas.html');
+      await page.waitForLoadState('networkidle');
+      await expect(page.locator('#faixa-destinos a[href="plano.html"], #mobile-sheet a[href="plano.html"]')).toHaveCount(0);
+
+      await page.locator('#btn-conta').click();
+      await page.locator('#conta-menu').getByRole('menuitem', { name: 'Plano e pagamento' }).click();
+      await page.waitForURL(/\/plano/);
+      await expect(page.getByRole('heading', { level: 1, name: 'Plano e pagamento' })).toBeVisible();
+      await expect(page.locator('#faixa-destinos .ativo, #app-mobile-nav .ativo')).toHaveCount(0);
+      await page.locator('#btn-conta').click();
+      await expect(page.locator('#conta-menu').getByRole('menuitem', { name: 'Plano e pagamento' })).toHaveAttribute('aria-current', 'page');
+    });
+  }
 });
 
 test.describe('indicador deslizante do destino ativo', () => {
@@ -175,7 +195,7 @@ test.describe('controles próprios', () => {
 
   test('switch do assistente: checkbox com appearance none, trilha própria, foco e estado', async ({ page }) => {
     await entrarDemo(page);
-    await page.goto('/assistente.html');
+    await page.goto('/assistente.html#regras');
     await page.waitForLoadState('networkidle');
     const caixa = page.locator('#r-humano');
     expect(await caixa.evaluate((el) => getComputedStyle(el).appearance)).toBe('none');
@@ -202,6 +222,25 @@ test.describe('controles próprios', () => {
     await page.fill('#ass-nome', 'Bia');
     await expect(page.locator('#ass-nome')).not.toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#ass-nome-erro')).toHaveCount(0);
+  });
+
+  test('abas do assistente: hash, setas, salvar só nos formulários e erro leva à aba certa', async ({ page }) => {
+    await entrarDemo(page);
+    await page.goto('/assistente.html');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#painel-regras')).toBeHidden();
+    await page.getByRole('tab', { name: 'Identidade' }).press('ArrowRight');
+    await expect(page).toHaveURL(/#regras$/);
+    await expect(page.locator('#painel-regras')).toBeVisible();
+    await page.getByRole('tab', { name: 'WhatsApp' }).click();
+    await expect(page.locator('#conexao-whatsapp')).toBeVisible();
+    await expect(page.locator('#btn-salvar-assistente')).toBeHidden();
+    await page.getByRole('tab', { name: 'Identidade' }).click();
+    await page.fill('#ass-nome', '');
+    await page.getByRole('tab', { name: 'Horário e regras' }).click();
+    await page.click('#btn-salvar-assistente');
+    await expect(page.locator('#ass-nome')).toBeFocused();
+    await expect(page).toHaveURL(/#identidade$/);
   });
 
   test('dica própria: aparece com foco de teclado e com ponteiro, some com Esc', async ({ page }) => {

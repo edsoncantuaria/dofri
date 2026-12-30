@@ -105,6 +105,33 @@ test.describe('preview do split view em 1440px', () => {
     expect(r.rolou, 'a página precisa ser longa o bastante para rolar').toBeGreaterThan(0);
     expect(r.topo).toBe(0);
     expect(r.largura).toBe(r.viewport);
-    expect(r.fundo).toBe('rgb(11, 61, 46)');
+    expect(r.fundo).toBe('rgb(255, 255, 255)');
   });
+});
+
+test('nome de negócio longo fica em uma linha e não estoura a barra', async ({ page }) => {
+  const negocio = 'Armazém e Pet Shop Nossa Senhora das Graças do Jardim Primavera';
+  const conta = await criarConta(page.request, negocio);
+  await entrar(page, conta.email);
+  // Assistente é a tela com o CTA mais largo
+  for (const tela of ['conversas', 'assistente']) {
+    for (const largura of [1024, 1280, 1366, 1440]) {
+      await page.setViewportSize({ width: largura, height: 800 });
+      await page.goto(`/${tela}.html`);
+      await page.waitForLoadState('networkidle');
+      const nome = page.locator('.conta-nome');
+      await expect(nome).toHaveAttribute('data-dica', negocio);
+      const medidas = await nome.evaluate((el) => ({
+        linhas: el.getClientRects().length,
+        largura: el.getBoundingClientRect().width,
+        direita: document.querySelector('.conta')!.getBoundingClientRect().right,
+        sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      }));
+      expect(medidas.linhas, `${tela} ${largura}`).toBe(1);
+      expect(medidas.largura, `${tela} ${largura}`).toBeGreaterThan(0);
+      expect(medidas.largura, `${tela} ${largura}`).toBeLessThanOrEqual(180);
+      expect(medidas.direita, `${tela} ${largura}`).toBeLessThanOrEqual(largura);
+      expect(medidas.sobra, `${tela} ${largura}`).toBeLessThanOrEqual(0);
+    }
+  }
 });

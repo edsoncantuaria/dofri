@@ -1,4 +1,4 @@
-/* Dofri — A assistente: identidade, tom, horário e regras da sineta, salvos no D1 */
+/* Vozra — A assistente: identidade, tom, horário e regras da sineta, salvos no D1 */
 (function () {
   const S = window.DOFRI;
   const { api } = S;
@@ -65,9 +65,49 @@
     };
   }
 
+  const ABAS = ['identidade', 'regras', 'whatsapp'];
+  const abaDoHash = () => (ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : ABAS[0]);
+
+  /* O CTA de salvar vale para os formulários; a conexão do WhatsApp tem o próprio botão */
+  function ajustarSalvar() {
+    const botao = $('btn-salvar-assistente');
+    if (botao) botao.hidden = abaDoHash() === 'whatsapp';
+  }
+
+  function mostrarAba(nome) {
+    document.querySelectorAll('[data-aba]').forEach(b => {
+      const ativa = b.dataset.aba === nome;
+      b.setAttribute('aria-selected', String(ativa));
+      b.tabIndex = ativa ? 0 : -1;
+    });
+    document.querySelectorAll('[data-painel-aba]').forEach(p => { p.hidden = p.dataset.painelAba !== nome; });
+    if (location.hash !== `#${nome}`) history.replaceState(null, '', `#${nome}`);
+    ajustarSalvar();
+  }
+
+  function ligarAbas() {
+    const abas = [...document.querySelectorAll('[data-aba]')];
+    abas.forEach((b, i) => {
+      b.addEventListener('click', () => mostrarAba(b.dataset.aba));
+      b.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const alvo = abas[(i + (e.key === 'ArrowRight' ? 1 : -1) + abas.length) % abas.length];
+        mostrarAba(alvo.dataset.aba);
+        alvo.focus();
+      });
+    });
+    window.addEventListener('hashchange', () => mostrarAba(abaDoHash()));
+    if (location.hash) mostrarAba(abaDoHash());
+  }
+
   async function salvar(base, cidade) {
     const form = $('form-assistente');
-    if (!S.validar(form)) return;
+    if (!S.validar(form)) {
+      // o primeiro campo com erro pode estar numa aba escondida
+      const ruim = form.querySelector('[aria-invalid="true"]');
+      if (ruim) { mostrarAba(ruim.closest('[data-painel-aba]').dataset.painelAba); ruim.focus(); }
+      return;
+    }
     const botao = $('btn-salvar-assistente');
     if (botao) botao.disabled = true;
     try {
@@ -75,6 +115,7 @@
       await api.put('/negocio', { nome: $('ass-negocio').value, cidade });
       await S.carregarSessao(true);
       await S.montarShell('assistente');
+      ajustarSalvar();
       S.toast('Alterações salvas. A assistente já usa a nova configuração.');
     } catch {
       S.toast('Não foi possível salvar. Confira os campos e tente de novo.', 'erro');
@@ -85,11 +126,13 @@
   }
 
   async function iniciar() {
+    ligarAbas();
     const sessao = await S.montarShell('assistente');
     const cfg = await api.get('/assistente');
     preencher(cfg, sessao.negocio);
     document.querySelectorAll('[data-tom]').forEach(b => b.addEventListener('click', () => definirTom(b.dataset.tom)));
     S.definirCta({ id: 'btn-salvar-assistente', rotulo: 'Salvar alterações', icone: 'check', aoClicar: () => salvar(cfg, sessao.negocio.cidade) });
+    ajustarSalvar();
     $('form-assistente').addEventListener('submit', e => e.preventDefault());
     await S.montarConexaoWhatsapp($('conexao-whatsapp'));
   }

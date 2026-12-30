@@ -1,11 +1,11 @@
 {
-  "name": "Dofri — bot de WhatsApp para o comércio do bairro",
-  "short_name": "Dofri",
+  "name": "Vozra — bot de WhatsApp para o comércio do bairro",
+  "short_name": "Vozra",
   "description": "Responde preço, horário e catálogo no WhatsApp e chama o dono quando precisa.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0B3D2E",
-  "theme_color": "#0B3D2E",
+  "background_color": "#F7F7F9",
+  "theme_color": "#FFFFFF",
   "lang": "pt-BR",
   "icons": [
     {

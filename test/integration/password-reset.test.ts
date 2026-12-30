@@ -53,4 +53,12 @@ describe('recuperação de senha por SMTP', () => {
     expect((await call('/esqueci', { email: EMAIL }, smtp())).status).toBe(429);
     expect(server.mails).toHaveLength(5);
   });
+
+  it('limita por IP: muitos e-mails diferentes e muitos tokens errados do mesmo endereço', async () => {
+    for (let i = 0; i < 20; i += 1) expect((await call('/esqueci', { email: `x${i}@exemplo.test` }, smtp())).status).toBe(200);
+    expect((await call('/esqueci', { email: 'outro@exemplo.test' }, smtp())).status).toBe(429);
+    const errado = { token: 'token-que-nao-existe-123456', senha: 'nova-senha-123' };
+    for (let i = 0; i < 10; i += 1) expect((await call('/redefinir', errado)).status).toBe(400);
+    expect((await call('/redefinir', errado)).status).toBe(429);
+  });
 });

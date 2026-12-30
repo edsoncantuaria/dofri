@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dofri — bot de WhatsApp para o comércio do bairro</title>
-  <meta name="description" content="O Dofri responde preço, horário e catálogo no WhatsApp só com respostas aprovadas, cita a fonte, guarda as lacunas e chama a equipe com resumo.">
-  <meta property="og:title" content="Dofri — cada pergunta, uma resposta aprovada">
+  <title>Vozra — bot de WhatsApp para o comércio do bairro</title>
+  <meta name="description" content="O Vozra responde preço, horário e catálogo no WhatsApp só com respostas aprovadas, cita a fonte, guarda as lacunas e chama a equipe com resumo.">
+  <meta property="og:title" content="Vozra — cada pergunta, uma resposta aprovada">
   <meta property="og:description" content="Bot de WhatsApp para comércio de bairro: responde só com o que a loja aprovou, cita a fonte e chama a equipe com resumo.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="/assets/og.png">
-  <meta name="theme-color" content="#0B3D2E">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -20,8 +20,8 @@
 
 <header class="topo" id="topo">
   <div class="topo-in">
-    <a class="marca" href="#inicio" aria-label="Dofri — início"><img class="marca-img" src="/favicon.svg" alt="" width="30" height="30"><span>Dofri</span></a>
-    <nav class="topo-nav" aria-label="Seções da página">
+    <a class="marca" href="#inicio" aria-label="Vozra — início"><img class="marca-img" src="/favicon.svg" alt="" width="30" height="30"><span>Vozra</span></a>
+    <nav class="topo-nav" id="topo-nav" aria-label="Seções da página">
       <a class="destino" href="#responde">Como responde</a>
       <a class="destino" href="#catalogo">Catálogo</a>
       <a class="destino" href="#lacunas">Lacunas</a>
@@ -32,19 +32,20 @@
     <div class="topo-acoes">
       <a class="topo-entrar" href="entrar.html">Entrar</a>
       <a class="btn-etiqueta btn-etiqueta-sm topo-cta" id="topo-cta" href="comecar.html">Testar a conversa</a>
+      <button type="button" class="topo-menu" id="btn-menu-topo" aria-label="Menu de seções" aria-expanded="false" aria-controls="topo-nav"></button>
     </div>
   </div>
 </header>
 
 <main id="inicio">
 
-  <!-- HERO: campo verde-garrafa, manchete leve, prova de conversa com um campo de entrada e o selo girando -->
+  <!-- HERO: manchete à esquerda, prova de conversa à direita -->
   <section class="hero" aria-labelledby="titulo">
     <div class="hero-in">
       <div class="hero-texto">
         <p class="eyebrow">Bot de WhatsApp para comércio de bairro</p>
         <h1 id="titulo">Cada pergunta do cliente, uma resposta aprovada.</h1>
-        <p class="apoio">O Dofri atende o WhatsApp da loja só com o que o dono aprovou, cita a fonte de cada resposta e chama a equipe, com resumo, quando não sabe.</p>
+        <p class="apoio">O Vozra atende o WhatsApp da loja só com o que o dono aprovou, cita a fonte de cada resposta e chama a equipe, com resumo, quando não sabe.</p>
         <div class="hero-acao">
           <a class="btn-etiqueta" id="hero-cta" href="comecar.html">Testar a conversa <span class="seta" aria-hidden="true"></span></a>
           <a class="link-claro" href="entrar.html">Já tem conta? Entrar</a>
@@ -55,6 +56,7 @@
         <div class="prova" id="prova">
           <div class="prova-topo">
             <span class="rotulo-demo">Exemplo · loja fictícia Armazém da Esquina</span>
+            <span class="selo-texto"><span class="selo-ico"></span>Fonte citada</span>
           </div>
           <ol class="prova-fio" id="prova-fio" role="log" aria-live="polite" aria-label="Conversa de exemplo">
             <li class="m m-cliente"><p>Oi! Vocês entregam hoje no bairro?</p></li>
@@ -71,13 +73,6 @@
             <button type="submit" class="prova-enviar" aria-label="Enviar pergunta de exemplo"></button>
           </form>
         </div>
-        <div class="selo-circular" aria-hidden="true">
-          <svg viewBox="0 0 200 200" class="selo-texto">
-            <defs><path id="selo-trilho" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-            <text><textPath href="#selo-trilho" startOffset="0" textLength="484" lengthAdjust="spacing">RESPOSTA APROVADA · FONTE CITADA · SEM CHUTE · </textPath></text>
-          </svg>
-          <span class="selo-centro"></span>
-        </div>
       </div>
     </div>
   </section>
@@ -86,7 +81,7 @@
   <section class="fila" id="responde" aria-labelledby="titulo-fila">
     <div class="fila-in">
       <div class="fila-texto">
-        <p class="eyebrow eyebrow-escuro">Como responde</p>
+        <p class="eyebrow">Como responde</p>
         <h2 id="titulo-fila">As mensagens chegam juntas. Cada uma assenta onde deve.</h2>
         <p class="secao-apoio">Pergunta com resposta aprovada é respondida na hora, com a fonte. Pergunta sem resposta vira lacuna. Reclamação ou pedido fora do padrão vira chamado para a equipe.</p>
         <p class="fila-placar" aria-live="off"><span id="fila-n">0</span> de 6 mensagens assentadas · <span class="rotulo-demo-inline">exemplo ilustrativo</span></p>
@@ -106,7 +101,7 @@
   <section class="catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
     <div class="catalogo-topo">
       <div>
-        <p class="eyebrow eyebrow-escuro">Catálogo e pedido</p>
+        <p class="eyebrow">Catálogo e pedido</p>
         <h2 id="titulo-catalogo">O catálogo fica na prateleira. O pedido monta na conversa.</h2>
       </div>
       <p class="secao-apoio">Etiquetas de uma loja fictícia, só para demonstrar. O catálogo real é uma resposta aprovada; o pedido é a conversa, e a loja confirma pelo chamado.</p>
@@ -134,7 +129,7 @@
   <section class="lacuna" id="lacunas" aria-labelledby="titulo-lacuna">
     <div class="lacuna-in">
       <div class="lacuna-texto">
-        <p class="eyebrow eyebrow-escuro">Lacunas</p>
+        <p class="eyebrow">Lacunas</p>
         <h2 id="titulo-lacuna">Pergunta sem resposta não é chute. Vira lacuna, e a lacuna vira resposta.</h2>
         <p class="secao-apoio">Perguntas repetidas são agrupadas no caderno. Uma aprovação e a próxima conversa já responde, citando a fonte.</p>
       </div>
@@ -162,7 +157,7 @@
   <section class="chamado" id="chamado" aria-labelledby="titulo-chamado">
     <div class="chamado-in">
       <div class="chamado-texto">
-        <p class="eyebrow eyebrow-escuro">Atendimento humano</p>
+        <p class="eyebrow">Atendimento humano</p>
         <h2 id="titulo-chamado">Quando precisa de gente, gente entra com o resumo pronto.</h2>
         <p class="secao-apoio">Reclamação, valor acima do limite ou pedido de falar com pessoa: a assistente pausa e a conversa sobe na fila com o tempo de espera.</p>
       </div>
@@ -205,11 +200,11 @@
     <div class="faq">
       <details open>
         <summary>A IA pode inventar preço ou desconto?</summary>
-        <p>Não. A assistente só informa preço que está nas respostas aprovadas. Se o cliente pede orçamento especial, o Dofri chama a equipe.</p>
+        <p>Não. A assistente só informa preço que está nas respostas aprovadas. Se o cliente pede orçamento especial, o Vozra chama a equipe.</p>
       </details>
       <details>
         <summary>Como funciona quando chega um pedido?</summary>
-        <p>A conversa fica no painel. Cadastre “pedido” ou “encomenda” nas palavras-chave e a assistente chama a equipe, com resumo, para confirmar e fechar. O Dofri não cobra o cliente final nem controla estoque.</p>
+        <p>A conversa fica no painel. Cadastre “pedido” ou “encomenda” nas palavras-chave e a assistente chama a equipe, com resumo, para confirmar e fechar. O Vozra não cobra o cliente final nem controla estoque.</p>
       </details>
       <details>
         <summary>É preciso trocar o número do WhatsApp?</summary>
@@ -238,7 +233,7 @@
 <footer class="rodape">
   <div class="rodape-in">
     <div class="rodape-marca">
-      <a class="marca" href="#inicio"><img class="marca-img" src="/favicon.svg" alt="" width="30" height="30"><span>Dofri</span></a>
+      <a class="marca" href="#inicio"><img class="marca-img" src="/favicon.svg" alt="" width="30" height="30"><span>Vozra</span></a>
       <p>Conversa, catálogo e pedido no WhatsApp do comércio de bairro. Projeto aberto por <a href="https://edsondev.com.br" target="_blank" rel="noopener noreferrer">Edson Cantuaria</a> · Licença MIT.</p>
     </div>
     <nav class="rodape-links" aria-label="Links do rodapé">

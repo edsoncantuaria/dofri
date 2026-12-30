@@ -12,7 +12,7 @@ exportRoutes.get('/exportar/:arquivo', async (c) => {
   if (!c.req.param('arquivo').endsWith('.csv') || !EXPORT_KINDS.includes(kind)) return c.json({ erro: 'nao_encontrada' }, 404);
   const csv = await exportCsv(getDb(c.env.DB), c.get('user').businessId, kind);
   return new Response(csv, {
-    headers: { ...NO_STORE, 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="dofri-${kind}.csv"` },
+    headers: { ...NO_STORE, 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="vozra-${kind}.csv"` },
   });
 });
 
@@ -21,6 +21,6 @@ exportRoutes.get('/backup.json', async (c) => {
   const backup = await buildBackup(getDb(c.env.DB), c.get('user').businessId, now);
   const dia = new Date(now).toISOString().slice(0, 10);
   return new Response(JSON.stringify(backup, null, 2), {
-    headers: { ...NO_STORE, 'content-type': 'application/json; charset=utf-8', 'content-disposition': `attachment; filename="dofri-backup-${dia}.json"` },
+    headers: { ...NO_STORE, 'content-type': 'application/json; charset=utf-8', 'content-disposition': `attachment; filename="vozra-backup-${dia}.json"` },
   });
 });

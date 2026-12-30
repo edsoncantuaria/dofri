@@ -1,4 +1,4 @@
-/* Dofri — blocos de conversa compartilhados (balões, status, resumo para a equipe) */
+/* Vozra — blocos de conversa compartilhados (balões, status, resumo para a equipe) */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc } = S;

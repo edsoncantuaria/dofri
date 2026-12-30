@@ -1,4 +1,4 @@
-/* Dofri — Caderno de lacunas: dúvidas sem resposta agrupadas, viram resposta aprovada */
+/* Vozra — Caderno de lacunas: dúvidas sem resposta agrupadas, viram resposta aprovada */
 (function () {
   const S = window.DOFRI;
   const { esc, api, ico } = S;
@@ -206,9 +206,14 @@
   }
 
   async function iniciar() {
-    const sessao = await S.montarShell('lacunas');
-    estado.bot = sessao.assistente.nome;
-    await carregar();
+    try {
+      const sessao = await S.montarShell('lacunas');
+      estado.bot = sessao.assistente.nome;
+      await carregar();
+    } catch {
+      S.estadoErro(lista, () => location.reload());
+      return;
+    }
     ligarControles();
     render(true);
   }

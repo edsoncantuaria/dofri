@@ -43,7 +43,7 @@
 .painel-topo-nome { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .painel-topo-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
 .painel-topo, .painel-compositor { flex: 0 0 auto; }
-.painel-resumo { flex: 0 0 auto; padding: var(--sp-2) var(--sp-5); background: var(--papel); border-bottom: 1px solid var(--linha); max-height: 45%; overflow-y: auto; }
+.painel-resumo { flex: 0 0 auto; padding: var(--sp-2) var(--sp-5); background: var(--papel); border-bottom: 1px solid var(--linha); max-height: 45%; overflow-y: auto; overscroll-behavior: contain; }
 .painel-corpo > .chat-lista { margin-top: auto; }
 .painel-corpo {
   padding: var(--sp-5);
@@ -51,6 +51,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);

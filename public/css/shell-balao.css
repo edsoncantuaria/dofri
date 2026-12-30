@@ -38,20 +38,20 @@
   color: var(--tinta);
 }
 .msg-bot .balao {
-  background: #E4EEE7;
+  background: var(--acento-suave);
   color: var(--tinta);
-  border: 1px solid #C3D7CA;
+  border: 1px solid var(--fio);
   border-radius: var(--radius-balao-dir);
   font-weight: 500;
 }
-/* Equipe humana: verde-garrafa com tinta clara, distinguindo humano de resposta automática */
+/* Equipe humana: tinta escura com texto claro, distinguindo humano de resposta automática */
 .msg-humano .balao {
-  background: var(--campo);
-  color: var(--papel-claro);
-  border: 1px solid var(--campo);
+  background: var(--tinta);
+  color: var(--superficie);
+  border: 1px solid var(--tinta);
   border-radius: var(--radius-balao-dir);
 }
-.msg-humano .balao-anexo { border-top-color: rgba(248, 246, 239, .28); }
+.msg-humano .balao-anexo { border-top-color: rgb(255 255 255 / .28); }
 .msg-nota .balao {
   background: var(--realce);
   border: 1px solid var(--linha); border-left: 2px solid var(--aguardando);
@@ -90,7 +90,7 @@
 .chip-fonte .ico { width: 14px; height: 14px; }
 .linha-duvida { display: inline-flex; align-items: center; gap: 5px; color: var(--aguardando); font-weight: 600; }
 .linha-duvida .ico { width: 14px; height: 14px; }
-.balao-anexo { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(11, 61, 46, .3); font-size: var(--fs-xs); font-weight: 600; }
+.balao-anexo { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--fio-forte); font-size: var(--fs-xs); font-weight: 600; }
 
 .resumo-sineta {
   background: var(--superficie);

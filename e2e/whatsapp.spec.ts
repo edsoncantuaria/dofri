@@ -39,7 +39,7 @@ async function abrirDaFila(page: Page, nome: string): Promise<void> {
 test('WAHA: entra pelo webhook e a resposta do painel sai pelo sendText', async ({ page, request }) => {
   const conta = await criarConta(page.request, 'Loja WAHA');
   await entrar(page, conta.email);
-  await page.goto('/assistente.html');
+  await page.goto('/assistente.html#whatsapp');
   await expect(page.locator('#conexao-waha')).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Sobre o WAHA' }).click();
   await expect(page.getByText('o WhatsApp pode bloquear o número')).toBeVisible();
@@ -58,7 +58,7 @@ test('WAHA: entra pelo webhook e a resposta do painel sai pelo sendText', async 
 test('Meta: escolher no painel, responder na janela e exigir modelo aprovado fora dela', async ({ page, request }) => {
   const conta = await criarConta(page.request, 'Loja Meta');
   await entrar(page, conta.email);
-  await page.goto('/assistente.html');
+  await page.goto('/assistente.html#whatsapp');
   await page.locator('#conexao-meta').click();
   await page.fill('#meta-numero-id', NUMERO_ID);
   await page.click('#btn-conexao-salvar');
@@ -101,7 +101,7 @@ test('Meta: escolher no painel, responder na janela e exigir modelo aprovado for
   await expect(page.getByText('ainda não tem aprovação da Meta')).toBeVisible();
   expect(await enviosGraph(request, '5521955550003')).toHaveLength(enviadasAntes);
 
-  await page.goto('/assistente.html');
+  await page.goto('/assistente.html#whatsapp');
   await modelo.locator('[data-nome]').fill('retomar_atendimento');
   await modelo.locator('[data-salvar-modelo]').click();
   await expect(modelo).toContainText('Nome registrado');

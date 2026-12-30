@@ -1,4 +1,4 @@
-# Dofri
+# Vozra
 
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-estrito-3178c6)
@@ -10,11 +10,11 @@
 
 Para lojinha, salão, pet shop e lanchonete. Não é atendente multilíngue de turismo nem vendedor multicanal com funil, agenda ou cobrança pelo chat.
 
-O Dofri lê as mensagens que chegam no WhatsApp do negócio e responde usando apenas as **respostas aprovadas** pelo dono, sempre citando a fonte. Quando a pergunta não tem resposta aprovada, quando o cliente pede uma pessoa ou reclama, ou quando o orçamento passa de um valor definido, a assistente para, avisa a equipe com um **resumo da conversa** e a conversa sobe para a fila de espera. Perguntas sem resposta viram **lacunas** agrupadas no caderno, e cada lacuna vira uma resposta aprovada com um clique.
+O Vozra lê as mensagens que chegam no WhatsApp do negócio e responde usando apenas as **respostas aprovadas** pelo dono, sempre citando a fonte. Quando a pergunta não tem resposta aprovada, quando o cliente pede uma pessoa ou reclama, ou quando o orçamento passa de um valor definido, a assistente para, avisa a equipe com um **resumo da conversa** e a conversa sobe para a fila de espera. Perguntas sem resposta viram **lacunas** agrupadas no caderno, e cada lacuna vira uma resposta aprovada com um clique.
 
 A interface está em português do Brasil (mercado-alvo); código, documentação e testes foram escritos para serem legíveis também em inglês.
 
-![Landing do Dofri](prints/hero-1440.png)
+![Landing do Vozra](prints/hero-1440.png)
 
 ![Conversas: fila de espera e conversa aberta](prints/conversas-1440.png)
 
@@ -154,9 +154,9 @@ Cada negócio escolhe o provedor em **A assistente → Conexão do WhatsApp** (o
 | O que é | [WAHA](https://waha.devlike.pro/docs/), gateway self-hosted que usa o WhatsApp Web | API oficial do WhatsApp |
 | Para conectar | ler um QR code | conta business verificada na Meta e número cadastrado |
 | Risco | conexão **não oficial**: o número pode ser bloqueado | sem risco por conexão não oficial |
-| Fora das 24h | o Dofri só deixa enviar um modelo, que sai como texto | só modelo **aprovado pela Meta** (`type: template`) |
-| Entrada | `WAHA → Dofri` | `Meta → Dofri` |
-| Saída | `Dofri → n8n → WAHA` | `Dofri → Meta` |
+| Fora das 24h | o Vozra só deixa enviar um modelo, que sai como texto | só modelo **aprovado pela Meta** (`type: template`) |
+| Entrada | `WAHA → Vozra` | `Meta → Vozra` |
+| Saída | `Vozra → n8n → WAHA` | `Vozra → Meta` |
 
 ![Escolha do provedor de WhatsApp no painel](prints/conexao-1440.png)
 
@@ -180,8 +180,8 @@ As imagens estão fixadas no `docker-compose.yml` (engine NOWEB do WAHA, sem nav
 
 1. Crie o app na Meta com o produto WhatsApp e cadastre `META_ACCESS_TOKEN`, `META_APP_SECRET` e `META_VERIFY_TOKEN`.
 2. Aponte o webhook para `<APP_URL>/api/webhooks/meta`, com o mesmo token de verificação, e assine o campo `messages`.
-3. No Dofri, escolha **Meta Cloud API** e informe o `phone_number_id`.
-4. Aprove os modelos no painel da Meta e registre o nome e o idioma de cada um na mesma tela. `{{nome}}` no texto do Dofri corresponde à variável `{{1}}` do modelo.
+3. No Vozra, escolha **Meta Cloud API** e informe o `phone_number_id`.
+4. Aprove os modelos no painel da Meta e registre o nome e o idioma de cada um na mesma tela. `{{nome}}` no texto do Vozra corresponde à variável `{{1}}` do modelo.
 
 O D1 guarda só o que não é segredo. Token, app secret e token de verificação são secrets do Worker, então **uma instalação atende um app da Meta**; cada `phone_number_id` pertence a um único negócio.
 
@@ -233,7 +233,7 @@ npm run assets      # regenera fontes locais, ícones lucide e a marca a partir 
 
 ## Identidade e licenças de terceiros
 
-Paleta "balcão da loja" (verde-garrafa `#0B3D2E`, etiqueta `#F2C230`, papel `#F8F6EF`), Libre Franklin e JetBrains Mono (OFL) embutidas em `public/fonts/`, ícones do [lucide](https://lucide.dev) (ISC). As licenças ficam ao lado dos arquivos. Decisões de design em [`docs/diferenciacao.md`](docs/diferenciacao.md).
+Paleta neutra clara (fundo `#F7F7F9`, superfície `#FFFFFF`, tinta `#14161A`) com um único acento borgonha `#9E1F4E`; Instrument Sans e IBM Plex Mono (OFL) embutidas em `public/fonts/`, ícones do [lucide](https://lucide.dev) (ISC). As licenças ficam ao lado dos arquivos. Decisões de design em [`docs/diferenciacao.md`](docs/diferenciacao.md).
 
 ## Ecossistema
 

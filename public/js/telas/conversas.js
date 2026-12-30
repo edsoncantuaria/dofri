@@ -1,4 +1,4 @@
-/* Dofri — Conversas: fila ativa plana por espera, busca no servidor, período, resolvidas e drawer sob demanda */
+/* Vozra — Conversas: fila ativa plana por espera, busca no servidor, período, resolvidas e drawer sob demanda */
 (function () {
   const S = window.DOFRI;
   const { esc, api } = S;
@@ -10,14 +10,38 @@
 
   const filtroServidor = () => (estado.resolvidas ? 'resolvida' : estado.filtro);
 
+  let pedidoLista = null;
+
+  /* Cada busca cancela a anterior: resposta velha nunca sobrescreve a nova. false = descartada. */
   async function carregarLista() {
+    if (pedidoLista) pedidoLista.abort();
+    const pedido = (pedidoLista = new AbortController());
     const params = new URLSearchParams({ filtro: filtroServidor(), q: estado.q, periodo: estado.periodo });
-    const dados = await api.get(`/conversas?${params}`);
-    estado.itens = dados.itens;
+    try {
+      const dados = await api.get(`/conversas?${params}`, { signal: pedido.signal });
+      if (pedido.signal.aborted) return false;
+      estado.itens = dados.itens;
+      return true;
+    } catch (erro) {
+      if (pedido.signal.aborted) return false;
+      throw erro;
+    } finally {
+      if (pedidoLista === pedido) pedidoLista = null;
+    }
   }
 
+  let pedidoKpis = null;
+
   async function renderKPIs() {
-    const r = await api.get(`/relatorios?periodo=${estado.periodo}`);
+    if (pedidoKpis) pedidoKpis.abort();
+    const pedido = (pedidoKpis = new AbortController());
+    let r;
+    try {
+      r = await api.get(`/relatorios?periodo=${estado.periodo}`, { signal: pedido.signal });
+    } catch {
+      return; // os números ficam como estavam; a lista mostra o erro com nova tentativa
+    }
+    if (pedido.signal.aborted) return;
     document.getElementById('kpi-periodo').textContent = r.periodoLabel;
     document.getElementById('kpi-total').textContent = r.totalConversas;
     document.getElementById('kpi-bot-detalhe').textContent = `${S.rotulo(r.totalConversas, 'conversa', 'conversas')} · ${r.totalBot} pela ${estado.bot} + ${S.plural(r.totalSineta, 'chamado', 'chamados')}`;
@@ -158,7 +182,13 @@
   };
 
   async function recarregar(entrada) {
-    await carregarLista();
+    try {
+      if (!(await carregarLista())) return;
+    } catch {
+      renderFiltros();
+      S.estadoErro(document.getElementById('conv-lista'), () => { renderKPIs(); recarregar(true); });
+      return;
+    }
     renderFiltros();
     renderLista(entrada);
     if (estado.selecionadaId) await renderPainel();
@@ -185,15 +215,25 @@
 
   /* Atualiza a fila sem tocar no drawer aberto (quem digita não perde o texto) */
   async function atualizarSilencioso() {
-    if (document.hidden) return;
-    await carregarLista();
+    if (document.hidden || pedidoLista) return;
+    try {
+      if (!(await carregarLista())) return;
+    } catch {
+      return; // sem rede: mantém o que está na tela
+    }
     renderFiltros();
     renderLista(false);
     S.atualizarPontoNav();
   }
 
   async function iniciar() {
-    const sessao = await S.montarShell('conversas');
+    let sessao;
+    try {
+      sessao = await S.montarShell('conversas');
+    } catch {
+      S.estadoErro(document.getElementById('conv-lista'), () => location.reload());
+      return;
+    }
     estado.bot = sessao.assistente.nome;
     S.definirCta({ rotulo: `Testar ${estado.bot}`, href: 'testar.html', icone: 'testar' });
     ligarControles();

@@ -44,7 +44,7 @@ test.describe('landing', () => {
     await expect(page.locator('#chamado-nota')).toContainText('A assistente fica em silêncio');
   });
 
-  test('planos vêm da API, a fila já nasce assentada e o selo não gira com movimento reduzido', async ({ page }) => {
+  test('planos vêm da API, a fila já nasce assentada e o selo fica estático com movimento reduzido', async ({ page }) => {
     await page.goto('/index.html');
     const planos = page.locator('#landing-planos .plano');
     await expect(planos).toHaveCount(3);
@@ -78,8 +78,8 @@ test.describe('landing', () => {
     await page.goto('/index.html');
     const texto = await page.locator('body').innerText();
     expect(texto).not.toMatch(/\b(nós|nosso|nossa|nossos|nossas|meu|minha|meus|minhas|eu)\b/i);
-    expect(texto).not.toMatch(/bazex|sineta/i);
-    await expect(page).toHaveTitle(/Dofri/);
+    expect(texto).not.toMatch(/dofri|bazex|sineta/i);
+    await expect(page).toHaveTitle(/Vozra/);
   });
 });
 
@@ -94,6 +94,22 @@ test.describe('landing no celular', () => {
     const rolavel = await page.locator('#prateleira').evaluate((el) => el.scrollWidth > el.clientWidth);
     expect(rolavel).toBe(true);
   });
+});
+
+test('menu de seções no celular: abre, navega e fecha com Esc', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/index.html');
+  const botao = page.getByRole('button', { name: 'Menu de seções' });
+  const planos = page.locator('#topo-nav a[href="#planos"]');
+  await expect(planos).toBeHidden();
+  await botao.click();
+  await expect(botao).toHaveAttribute('aria-expanded', 'true');
+  await planos.click();
+  await expect(planos).toBeHidden();
+  await botao.click();
+  await page.keyboard.press('Escape');
+  await expect(botao).toHaveAttribute('aria-expanded', 'false');
+  await expect(botao).toBeFocused();
 });
 
 test('com movimento permitido, a fila assenta pela rolagem e a pergunta responde depois de digitar', async ({ page }) => {

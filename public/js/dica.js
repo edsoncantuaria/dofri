@@ -1,4 +1,4 @@
-/* Dofri — dica própria (tooltip): aparece com ponteiro ou foco de teclado, some com Esc e nunca usa o title nativo.
+/* Vozra — dica própria (tooltip): aparece com ponteiro ou foco de teclado, some com Esc e nunca usa o title nativo.
    Uso: data-dica="texto" no elemento; se não for focável por natureza, acrescente tabindex="0". */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});

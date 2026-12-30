@@ -1,47 +1,47 @@
 @import url('./fonts.css');
 
 /* ==========================================================================
-   Dofri — tokens. Balcão da loja: verde-garrafa na faixa de topo, papel quente no
-   trabalho e uma única cor de etiqueta de preço (amarela) para a ação primária.
-   Peso máximo 600; números tabulares; preço e horário em mono.
+   Vozra — tokens. Base neutra clara, fios de 1px, raio contido e um único acento
+   borgonha (ação primária, item ativo e foco). Preço, horário e código em mono.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* campo verde-garrafa (faixa de balcão, hero, 404) */
-  --campo: #0B3D2E;
-  --verde-fundo: #072A20;
-  --verde-2: #134F3C;
-  --verde-claro: #B9CDC2;
-  --linha-verde: rgba(248, 246, 239, .20);
-  --papel-claro: #F8F6EF;
-
-  /* etiqueta de preço: só ação primária e selo; tinta escura sobre ela (AA) */
-  --etiqueta: #F2C230;
-  --etiqueta-hover: #F7D55E;
-  --tinta-etiqueta: #14201B;
-  --papel-etiqueta: #FBF1CF;
-
-  /* área de trabalho */
-  --papel: #F8F6EF;
+  --fundo: #F7F7F9;
   --superficie: #FFFFFF;
-  --realce: #EFEDE3;
-  --acento: #0B3D2E;
-  --acento-forte: #072A20;
-  --tinta: #14201B;
-  --tinta-2: #5A665E;
-  --selecao: #EFEDE3;
-  --linha: #DCD6C4;
-  --linha-forte: #C4BDA6;
+  --superficie-sutil: #EFEFF3;
+  --fio: rgb(20 22 26 / 0.10);
+  --fio-forte: rgb(20 22 26 / 0.18);
+  --tinta: #14161A;
+  --tinta-2: #555B66;
+  --tinta-3: #646B78;
+  --acento: #9E1F4E;
+  --acento-forte: #82183F;
+  --acento-suave: #FBEAF0;
+  --tinta-acento: #FFFFFF;
+  --ok: #1F7A3D;
+  --ok-suave: #E8F5EC;
+  --aviso: #8A5100;
+  --aviso-suave: #FEF3DC;
+  --erro: #B42318;
+  --erro-suave: #FDECEB;
 
-  --respondido: #1A7F37;
-  --aguardando: #A94E06;
-  --falha: #B42318;
+  /* nomes anteriores ainda usados pelas telas: todos apontam para a paleta acima */
+  --papel: var(--fundo);
+  --realce: var(--superficie-sutil);
+  --selecao: var(--acento-suave);
+  --linha: var(--fio);
+  --linha-forte: var(--fio-forte);
+  --respondido: var(--ok);
+  --aguardando: var(--aviso);
+  --falha: var(--erro);
 
-  --font-display: 'Libre Franklin', system-ui, sans-serif;
-  --font-ui: 'Libre Franklin', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --fonte-ui: 'Instrument Sans Variable', system-ui, -apple-system, sans-serif;
+  --fonte-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--fonte-ui);
+  --font-ui: var(--fonte-ui);
+  --font-mono: var(--fonte-mono);
   --ratio: 1.25;
   --fs-xs: 0.75rem;
   --fs-sm: 0.8125rem;
@@ -66,21 +66,27 @@
   --sp-24: 96px;
   --sp-32: 128px;
 
-  --radius-card: 2px;
-  --radius-btn: 6px;
-  --radius-pill: 999px;
-  --radius-balao: 14px 14px 14px 3px;
-  --radius-balao-dir: 14px 14px 3px 14px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-card: 4px;
+  --radius-btn: 4px;
+  --radius-input: 4px;
+  --radius-pill: 999px; /* só chips pequenos de status */
   --radius-chip: 999px;
-  --radius-input: 6px;
-  --radius-sm: 4px;
+  --radius-balao: 4px 4px 4px 0;
+  --radius-balao-dir: 4px 4px 0 4px;
+  --sombra-alta: 0 8px 24px rgb(20 22 26 / 0.08), 0 1px 2px rgb(20 22 26 / 0.05);
 
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-rapido: 140ms;
+  --t-medio: 200ms;
+  --t-lento: 280ms;
   --dur-press: 80ms;
-  --dur-fast: 120ms;
-  --dur-base: 180ms;
-  --dur-slow: 240ms;
-  --dur-sig: 240ms;
-  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-fast: var(--t-rapido);
+  --dur-base: var(--t-medio);
+  --dur-slow: var(--t-lento);
+  --dur-sig: var(--t-lento);
+  --ease-out: var(--ease);
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --stagger: 0ms;
 
@@ -110,7 +116,7 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: var(--etiqueta); color: var(--tinta-etiqueta); }
+::selection { background: var(--acento-suave); color: var(--tinta); }
 
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
@@ -125,8 +131,8 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-h1 { font-size: var(--fs-xl); line-height: 1.25; letter-spacing: -0.01em; font-weight: 600; }
-h2 { font-size: var(--fs-lg); line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; }
+h1 { font-size: var(--fs-2xl); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; }
+h2 { font-size: var(--fs-lg); line-height: 1.12; letter-spacing: -0.025em; font-weight: 600; }
 h3 { font-size: var(--fs-md); line-height: 1.35; letter-spacing: 0; font-weight: 600; }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
@@ -135,11 +141,13 @@ img, svg { display: block; max-width: 100%; }
 /* Barras de rolagem no tom do produto (nada de cinza nativo) */
 * { scrollbar-width: thin; scrollbar-color: var(--linha-forte) transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: var(--linha-forte); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb { background: var(--linha-forte); border-radius: var(--radius-md); border: 2px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-thumb:hover { background: var(--linha); background-clip: content-box; }
 [hidden] { display: none !important; }
 
-.num { font-variant-numeric: tabular-nums; }
+.num, code, kbd, .conv-hora, .kpi-valor, .lac-total {
+  font-family: var(--fonte-mono); font-variant-numeric: tabular-nums;
+}
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;

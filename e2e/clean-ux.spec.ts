@@ -98,3 +98,15 @@ test.describe('clean UX — fluxos sob demanda e combobox próprio', () => {
     await expect(page.locator('.rel-lacunas-chip')).toHaveAttribute('href', 'lacunas.html');
   });
 });
+
+test('falha de rede na lista mostra "Tentar de novo" sem ir para o login', async ({ page, request }) => {
+  const conta = await criarConta(request, 'Loja Sem Rede');
+  await entrar(page, conta.email);
+  await page.route('**/api/conversas?*', (rota) => rota.abort());
+  await page.goto('/conversas.html');
+  await expect(page.locator('#conv-lista')).toContainText('Não foi possível carregar');
+  await expect(page).toHaveURL(/conversas/);
+  await page.unroute('**/api/conversas?*');
+  await page.getByRole('button', { name: 'Tentar de novo' }).click();
+  await expect(page.locator('#conv-lista')).toContainText('Fila vazia');
+});

@@ -12,6 +12,9 @@ export const SESSION_TTL = 14 * DAY;
 const RESET_TTL = HOUR;
 const MAX_ATTEMPTS = 5;
 const ATTEMPT_WINDOW = 15 * MINUTE;
+/* Tetos só por IP, mais folgados: várias contas podem sair pelo mesmo endereço. */
+const MAX_FORGOT_PER_IP = 20;
+const MAX_RESET_FAILURES_PER_IP = 10;
 
 const password = z.string().min(8, 'A senha precisa ter pelo menos 8 caracteres.').max(200);
 
@@ -66,9 +69,9 @@ export async function register(
   return { token: await startSession(db, userId, now) };
 }
 
-async function throttled(db: AppDb, key: string, now: number): Promise<boolean> {
+async function throttled(db: AppDb, key: string, now: number, max = MAX_ATTEMPTS): Promise<boolean> {
   const row = await db.select().from(loginAttempts).where(eq(loginAttempts.key, key)).get();
-  return !!row && now - row.windowStart < ATTEMPT_WINDOW && row.count >= MAX_ATTEMPTS;
+  return !!row && now - row.windowStart < ATTEMPT_WINDOW && row.count >= max;
 }
 
 async function recordFailure(db: AppDb, key: string, now: number): Promise<void> {
@@ -118,8 +121,10 @@ export async function sessionUser(db: AppDb, token: string, now: number): Promis
 /** Limite de pedidos de redefinição por IP e e-mail, para ninguém encher a caixa de outra pessoa. */
 export async function allowReset(db: AppDb, email: string, ip: string, now: number): Promise<boolean> {
   const key = `esqueci:${ip}:${email}`;
-  if (await throttled(db, key, now)) return false;
+  const ipKey = `esqueci-ip:${ip}`;
+  if ((await throttled(db, key, now)) || (await throttled(db, ipKey, now, MAX_FORGOT_PER_IP))) return false;
   await recordFailure(db, key, now);
+  await recordFailure(db, ipKey, now);
   return true;
 }
 
@@ -139,7 +144,7 @@ export async function requestReset(db: AppDb, env: Env, email: string, now: numb
   await db.insert(passwordResets).values({ tokenHash, userId: user.id, expiresAt: now + RESET_TTL });
   const sent = await sendMail(env, {
     to: user.email,
-    subject: 'Redefinir sua senha do Dofri',
+    subject: 'Redefinir sua senha do Vozra',
     text: `Use este link para escolher uma nova senha (vale por 1 hora e só pode ser usado uma vez):\n${env.APP_URL}/entrar.html?redefinir=${token}`,
   });
   if (!sent) await db.delete(passwordResets).where(eq(passwordResets.tokenHash, tokenHash));
@@ -150,14 +155,20 @@ export async function resetPassword(
   db: AppDb,
   input: z.infer<typeof resetInput>,
   now: number,
-): Promise<'ok' | 'token_invalido'> {
+  ip = 'local',
+): Promise<'ok' | 'token_invalido' | 'muitas_tentativas'> {
+  const ipKey = `redefinir-ip:${ip}`;
+  if (await throttled(db, ipKey, now, MAX_RESET_FAILURES_PER_IP)) return 'muitas_tentativas';
   const hash = await sha256Hex(input.token);
   const row = await db
     .select()
     .from(passwordResets)
     .where(and(eq(passwordResets.tokenHash, hash), isNull(passwordResets.usedAt), gt(passwordResets.expiresAt, now)))
     .get();
-  if (!row) return 'token_invalido';
+  if (!row) {
+    await recordFailure(db, ipKey, now);
+    return 'token_invalido';
+  }
   await db.update(passwordResets).set({ usedAt: now }).where(eq(passwordResets.tokenHash, hash));
   await db.update(users).set({ passwordHash: await hashPassword(input.senha) }).where(eq(users.id, row.userId));
   await db.delete(sessions).where(eq(sessions.userId, row.userId));

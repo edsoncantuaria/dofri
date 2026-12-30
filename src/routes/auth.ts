@@ -69,8 +69,8 @@ authRoutes.post('/esqueci', async (c) => {
 authRoutes.post('/redefinir', async (c) => {
   const body = await readBody(c, resetInput);
   if ('response' in body) return body.response;
-  const result = await resetPassword(getDb(c.env.DB), body.data, Date.now());
-  return result === 'ok' ? c.json({ ok: true }) : c.json({ erro: result }, 400);
+  const result = await resetPassword(getDb(c.env.DB), body.data, Date.now(), clientIp(c));
+  return result === 'ok' ? c.json({ ok: true }) : c.json({ erro: result }, result === 'muitas_tentativas' ? 429 : 400);
 });
 
 /** Estado da sessão sem exigir login: a tela de cadastro usa para saber se já há conta aberta. */

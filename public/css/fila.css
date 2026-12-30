@@ -19,7 +19,7 @@
 .menu-acoes {
   position: absolute; right: 0; top: calc(100% + 6px); z-index: 70; min-width: 220px; padding: var(--sp-2);
   background: var(--papel); border: 1px solid var(--tinta-2); border-radius: var(--radius-card);
-  box-shadow: 0 14px 32px rgba(5, 22, 16, .5);
+  box-shadow: var(--sombra-alta);
 }
 .menu-acoes-item {
   width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; border: 0; border-radius: var(--radius-sm);

@@ -139,7 +139,7 @@
 .btn-ferr-tecla { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); }
 .ferr-dica { margin-left: auto; font-size: var(--fs-xs); color: var(--tinta-2); }
 .ferr-dica kbd {
-  font: inherit; font-weight: 600; padding: 0 6px; border-radius: 6px;
+  font: inherit; font-weight: 600; padding: 0 6px; border-radius: var(--radius-md);
   background: var(--realce); border: 1px solid var(--linha); color: var(--tinta);
 }
 .ferr-anexo {
@@ -154,7 +154,7 @@
   position: absolute; left: var(--sp-4); right: var(--sp-4); bottom: calc(100% + 6px); z-index: 60;
   max-width: 460px; max-height: 300px; overflow-y: auto;
   background: var(--papel); border: 1px solid var(--tinta-2); border-radius: var(--radius-card);
-  box-shadow: 0 14px 32px rgba(5, 22, 16, .5); padding: var(--sp-2);
+  box-shadow: var(--sombra-alta); padding: var(--sp-2);
   animation: balao-entrar var(--dur-fast) var(--ease-out);
 }
 .menu-titulo { padding: 6px 10px 8px; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); }

@@ -23,12 +23,10 @@
 
 /* CTA primário: etiqueta de preço (pílula com furo) */
 .btn-primario {
-  background: var(--etiqueta); color: var(--tinta-etiqueta); border-color: var(--etiqueta); border-radius: var(--radius-pill);
+  background: var(--acento); color: var(--tinta-acento); border-color: var(--acento);
   font-weight: 600; padding-inline: 18px; position: relative; overflow: visible;
 }
-.btn-primario:hover:not(:disabled) { background: var(--etiqueta-hover); border-color: var(--etiqueta-hover); }
-.btn-primario:focus-visible { outline: 2px solid var(--etiqueta); outline-offset: 2px; box-shadow: 0 0 0 4px var(--campo); }
-.faixa .btn-primario:focus-visible { box-shadow: none; }
+.btn-primario:hover:not(:disabled) { background: var(--acento-forte); border-color: var(--acento-forte); }
 
 
 .btn-secundario {
@@ -49,11 +47,11 @@
 .btn-suave:hover:not(:disabled) { background: var(--realce); }
 
 .btn-escuro {
-  background: var(--campo);
-  color: var(--papel-claro);
-  border-color: var(--campo);
+  background: var(--acento);
+  color: var(--tinta-acento);
+  border-color: var(--acento);
 }
-.btn-escuro:hover:not(:disabled) { background: var(--verde-fundo); border-color: var(--verde-fundo); }
+.btn-escuro:hover:not(:disabled) { background: var(--acento-forte); border-color: var(--acento-forte); }
 
 .btn-claro {
   background: var(--superficie);
@@ -96,7 +94,7 @@
   color: var(--falha);
   border-color: var(--linha-forte);
 }
-.btn-perigo:hover:not(:disabled) { background: #FEF3F2; }
+.btn-perigo:hover:not(:disabled) { background: var(--erro-suave); }
 
 .btn-perigo-contorno {
   background: var(--superficie);
@@ -119,7 +117,7 @@
   border: 1px solid var(--linha);
   border-radius: var(--radius-card);
   padding: var(--sp-4);
-  box-shadow: 0 1px 2px rgba(20, 32, 27, 0.06);
+  box-shadow: 0 1px 2px rgb(20 22 26 / 0.05);
 }
 .card-escuro {
   background: var(--papel);
@@ -206,7 +204,7 @@
 .input:focus, .select:focus, .textarea:focus {
   border-color: var(--acento);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(11, 61, 46, 0.16);
+  box-shadow: 0 0 0 3px rgb(158 31 78 / 0.18);
 }
 .select {
   appearance: none;
@@ -223,9 +221,9 @@
 .input:hover:not(:focus), .textarea:hover:not(:focus) { border-color: var(--tinta-2); }
 .textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
 .campo-ajuda { font-size: var(--fs-xs); color: var(--tinta-2); }
-.campo-erro { font-size: var(--fs-xs); color: var(--falha); font-weight: 500; background: #FEF3F2; padding: 6px 10px; border-radius: var(--radius-sm); }
+.campo-erro { font-size: var(--fs-xs); color: var(--falha); font-weight: 500; background: var(--erro-suave); padding: 6px 10px; border-radius: var(--radius-sm); }
 .input.invalido, .textarea.invalido, .input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--falha); background: var(--superficie); }
-.input[aria-invalid="true"]:focus, .textarea[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.16); }
+.input[aria-invalid="true"]:focus, .textarea[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgb(180 35 24 / 0.18); }
 .input:disabled, .textarea:disabled { opacity: .5; cursor: not-allowed; background: var(--realce); }
 .input[type=search]::-webkit-search-decoration { -webkit-appearance: none; }
 
@@ -248,7 +246,7 @@
 .switch-trilha {
   width: 40px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--realce);
   border: 1px solid var(--linha-forte);
   position: relative;
@@ -296,26 +294,26 @@
 /* Controles proprios (seletor, calendario, numero, foto, sugestoes, acordeao) */
 .controle-oculto{display:none!important}
 .seletor{position:relative;display:block;width:100%}
-.seletor-botao{transition:border-color var(--dur-fast) var(--ease-out);width:100%;min-height:36px;padding:6px 32px 6px 10px;position:relative;border:1px solid var(--linha-forte);border-radius:6px;background:var(--superficie);color:var(--tinta);font:inherit;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
+.seletor-botao{transition:border-color var(--dur-fast) var(--ease-out);width:100%;min-height:36px;padding:6px 32px 6px 10px;position:relative;border:1px solid var(--linha-forte);border-radius: var(--radius-md);background:var(--superficie);color:var(--tinta);font:inherit;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
 .seletor-seta{position:absolute;right:10px;top:50%;width:16px;height:16px;display:grid;place-items:center;transform:translateY(-50%);pointer-events:none}
 .seletor-seta svg{display:block}
-.seletor-caixa,.calendario-caixa{position:fixed;z-index:1050;max-height:min(320px,calc(100dvh - 24px));overflow:auto;padding:4px;border:1px solid var(--linha);border-radius:6px;background:var(--superficie);color:var(--tinta);box-shadow:0 4px 16px rgba(20, 32, 27,.12)}
-.seletor-opcao{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.seletor-caixa,.calendario-caixa{position:fixed;z-index:1050;max-height:min(320px,calc(100dvh - 24px));overflow:auto;padding:4px;border:1px solid var(--linha);border-radius: var(--radius-md);background:var(--superficie);color:var(--tinta);box-shadow: var(--sombra-alta)}
+.seletor-opcao{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius: var(--radius-md);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
 .seletor-opcao.ativa{background:var(--realce)}
 .seletor-opcao[aria-selected="true"]{font-weight: 600}
 .calendario-caixa{width:288px;padding:12px}
 .cal-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;text-transform:capitalize}
-.cal-cab button{width:36px;height:36px;border:1px solid var(--linha);border-radius:6px;background:var(--superficie);color:var(--tinta);cursor:pointer;font-size:16px}
+.cal-cab button{width:36px;height:36px;border:1px solid var(--linha);border-radius: var(--radius-md);background:var(--superficie);color:var(--tinta);cursor:pointer;font-size:16px}
 .cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal-grade button{min-height:40px;border:0;border-radius:6px;background:transparent;color:var(--tinta);cursor:pointer;font:inherit;font-variant-numeric:tabular-nums}
+.cal-grade button{min-height:40px;border:0;border-radius: var(--radius-md);background:transparent;color:var(--tinta);cursor:pointer;font:inherit;font-variant-numeric:tabular-nums}
 .cal-grade button:hover:not(:disabled){background:var(--realce)}
 .cal-grade button:disabled{opacity:.35;cursor:not-allowed}
 .cal-grade button.escolhido{background:var(--acento);color:#FFFFFF;font-weight:600}
-.numero{display:grid;grid-template-columns:36px 1fr 36px;border:1px solid var(--linha-forte);border-radius:6px;background:var(--superficie);overflow:hidden}
+.numero{display:grid;grid-template-columns:36px 1fr 36px;border:1px solid var(--linha-forte);border-radius: var(--radius-md);background:var(--superficie);overflow:hidden}
 .numero button{border:0;background:var(--realce);color:var(--tinta);font-size:16px;cursor:pointer;min-height:36px}
 .numero input{border:0!important;border-radius:0!important;text-align:center;min-height:36px;background:transparent;width:100%}
 .foto-campo{display:flex;gap:12px;align-items:center}
-.foto-previa,.foto-mini{width:48px;height:48px;flex:none;display:grid;place-items:center;overflow:hidden;border:1px solid var(--linha);border-radius:6px;background:var(--realce);color:var(--tinta-2);font-size:15px}
+.foto-previa,.foto-mini{width:48px;height:48px;flex:none;display:grid;place-items:center;overflow:hidden;border:1px solid var(--linha);border-radius: var(--radius-md);background:var(--realce);color:var(--tinta-2);font-size:15px}
 .foto-previa img,.foto-mini img{width:100%;height:100%;object-fit:cover}
 .foto-acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pergunta-botao{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;font-weight: 600;text-align:left;min-height:44px}
@@ -327,7 +325,7 @@
 .seletor-botao:hover:not(:disabled) { border-color: var(--tinta-2); }
 .seletor-botao:disabled { opacity: .5; cursor: not-allowed; background: var(--realce); }
 .seletor-botao[aria-expanded="true"] { border-color: var(--acento); }
-.numero:focus-within { border-color: var(--acento); box-shadow: 0 0 0 3px rgba(11, 61, 46, 0.16); }
+.numero:focus-within { border-color: var(--acento); box-shadow: 0 0 0 3px rgb(158 31 78 / 0.18); }
 .numero button:hover { background: var(--linha); }
 .cal-cab button:hover { background: var(--realce); }
 .cal-grade button.escolhido:hover:not(:disabled) { background: var(--acento); }
@@ -335,8 +333,8 @@
 /* Dica própria (data-dica): aparece com ponteiro ou foco de teclado */
 .dica {
   position: fixed; z-index: 1100; max-width: 280px; padding: 6px 10px; border-radius: var(--radius-sm);
-  background: var(--campo); color: var(--papel-claro); font-size: var(--fs-xs); font-weight: 600; line-height: 1.4;
-  border: 1px solid var(--linha-verde); box-shadow: 0 4px 12px rgba(7, 42, 32, .24); pointer-events: none;
+  background: var(--tinta); color: var(--superficie); font-size: var(--fs-xs); font-weight: 600; line-height: 1.4;
+  box-shadow: var(--sombra-alta); pointer-events: none;
 }
 [data-dica]:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 

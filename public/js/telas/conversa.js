@@ -1,4 +1,4 @@
-/* Dofri — conversa cheia: histórico, ações, compositor único e coluna de detalhes */
+/* Vozra — conversa cheia: histórico, ações, compositor único e coluna de detalhes */
 (function () {
   const S = window.DOFRI;
   const { esc, api } = S;

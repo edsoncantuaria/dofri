@@ -1,4 +1,4 @@
-/* Dofri — Testar a assistente: chat de teste real, passa pelo mesmo motor do WhatsApp e não envia nada */
+/* Vozra — Testar a assistente: chat de teste real, passa pelo mesmo motor do WhatsApp e não envia nada */
 (function () {
   const S = window.DOFRI;
   const { esc, api } = S;

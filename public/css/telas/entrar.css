@@ -1,61 +1,17 @@
-.auth-wrap {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-}
-.auth-lado {
-  background: var(--campo);
-  color: var(--papel-claro);
-  padding: var(--sp-12);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--sp-8);
-}
-.auth-lado .marca { color: inherit; width: fit-content; }
-.auth-lado :focus-visible { outline: 2px solid var(--etiqueta); outline-offset: 3px; }
-.auth-texto { display: flex; flex-direction: column; gap: var(--sp-4); max-width: 42ch; }
-.auth-eyebrow { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--verde-claro); }
-.auth-texto h1 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.06; font-weight: 300; letter-spacing: -0.03em; }
-.auth-apoio { color: var(--verde-claro); line-height: 1.6; }
-.auth-etiquetas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.auth-etiquetas li { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 16px 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--linha-verde); color: var(--verde-claro); font-size: var(--fs-sm); }
-.auth-furo { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--etiqueta); flex-shrink: 0; }
-.auth-main {
-  padding: var(--sp-12) var(--sp-8);
-  display: grid;
-  place-items: center;
-}
-.auth-card { width: min(440px, 100%); }
-.auth-main { background: var(--papel); }
-.auth-abas {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
-  background: var(--papel);
-  padding: 5px;
-  border-radius: var(--radius-btn);
-  margin-bottom: var(--sp-6);
-}
+/* Vozra — acesso: marca acima de um cartão central único */
+.auth-wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-5); padding: var(--sp-8) var(--sp-4); }
+.auth-main { width: min(440px, 100%); }
+.auth-card { width: 100%; padding: var(--sp-6); box-shadow: none; }
+.auth-abas { display: grid; grid-template-columns: repeat(2, 1fr); border-bottom: 1px solid var(--fio); margin-bottom: var(--sp-6); }
 .auth-aba {
-  min-height: 44px;
-  border: 0;
-  border-radius: var(--radius-btn);
-  background: transparent;
-  font-weight: 600;
-  font-size: var(--fs-sm);
-  cursor: pointer;
-  color: var(--tinta-2);
+  position: relative; min-height: 44px; border: 0; background: transparent; font-weight: 500; font-size: var(--fs-sm); cursor: pointer; color: var(--tinta-2);
 }
-.auth-aba.ativo { background: var(--selecao); color: var(--tinta); }
+.auth-aba::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--acento); transform: scaleX(0); transition: transform var(--dur-base) var(--ease-out); }
+.auth-aba.ativo { color: var(--tinta); font-weight: 600; }
+.auth-aba.ativo::after { transform: scaleX(1); }
 .auth-form { display: flex; flex-direction: column; gap: var(--sp-4); }
 .auth-form:not([hidden]) { animation: slide-aba var(--dur-base) var(--ease-out) both; }
-@media (max-width: 860px) {
-  .auth-wrap { grid-template-columns: 1fr; }
-  .auth-lado { padding: var(--sp-6) var(--sp-4); gap: var(--sp-5); }
-  .auth-etiquetas { display: none; }
-  .auth-main { padding: var(--sp-6) var(--sp-4); }
-}
 .auth-rodape { font-size: var(--fs-sm); color: var(--tinta-2); text-align: center; }
-.auth-rodape a { color: var(--tinta); font-weight: 600; text-decoration: underline; }
+.auth-rodape a { color: var(--acento); font-weight: 600; text-decoration: underline; }
 .auth-aviso { padding: 12px 14px; border-radius: var(--radius-sm); white-space: normal; }
+@media (max-width: 640px) { .auth-card { padding: var(--sp-5) var(--sp-4); } }

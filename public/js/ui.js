@@ -1,4 +1,4 @@
-/* Dofri — ícones, plural e markdown seguro das respostas aprovadas */
+/* Vozra — ícones, plural e markdown seguro das respostas aprovadas */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   /* Ícones: só do pacote lucide-static (public/js/icones.js, produzido por scripts/build-assets.mjs). */

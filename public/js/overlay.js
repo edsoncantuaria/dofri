@@ -1,4 +1,4 @@
-/* Dofri — toast, modal próprio (alertdialog) e popover ⓘ acessível */
+/* Vozra — toast, modal próprio (alertdialog) e popover ⓘ acessível */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc } = S;
@@ -9,18 +9,19 @@
       pilha = document.createElement('div');
       pilha.id = 'toast-pilha';
       pilha.className = 'toast-pilha';
-      pilha.setAttribute('aria-live', 'polite');
       document.body.appendChild(pilha);
     }
     const el = document.createElement('div');
     el.className = 'toast' + (tipo === 'erro' ? ' toast-erro' : '');
-    el.innerHTML = `${ico(tipo === 'erro' ? 'alert' : 'check')}<span>${esc(mensagem)}</span>`;
+    el.setAttribute('role', tipo === 'erro' ? 'alert' : 'status');
+    el.innerHTML = `${ico(tipo === 'erro' ? 'alert' : 'check')}<span>${esc(mensagem)}</span><button type="button" class="toast-fechar" aria-label="Fechar aviso">${ico('close')}</button>`;
     pilha.appendChild(el);
-    setTimeout(() => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(6px)';
-      setTimeout(() => el.remove(), 220);
-    }, 3400);
+    const sair = () => {
+      el.classList.add('saindo');
+      setTimeout(() => el.remove(), 180);
+    };
+    el.querySelector('.toast-fechar').addEventListener('click', sair);
+    setTimeout(sair, 3400);
   }
 
   /* Modal próprio (alertdialog/dialog) com foco preso e Esc */

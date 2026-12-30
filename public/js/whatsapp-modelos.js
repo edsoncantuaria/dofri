@@ -1,4 +1,4 @@
-/* Dofri — modelos aprovados na Meta: o que pode ser enviado fora das 24 horas */
+/* Vozra — modelos aprovados na Meta: o que pode ser enviado fora das 24 horas */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { api, esc, toast } = S;

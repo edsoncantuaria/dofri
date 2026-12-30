@@ -1,4 +1,4 @@
-/* Dofri — efeitos de página: scroll reversível, filtros rolando, fade de rolagem */
+/* Vozra — efeitos de página: scroll reversível, filtros rolando, fade de rolagem */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   /* Scroll reversível (landing) */

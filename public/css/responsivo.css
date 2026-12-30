@@ -8,7 +8,7 @@
 }
 
 @media (max-width: 860px) {
-  /* Barra inferior em campo verde-garrafa com acento de etiqueta */
+  /* Barra inferior branca com fio superior */
   .mobile-nav {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -18,20 +18,18 @@
     right: 0;
     bottom: 0;
     z-index: 700;
-    background: var(--campo);
-    border-top: 1px solid rgba(248, 246, 239, .16);
+    background: var(--superficie);
+    border-top: 1px solid var(--fio);
     padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
-    box-shadow: 0 -4px 16px rgba(7, 42, 32, .28);
   }
-  .mobile-nav :focus-visible { outline: 2px solid var(--etiqueta); outline-offset: 2px; }
   .mobile-nav :is(a, button) {
     border: 0; background: transparent; font-family: inherit; cursor: pointer;
     min-height: 52px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-md);
     text-decoration: none;
-    color: var(--verde-claro);
+    color: var(--tinta-2);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 500;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -39,19 +37,15 @@
     gap: 3px;
     position: relative;
   }
-  /* Fade atrás da barra flutuante: fica abaixo da barra (z 699 < 700), nenhum cartão aparece "por baixo" dela */
+  /* Fade atrás da barra: fica abaixo dela (z 699 < 700), nenhum cartão aparece "por baixo" */
   body:has(.mobile-nav)::after {
     content: ''; position: fixed; left: 0; right: 0; bottom: 0; z-index: 699; pointer-events: none;
     height: calc(var(--nav-h) + 36px + env(safe-area-inset-bottom));
-    background: linear-gradient(to top, var(--papel) 58%, transparent);
+    background: linear-gradient(to top, var(--fundo) 58%, transparent);
   }
-  .mobile-nav :is(a, button) { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .mobile-nav :is(a, button) { transition: transform var(--dur-press) var(--ease-out), color var(--dur-fast) var(--ease-out); }
   .mobile-nav :is(a, button):active { transform: scale(.96); }
-  .mobile-nav :is(a, button).ativo {
-    color: var(--papel-claro);
-    background: var(--verde-2);
-    box-shadow: inset 0 2px 0 var(--papel-claro);
-  }
+  .mobile-nav :is(a, button).ativo { color: var(--acento); font-weight: 600; }
   /* Ponto de status (sem número): lacuna aberta */
   .mobile-nav .m-ponto {
     position: absolute;
@@ -60,17 +54,16 @@
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--etiqueta);
-    box-shadow: 0 0 0 2px var(--campo);
+    background: var(--acento);
+    box-shadow: 0 0 0 2px var(--superficie);
   }
-  .mobile-nav :is(a, button).ativo .m-ponto { box-shadow: 0 0 0 2px var(--verde-2); }
 
   .mobile-sheet {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 850;
-    background: rgba(7, 42, 32, .62);
+    background: rgb(20 22 26 / .42);
   }
   .mobile-sheet[hidden] { display: none; }
   .mobile-sheet-painel {
@@ -78,16 +71,21 @@
     left: 12px;
     right: 12px;
     bottom: 84px;
-    background: var(--campo);
-    color: var(--papel-claro);
+    max-height: calc(100dvh - 108px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--superficie);
+    color: var(--tinta);
     border-radius: var(--radius-card);
-    padding: var(--sp-5);
+    padding: var(--sp-4);
     display: flex;
     flex-direction: column;
-    gap: var(--sp-2);
-    border: 1px solid var(--linha-verde);
+    gap: var(--sp-1);
+    border: 1px solid var(--fio);
+    box-shadow: var(--sombra-alta);
+    animation: folha-entra 220ms var(--ease);
   }
-  .mobile-sheet-painel :focus-visible { outline: 2px solid var(--etiqueta); outline-offset: 2px; }
+  .mobile-sheet-painel > * { flex-shrink: 0; }
 
   .resumo-dia-toggle {
     color: var(--tinta);
@@ -106,9 +104,9 @@
   .faixa-kpi { flex-direction: column; }
   .faixa-kpi-item { min-height: 48px; padding: 6px var(--sp-4); }
   .faixa-kpi-item + .faixa-kpi-item { border-left: 0; border-top: 1px solid var(--linha); }
-  .faixa-kpi-periodo { border-radius: 16px 16px 0 0; }
+  .faixa-kpi-periodo { border-radius: var(--radius-md) var(--radius-md) 0 0; }
   .modal-fundo { align-items: end; padding: 0; }
-  .modal-caixa { width: 100%; border-radius: 16px 16px 0 0; }
+  .modal-caixa { width: 100%; border-radius: var(--radius-md) var(--radius-md) 0 0; }
   .filtros-bar {
     flex-wrap: nowrap;
     overflow-x: auto;

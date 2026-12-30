@@ -1,4 +1,4 @@
-/* Dofri — Começar: cadastro e onboarding em 4 passos, tudo salvo no D1 */
+/* Vozra — Começar: cadastro e onboarding em 4 passos, tudo salvo no D1 */
 (function () {
   const S = window.DOFRI;
   const { api } = S;

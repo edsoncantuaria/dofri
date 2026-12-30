@@ -1,4 +1,4 @@
-/* Dofri — Status do sistema: estado real das integrações deste ambiente */
+/* Vozra — Status do sistema: estado real das integrações deste ambiente */
 (function () {
   const S = window.DOFRI;
   const { api, esc } = S;

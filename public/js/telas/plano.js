@@ -1,4 +1,4 @@
-/* Dofri — Plano e pagamento: planos, modalidades (à vista, 2–12×, metade, parcial) e histórico de cobranças */
+/* Vozra — Plano e pagamento: planos, modalidades (à vista, 2–12×, metade, parcial) e histórico de cobranças */
 (function () {
   const S = window.DOFRI;
   const { api, esc } = S;

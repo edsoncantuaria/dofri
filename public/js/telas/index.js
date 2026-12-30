@@ -1,4 +1,4 @@
-/* Dofri — landing: prova de conversa, fila que assenta na rolagem, prateleira com pedido, lacuna, chamado, planos da API */
+/* Vozra — landing: prova de conversa, fila que assenta na rolagem, prateleira com pedido, lacuna, chamado, planos da API */
 (function () {
   'use strict';
   var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,6 +31,22 @@
       topo.classList.toggle('com-cta', ctasNaTela.length === 0 && depoisDoHero);
     }, { threshold: 0 });
     document.querySelectorAll('.btn-etiqueta:not(.topo-cta)').forEach(function (b) { ioCta.observe(b); });
+  }
+
+  /* menu de seções (telas estreitas) */
+  var botaoMenu = $('btn-menu-topo');
+  if (topo && botaoMenu) {
+    var alternarMenu = function (aberto) {
+      topo.classList.toggle('menu-aberto', aberto);
+      botaoMenu.setAttribute('aria-expanded', String(aberto));
+    };
+    botaoMenu.addEventListener('click', function () { alternarMenu(!topo.classList.contains('menu-aberto')); });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.topo-nav a') || !e.target.closest('.topo')) alternarMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && topo.classList.contains('menu-aberto')) { alternarMenu(false); botaoMenu.focus(); }
+    });
   }
 
   /* destino ativo na rolagem */
@@ -251,7 +267,7 @@
         caixaPlanos.innerHTML = planos.map(planoHtml).join('');
       })
       .catch(function () {
-        caixaPlanos.innerHTML = '<p class="planos-estado">Os planos aparecem aqui quando a API do Dofri está acessível. Também é possível rodar o código aberto (MIT) na própria infraestrutura.</p>';
+        caixaPlanos.innerHTML = '<p class="planos-estado">Os planos aparecem aqui quando a API do Vozra está acessível. Também é possível rodar o código aberto (MIT) na própria infraestrutura.</p>';
       });
   }
 })();

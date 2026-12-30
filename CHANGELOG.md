@@ -1,5 +1,23 @@
 # Changelog
 
+## Não lançado
+
+### Alterado
+- O produto passa a se chamar **Vozra** (antes Dofri): marca, ícone, telas, landing, e-mails, cobranças e nomes dos arquivos exportados (`vozra-*.csv`, `vozra-backup-*.json`). Repositório, subdomínio, Worker, banco, variáveis, cookie e rotas não mudam: atualizar não pede migração.
+- Identidade nova: base neutra clara com acento borgonha, Instrument Sans e IBM Plex Mono locais, fios de 1px e raio de 4px; barra superior clara, landing em duas colunas e acesso em cartão único.
+- "Plano e pagamento" sai da navegação principal e da folha "Mais" e passa para o menu da conta.
+- "A assistente" dividida em abas (Identidade, Horário e regras, WhatsApp), com a aba no endereço.
+- Animações só com `transform`/`opacity`; movimento reduzido desliga tudo.
+
+### Adicionado
+- Máscara brasileira no telefone da equipe.
+- Estado de erro com "Tentar de novo" nas listas quando a rede falha; busca e filtro descartam respostas obsoletas.
+- Menu de seções na landing em telas estreitas.
+
+### Segurança
+- IP do cliente: `cf-connecting-ip` e, na falta dele, o IP válido mais à direita de `x-forwarded-for`.
+- Limite por IP em recuperação e redefinição de senha.
+
 ## 1.3.0
 
 ### Alterado

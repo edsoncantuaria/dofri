@@ -1,4 +1,4 @@
-/* Dofri — compositor único (split view e conversa cheia): abas Resposta/Nota interna, "/" e emoji */
+/* Vozra — compositor único (split view e conversa cheia): abas Resposta/Nota interna, "/" e emoji */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc, mdPlano, toast } = S;

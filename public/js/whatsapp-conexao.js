@@ -1,4 +1,4 @@
-/* Dofri — conexão do WhatsApp: escolha do provedor (WAHA ou Meta Cloud API) e estado real de cada um */
+/* Vozra — conexão do WhatsApp: escolha do provedor (WAHA ou Meta Cloud API) e estado real de cada um */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { api, esc, toast } = S;

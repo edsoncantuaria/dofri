@@ -1,4 +1,4 @@
-/* Dofri — Entrar: login, recuperação de senha e redefinição por link de uso único */
+/* Vozra — Entrar: login, recuperação de senha e redefinição por link de uso único */
 (function () {
   const S = window.DOFRI;
   const { api } = S;

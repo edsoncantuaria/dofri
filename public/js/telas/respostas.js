@@ -1,4 +1,4 @@
-/* Dofri — Respostas aprovadas: lista por tema e editor markdown em drawer sob demanda */
+/* Vozra — Respostas aprovadas: lista por tema e editor markdown em drawer sob demanda */
 (function () {
   const S = window.DOFRI;
   const { esc, api } = S;
@@ -102,8 +102,19 @@
     }));
   }
 
+  let pedido = null;
+
   async function recarregar() {
-    estado.respostas = (await api.get('/respostas?periodo=30d')).itens;
+    if (pedido) pedido.abort();
+    const atual = (pedido = new AbortController());
+    try {
+      const dados = await api.get('/respostas?periodo=30d', { signal: atual.signal });
+      if (atual.signal.aborted) return;
+      estado.respostas = dados.itens;
+    } catch {
+      if (!atual.signal.aborted) S.estadoErro($('resp-lista'), recarregar);
+      return;
+    }
     renderTemas();
     renderLista();
   }
@@ -149,10 +160,15 @@
   }
 
   async function iniciar() {
-    await S.montarShell('respostas');
-    S.definirCta({ id: 'btn-nova-resp', rotulo: 'Nova resposta', icone: 'plus' });
-    $('btn-fechar-editor').innerHTML = S.ico('close');
-    estado.tom = (await api.get('/assistente')).tone;
+    try {
+      await S.montarShell('respostas');
+      S.definirCta({ id: 'btn-nova-resp', rotulo: 'Nova resposta', icone: 'plus' });
+      $('btn-fechar-editor').innerHTML = S.ico('close');
+      estado.tom = (await api.get('/assistente')).tone;
+    } catch {
+      S.estadoErro($('resp-lista'), () => location.reload());
+      return;
+    }
     await recarregar();
     const pergunta = new URLSearchParams(location.search).get('pergunta');
     if (pergunta) abrirEditor(null, pergunta.replace(/\?$/, ''), $('btn-nova-resp'));

@@ -44,8 +44,8 @@
   padding: var(--sp-4);
   font-size: var(--fs-sm);
   line-height: 1.5;
-  box-shadow: 0 12px 32px rgba(5, 22, 16, .5);
-  animation: balao-entrar var(--dur-fast) var(--ease-out); border: 1px solid var(--linha-forte);
+  box-shadow: var(--sombra-alta);
+  animation: popover-entra 160ms var(--ease); transform-origin: top center; border: 1px solid var(--linha-forte);
 }
 .popover-caixa[hidden] { display: none; }
 .popover-fechar {
@@ -56,7 +56,7 @@
   height: 28px;
   border-radius: 50%;
   border: 0;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--superficie-sutil);
   color: var(--tinta);
   cursor: pointer;
   display: grid;
@@ -77,7 +77,7 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(14, 6, 17, .72);
+  background: rgb(20 22 26 / .42);
   display: grid;
   place-items: center;
   padding: var(--sp-4);
@@ -85,15 +85,18 @@
 .modal-fundo[hidden] { display: none; }
 .modal-caixa {
   width: min(520px, 100%);
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
   background: var(--superficie);
   color: var(--tinta);
   border-radius: var(--radius-card);
   padding: var(--sp-6);
-  border: 1px solid var(--linha-forte);
-  animation: slide-up var(--dur-base) var(--ease-out) both;
+  border: 1px solid var(--linha);
+  box-shadow: var(--sombra-alta);
+  animation: modal-entra 180ms var(--ease) both;
 }
+.modal-corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px; margin: -4px; }
 .modal-topo {
   display: flex;
   align-items: flex-start;
@@ -122,17 +125,26 @@
 .toast {
   background: var(--superficie);
   color: var(--tinta);
+  border: 1px solid var(--linha);
+  border-left: 3px solid var(--ok);
   border-radius: var(--radius-card);
-  padding: 12px 16px;
+  padding: 8px 8px 8px 14px;
   font-size: var(--fs-sm);
   display: flex;
   align-items: center;
   gap: 10px;
-  border-left: 4px solid var(--tinta-2);
-  box-shadow: 0 4px 16px rgba(20, 32, 27,.12);
-  animation: balao-entrar var(--dur-fast) var(--ease-out);
+  box-shadow: var(--sombra-alta);
+  animation: toast-entra 180ms var(--ease);
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
 }
-.toast-erro { border-left-color: var(--falha); }
+.toast > span { flex: 1; }
+.toast > .ico { color: var(--ok); }
+.toast.saindo { opacity: 0; transform: translateY(8px); }
+.toast-fechar { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--tinta-3); cursor: pointer; }
+.toast-fechar:hover { background: var(--superficie-sutil); color: var(--tinta); }
+@media (max-width: 860px) { .toast-fechar { width: 44px; height: 44px; } }
+.toast-erro { border-left-color: var(--erro); }
+.toast-erro > .ico { color: var(--erro); }
 
 /* ==========================================================================
    Drawer lateral sob demanda (Conversas e Editor de respostas)
@@ -141,7 +153,7 @@
   position: fixed;
   inset: 0;
   z-index: 950;
-  background: rgba(14, 6, 17, .48);
+  background: rgb(20 22 26 / .42);
   display: flex;
   justify-content: flex-end;
 }
@@ -155,15 +167,27 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: slide-aba var(--dur-base) var(--ease-out) both;
+  animation: gaveta-entra 220ms var(--ease) both;
+  box-shadow: var(--sombra-alta);
 }
 .drawer-corpo-scroll {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--sp-5);
 }
 @media (max-width: 860px) {
   .drawer-painel { width: 100%; border-left: 0; }
 }
 
+
+/* Entradas: só transform/opacity */
+@keyframes popover-entra { from { opacity: 0; transform: scale(.97) translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes modal-entra { from { opacity: 0; transform: scale(.98) translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes gaveta-entra { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes folha-entra { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes toast-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Modal, gaveta ou folha aberta: a página de trás não rola */
+html:has(.modal-fundo:not([hidden]), .drawer-fundo:not([hidden]), .mobile-sheet:not([hidden])) { overflow: hidden; }

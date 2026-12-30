@@ -1,4 +1,4 @@
-/* Dofri — casca do app: faixa de balcão (marca, busca, CTA, destinos, conta), barra inferior no celular, ponto de status */
+/* Vozra — casca do app: faixa de balcão (marca, busca, CTA, destinos, conta), barra inferior no celular, ponto de status */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc, api } = S;
@@ -16,17 +16,19 @@
     document.querySelectorAll('[data-assistente-nome]').forEach(el => { el.textContent = nome; });
   }
 
-  const marcaHtml = href => `<a class="marca" href="${href}" aria-label="Dofri — conversas"><img class="marca-img" src="/favicon.svg" alt="" width="30" height="30"><span>Dofri</span></a>`;
+  const marcaHtml = href => `<a class="marca" href="${href}" aria-label="Vozra — conversas"><img class="marca-img" src="/favicon.svg" alt="" width="30" height="30"><span>Vozra</span></a>`;
 
-  function contaHtml(s) {
+  function contaHtml(s, ativa) {
+    const noPlano = ativa === 'plano';
     const inicial = esc((s.negocio.nome || '?').trim().charAt(0).toUpperCase());
     return `
       <div class="conta">
         <button type="button" class="conta-botao" id="btn-conta" aria-haspopup="menu" aria-expanded="false" aria-controls="conta-menu" aria-label="Conta de ${esc(s.negocio.nome)}">
-          <span class="conta-inicial" aria-hidden="true">${inicial}</span><span class="conta-nome">${esc(s.negocio.nome)}</span>
+          <span class="conta-inicial" aria-hidden="true">${inicial}</span><span class="conta-nome" data-dica="${esc(s.negocio.nome)}">${esc(s.negocio.nome)}</span>
         </button>
         <div class="conta-menu" id="conta-menu" role="menu" hidden>
           <div class="conta-menu-cab"><strong>${esc(s.negocio.nome)}</strong><span>${esc(s.usuario.nome)} · ${esc(s.assistente.nome)} ativa</span></div>
+          <a class="conta-item ${noPlano ? 'ativo' : ''}" role="menuitem" href="plano.html" ${noPlano ? 'aria-current="page"' : ''}>${ico('plano')}<span>Plano e pagamento</span></a>
           <a class="conta-item" role="menuitem" href="estados.html">${ico('estados')}<span>Status do sistema</span></a>
           <a class="conta-item" role="menuitem" href="index.html">${ico('casa')}<span>Página inicial</span></a>
           <button type="button" class="conta-item" role="menuitem" data-sair>${ico('sair')}<span>Sair</span></button>
@@ -44,7 +46,7 @@
           <label for="busca" class="sr-only">Buscar conversa ou cliente</label>
           <input id="busca" name="busca" type="search" placeholder="Buscar conversa ou cliente" autocomplete="off" maxlength="80">
         </form>
-        <div class="faixa-dir">${demo}<div class="faixa-cta" id="faixa-cta"></div>${contaHtml(s)}</div>
+        <div class="faixa-dir">${demo}<div class="faixa-cta" id="faixa-cta"></div>${contaHtml(s, ativa)}</div>
       </div>
       <nav aria-label="Menu principal"><ul class="faixa-destinos" id="faixa-destinos">${S.destinosHtml(principais, secundarios, ativa)}</ul></nav>`;
   }
@@ -61,7 +63,6 @@
         ${link('testar', 'testar.html', 'testar', `Testar ${bot}`)}
         ${link('assistente', 'assistente.html', 'assistente', `A ${bot}`)}
         ${link('relatorios', 'relatorios.html', 'chart', 'Relatórios')}
-        ${link('plano', 'plano.html', 'plano', 'Plano e pagamento')}
         ${link('estados', 'estados.html', 'estados', 'Status do sistema')}
         <button type="button" class="folha-link" data-sair>${ico('sair')}<span>Sair</span></button>
       </div>`;
@@ -78,23 +79,6 @@
   }
 
   const ligarConta = () => S.ligarMenu(document.getElementById('btn-conta'), document.getElementById('conta-menu'), '.conta');
-
-  /* Dock: os destinos crescem de leve perto do ponteiro (transform), sem mexer no layout */
-  function ligarDock(lista) {
-    if (S.reduzMovimento() || !matchMedia('(hover: hover)').matches) return;
-    const itens = [...lista.querySelectorAll('.destino')];
-    let quadro = 0;
-    const pintar = x => {
-      itens.forEach(el => {
-        const r = el.getBoundingClientRect();
-        const dist = Math.abs(x - (r.left + r.width / 2));
-        const forca = Math.max(0, 1 - dist / 140);
-        el.style.setProperty('--escala', (1 + 0.1 * forca * forca).toFixed(3));
-      });
-    };
-    lista.addEventListener('pointermove', e => { cancelAnimationFrame(quadro); quadro = requestAnimationFrame(() => pintar(e.clientX)); });
-    lista.addEventListener('pointerleave', () => { cancelAnimationFrame(quadro); itens.forEach(el => el.style.setProperty('--escala', '1')); });
-  }
 
   /* Faísca de clique no CTA: seis traços saem do ponto do clique */
   function faisca(el, ev) {
@@ -156,7 +140,6 @@
       { id: 'testar', href: 'testar.html', label: `Testar ${bot}`, icone: 'testar' },
       { id: 'assistente', href: 'assistente.html', label: `A ${bot}`, icone: 'assistente' },
       { id: 'relatorios', href: 'relatorios.html', label: 'Relatórios', icone: 'chart' },
-      { id: 'plano', href: 'plano.html', label: 'Plano', icone: 'plano' },
     ];
     document.getElementById('app-faixa').innerHTML = faixaHtml(s, ativa, principais, secundarios);
     const rapidos = [
@@ -181,7 +164,6 @@
     ligarConta();
     ligarBusca();
     const lista = document.getElementById('faixa-destinos');
-    ligarDock(lista);
     S.ligarDestinos(lista, ativa, secundarios.map(i => i.id));
     document.querySelectorAll('[data-sair]').forEach(b => b.addEventListener('click', async () => {
       await api.post('/auth/sair');

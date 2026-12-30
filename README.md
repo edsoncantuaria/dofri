@@ -1,4 +1,4 @@
-# Dofri
+# Vozra
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
@@ -10,11 +10,11 @@
 
 Made for corner shops, salons, pet shops and snack bars. It is not a multilingual tourism concierge, nor a multichannel sales agent with funnels, scheduling or in-chat billing.
 
-Dofri reads the messages arriving on a business's WhatsApp and answers using only the **answers the owner approved**, always citing the source. When a question has no approved answer, when the customer asks for a person or complains, or when a quote goes above a set amount, the assistant stops, alerts the team with a **conversation summary**, and the chat moves to the waiting queue. Unanswered questions become **gaps** grouped in a notebook, and each gap turns into an approved answer in one click.
+Vozra reads the messages arriving on a business's WhatsApp and answers using only the **answers the owner approved**, always citing the source. When a question has no approved answer, when the customer asks for a person or complains, or when a quote goes above a set amount, the assistant stops, alerts the team with a **conversation summary**, and the chat moves to the waiting queue. Unanswered questions become **gaps** grouped in a notebook, and each gap turns into an approved answer in one click.
 
 The UI copy is in Brazilian Portuguese (the target market); code, docs and tests are written to be readable in English too.
 
-![Dofri landing page](prints/hero-1440.png)
+![Vozra landing page](prints/hero-1440.png)
 
 ![Conversations: waiting queue and open conversation](prints/conversas-1440.png)
 
@@ -154,9 +154,9 @@ Each business picks its provider under **A assistente → Conexão do WhatsApp**
 | What it is | [WAHA](https://waha.devlike.pro/docs/), a self-hosted gateway on top of WhatsApp Web | the official WhatsApp API |
 | To connect | scan a QR code | verified Meta business account and a registered number |
 | Risk | **unofficial** connection: the number can be blocked | no unofficial-connection risk |
-| Outside 24h | Dofri only allows a template, sent as text | only a **Meta-approved** template (`type: template`) |
-| Inbound | `WAHA → Dofri` | `Meta → Dofri` |
-| Outbound | `Dofri → n8n → WAHA` | `Dofri → Meta` |
+| Outside 24h | Vozra only allows a template, sent as text | only a **Meta-approved** template (`type: template`) |
+| Inbound | `WAHA → Vozra` | `Meta → Vozra` |
+| Outbound | `Vozra → n8n → WAHA` | `Vozra → Meta` |
 
 ![Choosing the WhatsApp provider in the panel](prints/conexao-1440.png)
 
@@ -180,8 +180,8 @@ Images are pinned in `docker-compose.yml` (WAHA NOWEB engine, no browser); upgra
 
 1. Create a Meta app with the WhatsApp product and store `META_ACCESS_TOKEN`, `META_APP_SECRET` and `META_VERIFY_TOKEN`.
 2. Point the webhook at `<APP_URL>/api/webhooks/meta`, with the same verify token, and subscribe to the `messages` field.
-3. In Dofri, choose **Meta Cloud API** and enter the `phone_number_id`.
-4. Get templates approved in Meta and register each name and language on the same screen. `{{nome}}` in Dofri's text maps to the template's `{{1}}` variable.
+3. In Vozra, choose **Meta Cloud API** and enter the `phone_number_id`.
+4. Get templates approved in Meta and register each name and language on the same screen. `{{nome}}` in Vozra's text maps to the template's `{{1}}` variable.
 
 D1 only stores non-secrets. Access token, app secret and verify token are Worker secrets, so **one installation serves one Meta app**; each `phone_number_id` belongs to a single business.
 
@@ -233,7 +233,7 @@ npm run assets      # regenerates local fonts, lucide icons and the brand mark f
 
 ## Identity and third-party licences
 
-"Shop counter" palette (bottle green `#0B3D2E`, price-tag yellow `#F2C230`, paper `#F8F6EF`), Libre Franklin and JetBrains Mono (OFL) bundled in `public/fonts/`, [lucide](https://lucide.dev) icons (ISC). Licence files sit next to the assets. Design decisions in [`docs/diferenciacao.md`](docs/diferenciacao.md).
+Neutral light palette (background `#F7F7F9`, surface `#FFFFFF`, ink `#14161A`) with a single burgundy accent `#9E1F4E`; Instrument Sans and IBM Plex Mono (OFL) bundled in `public/fonts/`, [lucide](https://lucide.dev) icons (ISC). Licence files sit next to the assets. Design decisions in [`docs/diferenciacao.md`](docs/diferenciacao.md).
 
 ## Ecosystem
 

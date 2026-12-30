@@ -1,30 +1,24 @@
-/* Dofri — 404: campo verde-garrafa e uma etiqueta pendurada */
-body.pagina-404 { background: var(--campo); color: var(--papel-claro); }
-body.pagina-404 :focus-visible { outline: 2px solid var(--etiqueta); outline-offset: 3px; }
-.p404 { min-height: 100vh; display: flex; flex-direction: column; padding: var(--sp-4) var(--sp-8) var(--sp-12); gap: var(--sp-8); }
-.p404 .marca { color: inherit; width: fit-content; }
-.p404-in { flex: 1; display: grid; grid-template-columns: auto minmax(0, 520px); gap: var(--sp-16); align-items: center; justify-content: center; }
-.p404-etiqueta {
-  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 220px; padding: 44px 24px 24px; border: 0; cursor: pointer;
-  background: var(--etiqueta); color: var(--tinta-etiqueta); border-radius: 22px 22px var(--radius-card) var(--radius-card); font: inherit; text-align: left;
-  transform-origin: 50% -64px; margin-top: 64px;
+/* Vozra — 404: cartão branco sobre o fundo claro */
+body.pagina-404 { background: var(--fundo); }
+.p404 { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-6); padding: var(--sp-8) var(--sp-4); }
+.p404-in {
+  width: min(520px, 100%); display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-5); padding: var(--sp-8);
+  background: var(--superficie); border: 1px solid var(--fio); border-radius: var(--radius-card);
 }
-.p404-etiqueta::before { content: ''; position: absolute; left: 50%; top: -64px; width: 1.5px; height: 64px; background: var(--verde-claro); }
-.p404-furo { position: absolute; left: 50%; top: 14px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--campo); }
-.p404-num { font-family: var(--font-mono); font-size: 4rem; font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
+.p404-etiqueta {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-3); min-height: 44px; padding: 8px 14px; cursor: pointer;
+  background: var(--acento-suave); color: var(--acento); border: 1px solid var(--fio); border-radius: var(--radius-md); font: inherit; text-align: left;
+  transform-origin: 50% 0;
+}
+.p404-num { font-family: var(--fonte-mono); font-size: 2rem; font-weight: 500; line-height: 1; }
 .p404-sub { font-size: var(--fs-sm); font-weight: 500; }
 .p404-etiqueta.balanca { animation: balanca 900ms var(--ease-out) 1; }
-@keyframes balanca { 0% { transform: rotate(0); } 20% { transform: rotate(-9deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-3deg); } 100% { transform: rotate(0); } }
-.p404-texto { display: flex; flex-direction: column; gap: var(--sp-4); }
-.p404-texto h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.06; font-weight: 300; letter-spacing: -0.03em; }
-.p404-texto p { color: var(--verde-claro); line-height: 1.6; }
+@keyframes balanca { 0% { transform: rotate(0); } 20% { transform: rotate(-6deg); } 45% { transform: rotate(4deg); } 70% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+.p404-texto { display: flex; flex-direction: column; gap: var(--sp-3); }
+.p404-texto h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); }
+.p404-texto p { color: var(--tinta-2); line-height: 1.6; }
 .p404-acoes { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-4); margin-top: var(--sp-2); }
-.p404-acoes .btn-primario { min-height: 48px; padding-inline: 24px; }
-.p404-link { color: var(--papel-claro); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 860px) {
-  .p404 { padding-inline: var(--sp-5); }
-  .p404-in { grid-template-columns: 1fr; gap: var(--sp-10); justify-items: start; }
-  .p404-etiqueta { width: 180px; }
-  .p404-num { font-size: 3.25rem; }
-}
+.p404-acoes .btn-primario { min-height: 44px; padding-inline: 20px; }
+.p404-link { color: var(--tinta); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 640px) { .p404-in { padding: var(--sp-5); } }
 @media (prefers-reduced-motion: reduce) { .p404-etiqueta.balanca { animation: none; } }

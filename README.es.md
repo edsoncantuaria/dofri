@@ -1,4 +1,4 @@
-# Dofri
+# Vozra
 
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-estricto-3178c6)
@@ -10,11 +10,11 @@
 
 Para tiendas pequeñas, salones, pet shops y locales de comida rápida. No es un asistente multilingüe de turismo ni un vendedor multicanal con embudo, agenda o cobro por chat.
 
-Dofri lee los mensajes que llegan al WhatsApp del negocio y responde usando solo las **respuestas aprobadas** por el dueño, siempre citando la fuente. Cuando la pregunta no tiene respuesta aprobada, cuando el cliente pide hablar con una persona o reclama, o cuando el presupuesto supera un monto definido, el asistente se detiene, avisa al equipo con un **resumen de la conversación** y la conversación pasa a la cola de espera. Las preguntas sin respuesta se convierten en **lagunas** agrupadas en el cuaderno, y cada laguna se convierte en una respuesta aprobada con un clic.
+Vozra lee los mensajes que llegan al WhatsApp del negocio y responde usando solo las **respuestas aprobadas** por el dueño, siempre citando la fuente. Cuando la pregunta no tiene respuesta aprobada, cuando el cliente pide hablar con una persona o reclama, o cuando el presupuesto supera un monto definido, el asistente se detiene, avisa al equipo con un **resumen de la conversación** y la conversación pasa a la cola de espera. Las preguntas sin respuesta se convierten en **lagunas** agrupadas en el cuaderno, y cada laguna se convierte en una respuesta aprobada con un clic.
 
 La interfaz está en portugués de Brasil (mercado objetivo); el código, la documentación y las pruebas están escritos para ser legibles también en inglés.
 
-![Landing de Dofri](prints/hero-1440.png)
+![Landing de Vozra](prints/hero-1440.png)
 
 ![Conversaciones: cola de espera y conversación abierta](prints/conversas-1440.png)
 
@@ -154,9 +154,9 @@ Cada negocio elige el proveedor en **A assistente → Conexão do WhatsApp** (o 
 | Qué es | [WAHA](https://waha.devlike.pro/docs/), gateway autoalojado que usa WhatsApp Web | API oficial de WhatsApp |
 | Para conectar | leer un código QR | cuenta business verificada en Meta y número registrado |
 | Riesgo | conexión **no oficial**: el número puede ser bloqueado | sin riesgo por conexión no oficial |
-| Fuera de las 24 h | Dofri solo deja enviar una plantilla, que sale como texto | solo plantilla **aprobada por Meta** (`type: template`) |
-| Entrada | `WAHA → Dofri` | `Meta → Dofri` |
-| Salida | `Dofri → n8n → WAHA` | `Dofri → Meta` |
+| Fuera de las 24 h | Vozra solo deja enviar una plantilla, que sale como texto | solo plantilla **aprobada por Meta** (`type: template`) |
+| Entrada | `WAHA → Vozra` | `Meta → Vozra` |
+| Salida | `Vozra → n8n → WAHA` | `Vozra → Meta` |
 
 ![Elección del proveedor de WhatsApp en el panel](prints/conexao-1440.png)
 
@@ -180,8 +180,8 @@ Las imágenes están fijadas en `docker-compose.yml` (motor NOWEB de WAHA, sin n
 
 1. Cree la app en Meta con el producto WhatsApp y registre `META_ACCESS_TOKEN`, `META_APP_SECRET` y `META_VERIFY_TOKEN`.
 2. Apunte el webhook a `<APP_URL>/api/webhooks/meta`, con el mismo token de verificación, y suscriba el campo `messages`.
-3. En Dofri, elija **Meta Cloud API** e informe el `phone_number_id`.
-4. Apruebe las plantillas en el panel de Meta y registre el nombre y el idioma de cada una en la misma pantalla. `{{nome}}` en el texto de Dofri corresponde a la variable `{{1}}` de la plantilla.
+3. En Vozra, elija **Meta Cloud API** e informe el `phone_number_id`.
+4. Apruebe las plantillas en el panel de Meta y registre el nombre y el idioma de cada una en la misma pantalla. `{{nome}}` en el texto de Vozra corresponde a la variable `{{1}}` de la plantilla.
 
 La D1 guarda solo lo que no es secreto. Token, app secret y token de verificación son secrets del Worker, así que **una instalación atiende una app de Meta**; cada `phone_number_id` pertenece a un único negocio.
 
@@ -233,7 +233,7 @@ npm run assets      # regenera fuentes locales, íconos lucide y la marca a part
 
 ## Identidad y licencias de terceros
 
-Paleta "mostrador de la tienda" (verde botella `#0B3D2E`, etiqueta `#F2C230`, papel `#F8F6EF`), Libre Franklin y JetBrains Mono (OFL) incluidas en `public/fonts/`, íconos de [lucide](https://lucide.dev) (ISC). Las licencias están junto a los archivos. Decisiones de diseño en [`docs/diferenciacao.md`](docs/diferenciacao.md).
+Paleta neutra clara (fondo `#F7F7F9`, superficie `#FFFFFF`, tinta `#14161A`) con un único acento burdeos `#9E1F4E`; Instrument Sans e IBM Plex Mono (OFL) incluidas en `public/fonts/`, íconos de [lucide](https://lucide.dev) (ISC). Las licencias están junto a los archivos. Decisiones de diseño en [`docs/diferenciacao.md`](docs/diferenciacao.md).
 
 ## Ecosistema
 

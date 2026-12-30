@@ -1,4 +1,4 @@
-/* Dofri — destinos da faixa: etiquetas, menu "Mais" (destinos secundários), ponto de status e indicador deslizante */
+/* Vozra — destinos da barra: menu "Mais" (destinos secundários), ponto de status e indicador deslizante */
 (function (global) {
   const S = (global.DOFRI = global.DOFRI || {});
   const { ico, esc } = S;
@@ -65,17 +65,16 @@
   }
 
   function assentar(pilula, m) {
-    Object.assign(pilula.style, { width: `${m.w}px`, height: `${m.h}px`, top: `${m.y}px`, transform: `translateX(${m.x}px)` });
+    Object.assign(pilula.style, { width: `${m.w}px`, top: `${m.y + m.h - 2}px`, transform: `translateX(${m.x}px)` });
   }
 
-  function deslizar(lista, pilula, origem, de, para) {
+  function deslizar(lista, pilula, de, para) {
     lista.dataset.pilula = 'anda';
-    origem.classList.add('pilula-sai');
     const quadros = [
       { transform: `translateX(${de.x}px) scaleX(${de.w / para.w})` },
       { transform: `translateX(${para.x}px) scaleX(1)` },
     ];
-    const fim = () => { delete lista.dataset.pilula; origem.classList.remove('pilula-sai'); };
+    const fim = () => { delete lista.dataset.pilula; };
     const anim = pilula.animate(quadros, { duration: DURACAO_MS, easing: EASE });
     anim.addEventListener('finish', fim);
     anim.addEventListener('cancel', fim);
@@ -92,7 +91,7 @@
     const anterior = sessionStorage.getItem(CHAVE_ANTERIOR);
     sessionStorage.setItem(CHAVE_ANTERIOR, ativa);
     const origem = anterior && anterior !== ativa ? alvoDe(anterior) : null;
-    if (origem && origem !== alvo && !S.reduzMovimento()) deslizar(lista, pilula, origem, medir(lista, origem), para);
+    if (origem && origem !== alvo && !S.reduzMovimento()) deslizar(lista, pilula, medir(lista, origem), para);
     /* Fonte carregando, troca de faixa (breakpoint) ou nome da assistente mudam as medidas: reassenta */
     const reassentar = new ResizeObserver(() => { const atual = alvoDe(ativa); if (atual) assentar(pilula, medir(lista, atual)); });
     reassentar.observe(lista);

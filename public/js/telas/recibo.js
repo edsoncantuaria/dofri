@@ -1,4 +1,4 @@
-/* Dofri — recibo de uma cobrança: pagamentos aprovados, totais e impressão */
+/* Vozra — recibo de uma cobrança: pagamentos aprovados, totais e impressão */
 (function () {
   const S = window.DOFRI;
   const { api, esc } = S;

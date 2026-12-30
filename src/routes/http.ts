@@ -13,4 +13,23 @@ export async function readBody<T>(c: Ctx, schema: ZodType<T, ZodTypeDef, unknown
   return { response: c.json({ erro: 'dados_invalidos', detalhes }, 400) };
 }
 
-export const clientIp = (c: Ctx): string => c.req.header('cf-connecting-ip') ?? 'local';
+const IPV4 = /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/;
+
+function isIp(value: string): boolean {
+  if (IPV4.test(value)) return true;
+  if (!value.includes(':') || !/^[0-9a-f:.]+$/i.test(value)) return false;
+  try {
+    new URL(`http://[${value}]`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** `cf-connecting-ip` (posto pela Cloudflare); senão o IP válido mais à direita de `x-forwarded-for`. */
+export function clientIp(c: Ctx): string {
+  const direct = c.req.header('cf-connecting-ip')?.trim();
+  if (direct && isIp(direct)) return direct;
+  const forwarded = (c.req.header('x-forwarded-for') ?? '').split(',').map((part) => part.trim());
+  return forwarded.reverse().find(isIp) ?? 'local';
+}
