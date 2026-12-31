@@ -233,7 +233,7 @@ npm run assets      # regenera fontes locais, ícones Phosphor e a marca a parti
 
 ## Identidade e licenças de terceiros
 
-Paleta neutra clara (fundo `#F7F7F9`, superfície `#FFFFFF`, tinta `#14161A`) com um único acento borgonha `#9E1F4E`; Instrument Sans e IBM Plex Mono (OFL) embutidas em `public/fonts/`, ícones do [lucide](https://lucide.dev) (ISC). As licenças ficam ao lado dos arquivos. Decisões de design em [`docs/diferenciacao.md`](docs/diferenciacao.md).
+Paleta neutra clara (fundo `#F7F7F9`, superfície `#FFFFFF`, tinta `#14161A`) com um único acento borgonha `#9E1F4E`; Instrument Sans e IBM Plex Mono (OFL) embutidas em `public/fonts/`, ícones do [Phosphor](https://phosphoricons.com) (MIT). As licenças ficam ao lado dos arquivos. Decisões de design em [`docs/diferenciacao.md`](docs/diferenciacao.md).
 
 ## Ecossistema
 

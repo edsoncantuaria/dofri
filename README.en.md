@@ -230,4 +230,4 @@ npm run assets      # regenerates local fonts, Phosphor icons and the brand mark
 
 ## Identity and third-party licences
 
-Neutral light palette (background `#F7F7F9`, surface `#FFFFFF`, ink `#14161A`) with a single burgundy accent `#9E1F4E`; Instrument Sans and IBM Plex Mono (OFL) bundled in `public/fonts/`, [lucide](https://lucide.dev) icons (ISC). Licence files sit next to the assets. In production: `APP_URL` over https (session cookie is `Secure`), providers only through Worker secrets, no `*_API_BASE`, and never `seed:demo` (it refuses to run when `NODE_ENV` or `DOFRI_ENV` is `production`).
+Neutral light palette (background `#F7F7F9`, surface `#FFFFFF`, ink `#14161A`) with a single burgundy accent `#9E1F4E`; Instrument Sans and IBM Plex Mono (OFL) bundled in `public/fonts/`, [Phosphor](https://phosphoricons.com) icons (MIT). Licence files sit next to the assets. In production: `APP_URL` over https (session cookie is `Secure`), providers only through Worker secrets, no `*_API_BASE`, and never `seed:demo` (it refuses to run when `NODE_ENV` or `DOFRI_ENV` is `production`).
